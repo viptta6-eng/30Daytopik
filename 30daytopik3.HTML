@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TOPIK 3 - 1000 Từ Vựng (v2)</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      margin-bottom: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge.warn {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .day-selector {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    select {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 15px;
+      font-weight: 500;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn-done {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: #e5e7eb;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-done.completed {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .backup-bar {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-mini {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #e5e7eb;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 0;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .filter-btn {
+      border: 1px solid #d1d5db;
+      background: var(--card);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .flashcard {
+      background: var(--card);
+      border-radius: 20px;
+      min-height: 310px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      cursor: pointer;
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .card-counter {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-pill {
+      position: absolute;
+      top: 15px;
+      left: 74px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: #f3f4f6;
+      color: var(--muted);
+    }
+
+    .status-pill.known {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-pill.review {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .btn-speak {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .word-kr {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .word-rom {
+      font-size: 15px;
+      color: var(--primary);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .card-back {
+      width: 100%;
+      border-top: 1px dashed #e5e7eb;
+      padding-top: 14px;
+      margin-top: 6px;
+    }
+
+    .word-vi {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 12px;
+    }
+
+    .example-box {
+      background: #f9fafb;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: left;
+      border-left: 3px solid var(--primary);
+    }
+
+    .ex-kr {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ex-vi {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tap-hint {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-top: 12px;
+    }
+
+    .mastery-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn-review {
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid #fcd34d;
+      background: #fffbeb;
+      color: #92400e;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-known {
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid #6ee7b7;
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .quiz-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .quiz-question {
+      text-align: center;
+      margin: 16px 0 20px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid #e5e7eb;
+      background: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--success);
+      background: #ecfdf5;
+      color: #065f46;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .vocab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-item {
+      background: var(--card);
+      padding: 14px;
+      border-radius: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .list-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .list-kr {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .list-rom {
+      font-size: 13px;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    .list-vi {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .list-meta {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .list-ex {
+      font-size: 13px;
+      color: var(--muted);
+      background: #f9fafb;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      background: var(--card);
+      padding: 36px 20px;
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <header>
+    <div class="header-top">
+      <h1>🇰🇷 TOPIK 3 - v2</h1>
+      <div class="badges">
+        <span class="badge" id="progressBadge">0/30 ngày</span>
+        <span class="badge warn" id="reviewBadge">0 cần ôn</span>
+      </div>
+    </div>
+
+    <div class="day-selector">
+      <select id="daySelect"></select>
+      <button class="btn-done" id="btnToggleDone">Đánh dấu xong</button>
+    </div>
+
+    <div class="backup-bar">
+      <button class="btn-mini" id="btnExport">⬇ Xuất JSON</button>
+      <button class="btn-mini" id="btnImport">⬆ Nhập JSON</button>
+      <input type="file" id="importFile" accept="application/json" class="hidden" />
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="flashcard">Flashcard</button>
+    <button class="tab-btn" data-tab="quiz">Trắc nghiệm</button>
+    <button class="tab-btn" data-tab="list">Danh sách</button>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">Tất cả</button>
+    <button class="filter-btn" data-filter="review">Cần ôn lại</button>
+    <button class="filter-btn" data-filter="known">Đã thuộc</button>
+  </div>
+
+  <div id="emptyState" class="empty-state hidden">
+    <p style="font-size: 30px; margin: 0 0 8px;">📚</p>
+    <p id="emptyTitle" style="margin: 0; font-weight: 600;">Chưa có từ vựng cho bộ lọc này</p>
+    <p id="emptySub" style="font-size: 13px; margin-top: 6px;">Hãy đổi bộ lọc hoặc gửi từ mới để bổ sung vào vocabData.</p>
+  </div>
+
+  <div id="tab-flashcard">
+    <div class="flashcard" id="flashcard">
+      <span class="card-counter" id="cardCounter">1 / 1</span>
+      <span class="status-pill" id="fcStatus">Chưa đánh dấu</span>
+      <button class="btn-speak" id="btnSpeakWord" title="Nghe phát âm">🔊</button>
+
+      <div class="word-kr" id="fcKr">단어</div>
+      <div class="word-rom" id="fcRom">[rom]</div>
+
+      <div class="card-back hidden" id="fcBack">
+        <div class="word-vi" id="fcVi">Nghĩa</div>
+        <div class="example-box">
+          <div class="ex-kr">
+            <span id="fcExKr">예문</span>
+            <button class="btn-speak" style="position:static; width:30px; height:30px; font-size:14px;" id="btnSpeakEx">🔊</button>
+          </div>
+          <div class="ex-vi" id="fcExVi">Nghĩa ví dụ</div>
+        </div>
+      </div>
+      <div class="tap-hint" id="tapHint">Chạm vào thẻ để xem nghĩa & ví dụ</div>
+    </div>
+
+    <div class="mastery-controls">
+      <button class="btn-review" id="btnMarkReview">★ Cần ôn lại</button>
+      <button class="btn-known" id="btnMarkKnown">✓ Đã thuộc</button>
+    </div>
+
+    <div class="card-controls">
+      <button class="ctrl-btn" id="btnPrev">← Từ trước</button>
+      <button class="ctrl-btn primary" id="btnNext">Từ tiếp →</button>
+    </div>
+  </div>
+
+  <div id="tab-quiz" class="hidden">
+    <div class="quiz-card">
+      <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--muted); font-weight:600;">
+        <span id="quizCounter">Câu 1 / 1</span>
+        <span id="quizScore">Điểm: 0</span>
+      </div>
+      <div class="quiz-question">
+        <div class="word-kr" id="quizKr" style="font-size:32px;">단어</div>
+        <div class="word-rom" id="quizRom">[phát âm]</div>
+        <button class="btn-speak" style="position:static; margin:0 auto;" id="btnSpeakQuiz">🔊</button>
+      </div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <button class="ctrl-btn primary hidden" id="btnQuizNext" style="width:100%; margin-top:14px;">Câu tiếp theo →</button>
+    </div>
+  </div>
+
+  <div id="tab-list" class="hidden">
+    <div class="vocab-list" id="vocabList"></div>
+  </div>
+</div>
+
+<script>
+    const vocabData = {
+  1: [
+    { kr: "필요하다", rom: "pi-ryo-ha-da", vi: "Cần", exKr: "회의에 필요한 자료를 미리 준비해 주세요.", exVi: "Hãy chuẩn bị trước tài liệu cần cho cuộc họp." },
+    { kr: "방법", rom: "bang-beop", vi: "Phương pháp", exKr: "한국어 단어를 빨리 외우는 방법이 있어요?", exVi: "Có phương pháp nào học nhanh từ vựng tiếng Hàn không?" },
+    { kr: "이용하다", rom: "i-yong-ha-da", vi: "Sử dụng, tận dụng", exKr: "출퇴근 시간에 지하철을 이용하면 빨라요.", exVi: "Đi tàu điện ngầm vào giờ cao điểm thì nhanh." },
+    { kr: "생각하다", rom: "saeng-gak-ha-da", vi: "Nghĩ", exKr: "이 문제에 대해 어떻게 생각하세요?", exVi: "Bạn nghĩ thế nào về vấn đề này?" },
+    { kr: "관심", rom: "gwan-sim", vi: "Sự quan tâm", exKr: "요즘 환경 문제에 관심이 많아졌어요.", exVi: "Dạo này mọi người quan tâm nhiều hơn tới môi trường." },
+    { kr: "가능하다", rom: "ga-neung-ha-da", vi: "Có thể", exKr: "내일까지 보고서 제출이 가능합니까?", exVi: "Có thể nộp báo cáo trước ngày mai không?" },
+    { kr: "결과", rom: "gyeol-gwa", vi: "Kết quả", exKr: "노력한 만큼 좋은 결과가 나올 거예요.", exVi: "Nỗ lực bao nhiêu thì sẽ có kết quả tốt bấy nhiêu." },
+    { kr: "늘다", rom: "neul-da", vi: "Tăng", exKr: "매일 연습하니까 듣기 실력이 늘었어요.", exVi: "Luyện mỗi ngày nên kỹ năng nghe tăng lên." },
+    { kr: "바꾸다", rom: "ba-kku-da", vi: "Thay đổi", exKr: "일정 때문에 회의 시간을 바꿨어요.", exVi: "Vì lịch trình nên mình đã đổi giờ họp." },
+    { kr: "노력하다", rom: "no-ryeok-ha-da", vi: "Nỗ lực", exKr: "목표를 이루기 위해 끝까지 노력합시다.", exVi: "Hãy nỗ lực đến cùng để đạt mục tiêu." },
+    { kr: "느끼다", rom: "neu-kki-da", vi: "Cảm thấy", exKr: "새벽 공기를 마시니 상쾌함을 느꼈어요.", exVi: "Hít thở không khí sớm mai thấy sảng khoái." },
+    { kr: "경우", rom: "gyeong-u", vi: "Trường hợp", exKr: "비가 올 경우에는 행사가 연기됩니다.", exVi: "Trường hợp trời mưa thì sự kiện sẽ hoãn." },
+    { kr: "상품", rom: "sang-pum", vi: "Hàng hóa", exKr: "이 매장은 신상품이 가장 먼저 들어와요.", exVi: "Cửa hàng này có hàng mới về sớm nhất." },
+    { kr: "생기다", rom: "saeng-gi-da", vi: "Xảy ra", exKr: "갑자기 일이 생겨서 먼저 퇴근했어요.", exVi: "Đột nhiên có việc phát sinh nên mình về sớm." },
+    { kr: "도움", rom: "do-um", vi: "Sự giúp đỡ", exKr: "동료의 도움으로 작업을 제시간에 마쳤어요.", exVi: "Nhờ đồng nghiệp giúp mà xong việc đúng hạn." },
+    { kr: "환경", rom: "hwan-gyeong", vi: "Môi trường", exKr: "깨끗한 작업 환경을 유지하는 게 중요해요.", exVi: "Duy trì môi trường làm việc sạch sẽ rất quan trọng." },
+    { kr: "내용", rom: "nae-yong", vi: "Nội dung", exKr: "공지 사항의 내용을 다시 확인해 보세요.", exVi: "Hãy kiểm tra lại nội dung thông báo." },
+    { kr: "상황", rom: "sang-hwang", vi: "Tình huống", exKr: "현재 라인 상황을 팀장님께 보고했어요.", exVi: "Mình đã báo cáo tình hình dây chuyền hiện tại." },
+    { kr: "바로잡다", rom: "ba-ro-jap-da", vi: "Sửa chữa, điều chỉnh", exKr: "잘못된 기록은 발견 즉시 바로잡아야 해요.", exVi: "Ghi chép sai phải chỉnh ngay khi phát hiện." },
+    { kr: "사회", rom: "sa-hoe", vi: "Xã hội", exKr: "고령화가 사회 문제로 떠오르고 있어요.", exVi: "Già hóa dân số đang nổi lên thành vấn đề xã hội." },
+    { kr: "생활", rom: "saeng-hwal", vi: "Cuộc sống, sinh hoạt", exKr: "규칙적인 생활 습관이 건강을 지켜 줘요.", exVi: "Thói quen sinh hoạt đều đặn giữ gìn sức khỏe." },
+    { kr: "이상하다", rom: "i-sang-ha-da", vi: "Kỳ lạ, khác thường", exKr: "오늘 기계 소리가 평소와 다르게 이상해요.", exVi: "Hôm nay tiếng máy khác thường so với mọi khi." },
+    { kr: "경험", rom: "gyeong-heom", vi: "Kinh nghiệm", exKr: "현장 경험이 많아서 대처가 빨라요.", exVi: "Có nhiều kinh nghiệm thực tế nên xử lý nhanh." },
+    { kr: "다양하다", rom: "da-yang-ha-da", vi: "Đa dạng", exKr: "전시회에 다양한 연령대의 관객이 왔어요.", exVi: "Triển lãm có khán giả ở nhiều độ tuổi đa dạng." },
+    { kr: "최근", rom: "choe-geun", vi: "Gần đây", exKr: "최근 날씨가 급격히 추워졌어요.", exVi: "Thời tiết gần đây lạnh đi đột ngột." },
+    { kr: "선택하다", rom: "seon-taek-ha-da", vi: "Chọn", exKr: "본인에게 맞는 학습법을 선택하세요.", exVi: "Hãy chọn phương pháp học phù hợp với bản thân." },
+    { kr: "효과", rom: "hyo-gwa", vi: "Hiệu quả", exKr: "새 필터로 바꾼 뒤 불량률이 줄어드는 효과가 있었어요.", exVi: "Sau khi đổi bộ lọc mới thì có hiệu quả giảm lỗi." },
+    { kr: "문제", rom: "mun-je", vi: "Vấn đề", exKr: "원인을 빨리 찾아야 문제를 해결할 수 있어요.", exVi: "Tìm nhanh nguyên nhân mới giải quyết được vấn đề." },
+    { kr: "자신", rom: "ja-sin", vi: "Bản thân", exKr: "스스로에 대한 믿음이 있어야 자신감이 생겨요.", exVi: "Tin vào chính mình thì mới có sự tự tin." },
+    { kr: "찾다", rom: "chat-da", vi: "Tìm", exKr: "보관함에서 예전 점검 기록을 찾았어요.", exVi: "Mình đã tìm thấy hồ sơ kiểm tra cũ trong tủ." },
+    { kr: "관계", rom: "gwan-gye", vi: "Mối quan hệ", exKr: "부서 간 협력 관계가 좋아졌어요.", exVi: "Mối quan hệ hợp tác giữa các bộ phận tốt lên." },
+    { kr: "기간", rom: "gi-gan", vi: "Thời gian, kỳ hạn", exKr: "접수 기간이 내일 오후 5시에 끝나요.", exVi: "Thời hạn nhận hồ sơ kết thúc 5h chiều mai." },
+    { kr: "전문가", rom: "jeon-mun-ga", vi: "Chuyên gia", exKr: "그 분야 전문가의 자문을 구했어요.", exVi: "Mình đã xin tư vấn của chuyên gia lĩnh vực đó." }
+  ],
+  2: [
+    { kr: "행사", rom: "haeng-sa", vi: "Sự kiện", exKr: "창립 기념 행사가 강당에서 열렸어요.", exVi: "Sự kiện kỷ niệm thành lập tổ chức ở hội trường." },
+    { kr: "대상", rom: "dae-sang", vi: "Đối tượng", exKr: "이번 교육의 대상은 신입 사원이에요.", exVi: "Đối tượng của khóa đào tạo này là nhân viên mới." },
+    { kr: "설명하다", rom: "seol-myeong-ha-da", vi: "Giải thích", exKr: "변경된 절차를 팀원들에게 설명했어요.", exVi: "Mình đã giải thích quy trình mới cho cả nhóm." },
+    { kr: "연구", rom: "yeon-gu", vi: "Nghiên cứu", exKr: "배터리 수명을 늘리는 연구가 계속되고 있어요.", exVi: "Nghiên cứu kéo dài tuổi thọ pin vẫn tiếp tục." },
+    { kr: "직접", rom: "jik-jeop", vi: "Trực tiếp", exKr: "현장에 직접 가서 상태를 확인해 볼게요.", exVi: "Mình sẽ xuống tận nơi kiểm tra trực tiếp." },
+    { kr: "대부분", rom: "dae-bu-bun", vi: "Hầu hết", exKr: "직원 대부분이 온라인 신청을 이용해요.", exVi: "Hầu hết nhân viên dùng đăng ký trực tuyến." },
+    { kr: "물건", rom: "mul-geon", vi: "Vật, đồ vật", exKr: "파손되기 쉬운 물건은 조심히 다루세요.", exVi: "Đồ dễ vỡ thì hãy thao tác cẩn thận." },
+    { kr: "안내하다", rom: "an-nae-ha-da", vi: "Hướng dẫn", exKr: "방문객에게 안전 수칙을 먼저 안내했어요.", exVi: "Mình đã hướng dẫn quy tắc an toàn cho khách trước." },
+    { kr: "직장", rom: "jik-jang", vi: "Nơi làm việc", exKr: "직장과 집이 가까워서 출퇴근이 편해요.", exVi: "Chỗ làm gần nhà nên đi lại tiện." },
+    { kr: "참여하다", rom: "cham-yeo-ha-da", vi: "Tham gia", exKr: "전 직원이 봉사 활동에 참여했어요.", exVi: "Toàn bộ nhân viên đã tham gia hoạt động tình nguyện." },
+    { kr: "시작하다", rom: "si-jak-ha-da", vi: "Bắt đầu", exKr: "오전 8시에 교대 작업을 시작합니다.", exVi: "Bắt đầu ca làm việc lúc 8 giờ sáng." },
+    { kr: "변화", rom: "byeon-hwa", vi: "Sự thay đổi", exKr: "온도 변화에 따라 수치가 조금 달라져요.", exVi: "Theo biến đổi nhiệt độ, chỉ số sẽ hơi khác." },
+    { kr: "편하다", rom: "pyeon-ha-da", vi: "Thoải mái", exKr: "이 의자는 오래 앉아 있어도 편해요.", exVi: "Ghế này ngồi lâu vẫn thoải mái." },
+    { kr: "성공하다", rom: "seong-gong-ha-da", vi: "Thành công", exKr: "철저한 준비 덕분에 프로젝트에 성공했어요.", exVi: "Nhờ chuẩn bị kỹ nên dự án đã thành công." },
+    { kr: "영향", rom: "yeong-hyang", vi: "Ảnh hưởng", exKr: "습도가 높아지면 공정에 영향을 줄 수 있어요.", exVi: "Độ ẩm tăng cao có thể ảnh hưởng tới công đoạn." },
+    { kr: "걱정하다", rom: "geok-jeong-ha-da", vi: "Lo lắng", exKr: "재고 부족을 걱정해서 미리 발주했어요.", exVi: "Lo thiếu tồn kho nên mình đặt hàng trước." },
+    { kr: "교통", rom: "gyo-tong", vi: "Giao thông", exKr: "명절에는 고속도로 교통이 혼잡해요.", exVi: "Dịp lễ giao thông cao tốc rất đông đúc." },
+    { kr: "모으다", rom: "mo-eu-da", vi: "Gom, tiết kiệm", exKr: "여행 경비를 모으려고 매달 저축해요.", exVi: "Mình tiết kiệm hàng tháng để gom tiền đi du lịch." },
+    { kr: "세계", rom: "se-gye", vi: "Thế giới", exKr: "세계 여러 나라와 기술 교류를 해요.", exVi: "Giao lưu kỹ thuật với nhiều nước trên thế giới." },
+    { kr: "신청", rom: "sin-cheong", vi: "Đăng ký", exKr: "연차 신청은 사내 시스템에서 해요.", exVi: "Đăng ký nghỉ phép làm trên hệ thống nội bộ." },
+    { kr: "오히려", rom: "o-hi-ryeo", vi: "Ngược lại", exKr: "서두르다가 오히려 실수가 더 늘었어요.", exVi: "Vội vàng thì ngược lại càng dễ mắc lỗi." },
+    { kr: "지역", rom: "ji-yeok", vi: "Khu vực", exKr: "지역마다 기후 차이가 꽤 커요.", exVi: "Chênh lệch khí hậu giữa các khu vực khá lớn." },
+    { kr: "판매하다", rom: "pan-mae-ha-da", vi: "Bán", exKr: "이 모델은 내년부터 해외에서도 판매해요.", exVi: "Mẫu này từ năm sau cũng bán ở nước ngoài." },
+    { kr: "계속", rom: "gye-sok", vi: "Tiếp tục", exKr: "비상 점검을 계속 진행할 예정입니다.", exVi: "Dự định tiếp tục tiến hành kiểm tra khẩn." },
+    { kr: "버리다", rom: "beo-ri-da", vi: "Vứt đi", exKr: "폐자재는 지정된 통에 분리해서 버리세요.", exVi: "Phế liệu hãy phân loại và bỏ đúng thùng." },
+    { kr: "경력", rom: "gyeong-nyeok", vi: "Kinh nghiệm làm việc", exKr: "관련 경력 3년 이상인 사람을 뽑아요.", exVi: "Tuyển người có kinh nghiệm liên quan từ 3 năm." },
+    { kr: "계획", rom: "gye-hoek", vi: "Kế hoạch", exKr: "월간 생산 계획을 다시 검토해 봅시다.", exVi: "Hãy rà soát lại kế hoạch sản xuất tháng." },
+    { kr: "끝나다", rom: "kkeut-na-da", vi: "Kết thúc", exKr: "점검이 끝나면 라인을 재가동할게요.", exVi: "Kiểm tra xong mình sẽ chạy lại dây chuyền." },
+    { kr: "어리다", rom: "eo-ri-da", vi: "Trẻ", exKr: "아직 어린아이라서 보호자의 도움이 필요해요.", exVi: "Còn nhỏ tuổi nên cần người lớn hỗ trợ." },
+    { kr: "직원", rom: "jik-won", vi: "Nhân viên", exKr: "신규 직원을 대상으로 안전 교육을 했어요.", exVi: "Đã đào tạo an toàn cho nhân viên mới." },
+    { kr: "관리", rom: "gwan-ri", vi: "Quản lý", exKr: "재고 관리가 정확해야 납기를 맞출 수 있어요.", exVi: "Quản lý tồn kho chuẩn mới kịp giao hàng." },
+    { kr: "사실", rom: "sa-sil", vi: "Sự thật", exKr: "사실 그 보고서는 어제 이미 수정됐어요.", exVi: "Thật ra báo cáo đó hôm qua đã sửa rồi." },
+    { kr: "불편하다", rom: "bul-pyeon-ha-da", vi: "Bất tiện", exKr: "메뉴 위치가 바뀌어서 처음엔 불편했어요.", exVi: "Đổi vị trí menu nên lúc đầu hơi bất tiện." }
+  ],
+  3: [
+    { kr: "소비", rom: "so-bi", vi: "Tiêu dùng", exKr: "에너지 소비를 줄이기 위해 절전 모드를 써요.", exVi: "Dùng chế độ tiết kiệm điện để giảm tiêu thụ." },
+    { kr: "실제로", rom: "sil-je-ro", vi: "Thực tế", exKr: "설명보다 실제로 써 보면 훨씬 쉬워요.", exVi: "Dùng thực tế dễ hơn nhiều so với nghe giải thích." },
+    { kr: "충분하다", rom: "chung-bun-ha-da", vi: "Đầy đủ", exKr: "시험 준비할 시간이 아직 충분해요.", exVi: "Thời gian ôn thi vẫn còn đầy đủ." },
+    { kr: "표현하다", rom: "pyo-hyeon-ha-da", vi: "Biểu hiện", exKr: "감정을 말로 정확히 표현하기가 어려워요.", exVi: "Khó diễn đạt chính xác cảm xúc bằng lời." },
+    { kr: "해결하다", rom: "hae-gyeol-ha-da", vi: "Giải quyết", exKr: "팀이 함께 논의해서 문제를 해결했어요.", exVi: "Cả nhóm thảo luận cùng nhau giải quyết vấn đề." },
+    { kr: "개인", rom: "gae-in", vi: "Cá nhân", exKr: "개인 정보 보호를 위해 비밀번호를 바꾸세요.", exVi: "Đổi mật khẩu để bảo vệ thông tin cá nhân." },
+    { kr: "경제", rom: "gyeong-je", vi: "Kinh tế", exKr: "환율 변동이 수출 경제에 영향을 줘요.", exVi: "Biến động tỷ giá tác động tới kinh tế xuất khẩu." },
+    { kr: "늦다", rom: "neut-da", vi: "Muộn, trễ", exKr: "회의에 늦지 않도록 10분 일찍 출발해요.", exVi: "Xuất phát sớm 10 phút để không trễ họp." },
+    { kr: "따라하다", rom: "tta-ra-ha-da", vi: "Bắt chước", exKr: "원어민 발음을 따라 하면서 연습해 보세요.", exVi: "Hãy luyện tập bằng cách bắt chước phát âm bản xứ." },
+    { kr: "인기", rom: "in-gi", vi: "Sự nổi tiếng", exKr: "그 기능은 출시되자마자 인기가 많았어요.", exVi: "Tính năng đó nổi tiếng ngay khi ra mắt." },
+    { kr: "장단점", rom: "jang-dan-jeom", vi: "Ưu và nhược điểm", exKr: "두 방식의 장단점을 비교해 봅시다.", exVi: "Hãy so sánh ưu và nhược điểm của hai cách." },
+    { kr: "지키다", rom: "ji-ki-da", vi: "Giữ, tuân thủ", exKr: "작업 순서를 철저히 지켜야 안전해요.", exVi: "Tuân thủ nghiêm thứ tự thao tác mới an toàn." },
+    { kr: "통하다", rom: "tong-ha-da", vi: "Thông qua", exKr: "담당자를 통해서만 자료 요청이 돼요.", exVi: "Chỉ yêu cầu tài liệu thông qua người phụ trách." },
+    { kr: "참가하다", rom: "cham-ga-ha-da", vi: "Tham gia", exKr: "사내 아이디어 공모전에 참가했어요.", exVi: "Mình đã tham gia cuộc thi ý tưởng nội bộ." },
+    { kr: "문화", rom: "mun-hwa", vi: "Văn hóa", exKr: "한국의 회식 문화를 처음엔 낯설어했어요.", exVi: "Lúc đầu mình hơi lạ với văn hóa ăn nhậu ở Hàn." },
+    { kr: "받다", rom: "bat-da", vi: "Nhận", exKr: "오전에 검수 완료 메일을 받았어요.", exVi: "Sáng nay mình nhận được mail nghiệm thu xong." },
+    { kr: "발생", rom: "bal-saeng", vi: "Sự phát sinh", exKr: "설비 이상 발생 시 즉시 정지 버튼을 누르세요.", exVi: "Khi phát sinh lỗi thiết bị hãy bấm dừng ngay." },
+    { kr: "심하다", rom: "sim-ha-da", vi: "Nặng, nghiêm trọng", exKr: "미세먼지가 심한 날에는 마스크를 쓰세요.", exVi: "Ngày bụi mịn nặng hãy đeo khẩu trang." },
+    { kr: "장소", rom: "jang-so", vi: "Địa điểm", exKr: "면접 장소가 3층 회의실로 바뀌었어요.", exVi: "Địa điểm phỏng vấn đổi sang phòng họp tầng 3." },
+    { kr: "제대로", rom: "je-dae-ro", vi: "Một cách đúng đắn", exKr: "장비가 제대로 작동하는지 먼저 점검하세요.", exVi: "Kiểm tra trước xem thiết bị chạy đúng chưa." },
+    { kr: "개발하다", rom: "gae-bal-ha-da", vi: "Phát triển", exKr: "업무 시간을 줄이는 도구를 개발했어요.", exVi: "Mình đã phát triển công cụ rút ngắn giờ làm." },
+    { kr: "구입하다", rom: "gu-ip-ha-da", vi: "Mua", exKr: "필요한 소모품은 목록을 적어 구입해요.", exVi: "Vật tư cần thiết thì liệt kê rồi mua." },
+    { kr: "기분", rom: "gi-bun", vi: "Tâm trạng", exKr: "일이 잘 풀려서 오늘 기분이 좋아요.", exVi: "Công việc trôi chảy nên hôm nay tâm trạng tốt." },
+    { kr: "기억", rom: "gi-eok", vi: "Ký ức", exKr: "그때의 기억이 아직도 생생해요.", exVi: "Ký ức lúc đó đến giờ vẫn còn rõ nét." },
+    { kr: "기회", rom: "gi-hoe", vi: "Cơ hội", exKr: "이번 연수는 시야를 넓힐 좋은 기회예요.", exVi: "Đợt tập huấn này là cơ hội tốt mở rộng góc nhìn." },
+    { kr: "무료", rom: "mu-ryo", vi: "Miễn phí", exKr: "주차장은 처음 1시간 동안 무료예요.", exVi: "Bãi đỗ xe miễn phí 1 giờ đầu." },
+    { kr: "상대방", rom: "sang-dae-bang", vi: "Đối phương", exKr: "상대방의 의견을 끝까지 듣는 게 좋아요.", exVi: "Nên lắng nghe ý kiến đối phương đến hết." },
+    { kr: "색", rom: "saek", vi: "Màu sắc", exKr: "라벨 색으로 등급을 구분하고 있어요.", exVi: "Phân loại cấp độ bằng màu sắc nhãn dán." },
+    { kr: "알려주다", rom: "al-ryeo-ju-da", vi: "Cho biết", exKr: "결과가 나오면 바로 알려 주세요.", exVi: "Có kết quả thì báo cho mình ngay." },
+    { kr: "포함되다", rom: "po-ham-doe-da", vi: "Được bao gồm", exKr: "운임에 포장비도 포함되어 있어요.", exVi: "Phí vận chuyển đã bao gồm cả phí đóng gói." },
+    { kr: "힘", rom: "him", vi: "Sức mạnh", exKr: "작은 습관들이 모여 큰 힘을 만들어요.", exVi: "Thói quen nhỏ gom lại tạo nên sức mạnh lớn." },
+    { kr: "대회", rom: "dae-hoe", vi: "Cuộc thi", exKr: "주말에 열리는 마라톤 대회에 나가요.", exVi: "Cuối tuần mình tham gia giải chạy marathon." },
+    { kr: "발표", rom: "bal-pyo", vi: "Bài thuyết trình, công bố", exKr: "내일 오전 팀 과제 발표가 있어요.", exVi: "Sáng mai có buổi thuyết trình bài tập nhóm." }
+  ],
+  4: [
+    { kr: "소개하다", rom: "so-gae-ha-da", vi: "Giới thiệu", exKr: "새로 합류한 엔지니어를 소개할게요.", exVi: "Mình xin giới thiệu kỹ sư mới gia nhập." },
+    { kr: "역할", rom: "yeok-hal", vi: "Vai trò", exKr: "각자의 역할을 명확히 나누는 게 좋아요.", exVi: "Nên chia rõ vai trò của từng người." },
+    { kr: "일반적", rom: "il-ban-jeok", vi: "Phổ biến, nói chung", exKr: "일반적인 경우보다 처리 속도가 빨라요.", exVi: "Tốc độ xử lý nhanh hơn trường hợp thông thường." },
+    { kr: "입장", rom: "ip-jang", vi: "Lối vào, lập trường", exKr: "현장 사정을 고려한 입장도 이해해야 해요.", exVi: "Cũng cần hiểu lập trường xét tới thực tế hiện trường." },
+    { kr: "자료", rom: "ja-ryo", vi: "Tài liệu", exKr: "참고 자료를 폴더에 정리해 뒀어요.", exVi: "Mình đã sắp xếp tài liệu tham khảo vào thư mục." },
+    { kr: "제품", rom: "je-pum", vi: "Sản phẩm", exKr: "출하 전에 제품 외관을 전수 검사해요.", exVi: "Kiểm tra toàn bộ ngoại quan sản phẩm trước xuất." },
+    { kr: "주변", rom: "ju-byeon", vi: "Xung quanh", exKr: "작업대 주변을 항상 깔끔하게 유지하세요.", exVi: "Luôn giữ khu vực quanh bàn làm việc gọn gàng." },
+    { kr: "주의 사항", rom: "ju-ui sa-hang", vi: "Những điều cần chú ý", exKr: "사용 전에 주의 사항을 꼭 읽어 보세요.", exVi: "Hãy đọc kỹ lưu ý trước khi sử dụng." },
+    { kr: "피해", rom: "pi-hae", vi: "Thiệt hại", exKr: "태풍 피해를 줄이기 위해 미리 대비했어요.", exVi: "Đã chuẩn bị trước để giảm thiệt hại do bão." },
+    { kr: "부탁", rom: "bu-tak", vi: "Sự nhờ vả", exKr: "잠깐만 그 파일 좀 보내 달라고 부탁할게요.", exVi: "Nhờ bạn gửi giúp mình file đó một lát nhé." },
+    { kr: "고르다", rom: "go-reu-da", vi: "Chọn", exKr: "가장 적합한 옵션을 골라 보세요.", exVi: "Hãy chọn phương án phù hợp nhất." },
+    { kr: "돌아가다", rom: "do-ra-ga-da", vi: "Trở về", exKr: "점검을 마치고 사무실로 돌아갔어요.", exVi: "Kiểm tra xong mình quay lại văn phòng." },
+    { kr: "들어오다", rom: "deu-reo-da", vi: "Đi vào", exKr: "자재가 창고로 막 들어왔어요.", exVi: "Vật tư vừa mới nhập vào kho." },
+    { kr: "사고", rom: "sa-go", vi: "Tai nạn", exKr: "안전 장비를 착용하면 사고를 줄일 수 있어요.", exVi: "Mang đồ bảo hộ thì giảm được tai nạn." },
+    { kr: "소리", rom: "so-ri", vi: "Âm thanh", exKr: "모터에서 평소와 다른 소리가 나요.", exVi: "Động cơ phát ra tiếng kêu khác thường." },
+    { kr: "연락하다", rom: "yeol-lak-ha-da", vi: "Liên lạc", exKr: "도착하면 바로 연락해 주세요.", exVi: "Tới nơi thì liên lạc cho mình ngay." },
+    { kr: "모습", rom: "mo-seup", vi: "Diện mạo, hình dáng", exKr: "새로 단장한 공장의 모습이 깔끔해요.", exVi: "Diện mạo nhà máy sửa sang lại rất gọn đẹp." },
+    { kr: "오래되다", rom: "o-rae-doe-da", vi: "Cũ", exKr: "오래된 케이블은 새것으로 교체했어요.", exVi: "Cáp cũ đã được thay bằng loại mới." },
+    { kr: "원인", rom: "won-in", vi: "Nguyên nhân", exKr: "불량의 원인을 정확히 분석해야 해요.", exVi: "Cần phân tích chính xác nguyên nhân lỗi." },
+    { kr: "인간", rom: "in-gan", vi: "Con người", exKr: "기술 발전이 인간의 삶을 바꾸고 있어요.", exVi: "Phát triển công nghệ đang đổi thay đời sống con người." },
+    { kr: "잃다", rom: "il-ta", vi: "Mất", exKr: "침착함을 잃지 않고 대응하는 게 중요해요.", exVi: "Giữ bình tĩnh và ứng phó rất quan trọng." },
+    { kr: "자리", rom: "ja-ri", vi: "Chỗ ngồi", exKr: "회의 시작 전까지 각자 자리에 앉아 주세요.", exVi: "Trước khi họp hãy ngồi vào chỗ của mình." },
+    { kr: "조사하다", rom: "jo-sa-ha-da", vi: "Điều tra", exKr: "원인을 파악하려고 현장 데이터를 조사했어요.", exVi: "Mình đã khảo sát dữ liệu hiện trường để tìm nguyên nhân." },
+    { kr: "주민", rom: "ju-min", vi: "Cư dân", exKr: "지역 주민들이 설명회에 참석했어요.", exVi: "Cư dân địa phương đã tham dự buổi giải đáp." },
+    { kr: "차이", rom: "cha-i", vi: "Sự khác biệt", exKr: "두 버전 사이의 차이를 표로 정리했어요.", exVi: "Mình tổng hợp khác biệt giữa 2 bản thành bảng." },
+    { kr: "책임", rom: "chaek-im", vi: "Trách nhiệm", exKr: "맡은 업무에 끝까지 책임을 져야 해요.", exVi: "Phải chịu trách nhiệm đến cùng với việc được giao." },
+    { kr: "행동하다", rom: "haeng-dong-ha-da", vi: "Hành động", exKr: "근거를 확인한 뒤에 행동하는 게 안전해요.", exVi: "Xác nhận căn cứ rồi mới hành động sẽ an toàn." },
+    { kr: "확인하다", rom: "hwak-in-ha-da", vi: "Xác nhận", exKr: "발송 전에 수량과 모델명을 꼭 확인하세요.", exVi: "Trước khi gửi nhớ kiểm tra số lượng và tên mẫu." },
+    { kr: "광고", rom: "gwang-go", vi: "Quảng cáo", exKr: "신제품 광고가 SNS에서 화제예요.", exVi: "Quảng cáo sản phẩm mới đang hot trên mạng xã hội." },
+    { kr: "급하다", rom: "geup-ha-da", vi: "Gấp, khẩn cấp", exKr: "급한 건이라서 먼저 처리해 드릴게요.", exVi: "Vì là việc gấp nên mình xử lý trước cho." },
+    { kr: "실시하다", rom: "sil-si-ha-da", vi: "Thực hiện", exKr: "매월 정기 점검을 실시하고 있어요.", exVi: "Hàng tháng đều thực hiện kiểm tra định kỳ." },
+    { kr: "작품", rom: "jak-pum", vi: "Tác phẩm", exKr: "전시관에 수준 높은 작품이 많았어요.", exVi: "Phòng trưng bày có nhiều tác phẩm chất lượng cao." },
+    { kr: "적극적", rom: "jeok-geuk-jeok", vi: "Tích cực", exKr: "개선 활동에 적극적으로 참여해 주세요.", exVi: "Hãy tham gia tích cực vào hoạt động cải tiến." }
+  ],
+  5: [
+    { kr: "정보", rom: "jeong-bo", vi: "Thông tin", exKr: "최신 정보를 공유해 주셔서 감사합니다.", exVi: "Cảm ơn bạn đã chia sẻ thông tin mới nhất." },
+    { kr: "할인되다", rom: "hal-in-doe-da", vi: "Được giảm giá", exKr: "회원가로 구매하면 10% 할인돼요.", exVi: "Mua giá thành viên sẽ được giảm 10%." },
+    { kr: "활용하다", rom: "hwal-yong-ha-da", vi: "Tận dụng", exKr: "자동화 도구를 활용하면 실수를 줄일 수 있어요.", exVi: "Tận dụng công cụ tự động hóa giúp giảm lỗi." },
+    { kr: "꿈", rom: "kkum", vi: "Giấc mơ, ước mơ", exKr: "어릴 때부터 품어 온 꿈을 이루고 싶어요.", exVi: "Mình muốn thực hiện ước mơ ấp ủ từ nhỏ." },
+    { kr: "노인", rom: "no-in", vi: "Người già", exKr: "노인 복지 시설이 점점 늘어나고 있어요.", exVi: "Cơ sở phúc lợi cho người cao tuổi đang tăng dần." },
+    { kr: "반면", rom: "ban-myeon", vi: "Mặt khác", exKr: "비용은 줄었지만 반면에 준비 시간이 늘었어요.", exVi: "Chi phí giảm nhưng mặt khác thời gian chuẩn bị tăng." },
+    { kr: "자기", rom: "ja-gi", vi: "Bản thân", exKr: "자기 관리가 철저한 사람은 신뢰를 얻어요.", exVi: "Người quản lý bản thân chặt chẽ sẽ tạo được uy tín." },
+    { kr: "키우다", rom: "ki-u-da", vi: "Nuôi, tăng", exKr: "독서 습관을 키우면 어휘력이 늘어요.", exVi: "Nuôi thói quen đọc sách thì vốn từ sẽ tăng." },
+    { kr: "해외", rom: "hae-oe", vi: "Nước ngoài", exKr: "해외 출장 전에 비자와 일정을 챙기세요.", exVi: "Trước công tác nước ngoài nhớ lo visa và lịch." },
+    { kr: "각종", rom: "gak-jong", vi: "Các loại", exKr: "각종 서류는 기한 내에 제출해 주세요.", exVi: "Các loại giấy tờ hãy nộp trong thời hạn." },
+    { kr: "고민", rom: "go-min", vi: "Sự lo lắng, trăn trở", exKr: "이직 문제로 며칠째 고민 중이에요.", exVi: "Mình đang trăn trở mấy hôm nay về chuyện đổi việc." },
+    { kr: "글", rom: "geul", vi: "Bài viết", exKr: "핵심이 잘 드러나게 글을 써 보세요.", exVi: "Hãy viết sao cho ý chính nổi bật rõ ràng." },
+    { kr: "따르다", rom: "tta-reu-da", vi: "Theo, theo sau", exKr: "매뉴얼에 따라 순서대로 진행하세요.", exVi: "Hãy tiến hành lần lượt theo sổ tay hướng dẫn." },
+    { kr: "모집", rom: "mo-jip", vi: "Tuyển dụng", exKr: "생산직 신입 사원 모집 공고가 났어요.", exVi: "Đã có thông báo tuyển dụng nhân viên sản xuất mới." },
+    { kr: "믿다", rom: "mit-da", vi: "Tin tưởng", exKr: "동료들의 실력을 믿고 맡겼어요.", exVi: "Tin năng lực đồng nghiệp nên mình giao phó." },
+    { kr: "부족하다", rom: "bu-jok-ha-da", vi: "Thiếu", exKr: "설명 시간이 조금 부족해서 핵심만 말했어요.", exVi: "Thời gian giải thích hơi thiếu nên chỉ nói ý chính." },
+    { kr: "상태", rom: "sang-tae", vi: "Tình trạng", exKr: "장비 상태를 기록지에 남겨 두세요.", exVi: "Ghi lại tình trạng thiết bị vào phiếu." },
+    { kr: "시민", rom: "si-min", vi: "Công dân", exKr: "시민들의 협조 덕분에 행사가 무사히 끝났어요.", exVi: "Nhờ người dân hợp tác nên sự kiện kết thúc suôn sẻ." },
+    { kr: "공연", rom: "gong-yeon", vi: "Buổi biểu diễn", exKr: "주말 저녁에 야외 공연이 열려요.", exVi: "Tối cuối tuần có buổi biểu diễn ngoài trời." },
+    { kr: "여성", rom: "yeo-seong", vi: "Nữ giới", exKr: "여성 인력의 비율이 꾸준히 높아지고 있어요.", exVi: "Tỷ lệ nhân lực nữ đang tăng đều đặn." },
+    { kr: "역사", rom: "yeok-sa", vi: "Lịch sử", exKr: "그 건물은 오랜 역사를 가지고 있어요.", exVi: "Tòa nhà đó có lịch sử lâu đời." },
+    { kr: "예전", rom: "ye-jeon", vi: "Ngày xưa", exKr: "예전보다 출퇴근 길이 훨씬 나아졌어요.", exVi: "Đường đi làm cải thiện hơn xưa rất nhiều." },
+    { kr: "원하다", rom: "won-ha-da", vi: "Mong muốn", exKr: "원하는 조건을 구체적으로 적어 주세요.", exVi: "Hãy ghi cụ thể điều kiện bạn mong muốn." },
+    { kr: "유지하다", rom: "yu-ji-ha-da", vi: "Duy trì", exKr: "품질 기준을 일정하게 유지해야 해요.", exVi: "Phải duy trì tiêu chuẩn chất lượng ổn định." },
+    { kr: "이해하다", rom: "i-hae-ha-da", vi: "Hiểu", exKr: "상대방의 입장을 이해하면 대화가 쉬워져요.", exVi: "Hiểu lập trường đối phương thì dễ trao đổi hơn." },
+    { kr: "정리하다", rom: "jeong-ri-ha-da", vi: "Sắp xếp, dọn dẹp", exKr: "퇴근 전에 책상 위를 정리해 두세요.", exVi: "Trước khi về hãy dọn dẹp gọn mặt bàn." },
+    { kr: "방식", rom: "bang-sik", vi: "Phương thức", exKr: "업무 방식이 조금씩 바뀌고 있어요.", exVi: "Phương thức làm việc đang đổi dần." },
+    { kr: "감정", rom: "gam-jeong", vi: "Cảm xúc", exKr: "감정을 조절하면서 차분히 설명했어요.", exVi: "Mình kiềm chế cảm xúc và giải thích bình tĩnh." },
+    { kr: "과학", rom: "gwa-hak", vi: "Khoa học", exKr: "과학 기술이 교육 현장에도 스며들고 있어요.", exVi: "Khoa học công nghệ đang thấm vào cả giáo dục." },
+    { kr: "나타나다", rom: "na-ta-na-da", vi: "Xuất hiện", exKr: "점검 후 이상 징후가 나타나지 않았어요.", exVi: "Sau kiểm tra không xuất hiện dấu hiệu bất thường." },
+    { kr: "따로", rom: "tta-ro", vi: "Riêng biệt", exKr: "불량품은 정상품과 따로 보관하세요.", exVi: "Hàng lỗi để riêng tách khỏi hàng đạt." },
+    { kr: "밝히다", rom: "bal-ki-da", vi: "Làm sáng tỏ", exKr: "조사 결과로 사고 원인이 밝혀졌어요.", exVi: "Kết quả điều tra đã làm rõ nguyên nhân sự cố." },
+    { kr: "벌써", rom: "beol-sseo", vi: "Đã", exKr: "벌써 165단어를 외웠네요!", exVi: "Đã thuộc tới 165 từ rồi cơ đấy!" }
+  ],
+    6: [
+    { kr: "삶", rom: "sam", vi: "Cuộc sống", exKr: "건강한 삶을 위해 규칙적으로 운동해요.", exVi: "Tập thể dục đều đặn để có cuộc sống khỏe mạnh." },
+    { kr: "성격", rom: "seong-gyeok", vi: "Tính cách", exKr: "그 친구는 성격이 밝아서 금방 친해져요.", exVi: "Bạn đó tính cách cởi mở nên mau thân." },
+    { kr: "습관", rom: "seup-gwan", vi: "Thói quen", exKr: "메모하는 습관을 들이면 실수가 줄어요.", exVi: "Tạo thói quen ghi chú sẽ giảm sai sót." },
+    { kr: "업무", rom: "eom-mu", vi: "Công việc", exKr: "오늘 업무 분담을 다시 확인해 주세요.", exVi: "Hãy kiểm tra lại phân công công việc hôm nay." },
+    { kr: "위험하다", rom: "wi-heom-ha-da", vi: "Nguy hiểm", exKr: "보호구 없이 설비에 가까이 가면 위험해요.", exVi: "Đến gần thiết bị không đồ bảo hộ rất nguy hiểm." },
+    { kr: "자녀", rom: "ja-nyeo", vi: "Con cái", exKr: "자녀 교육비 지원 제도가 생겼어요.", exVi: "Đã có chính sách hỗ trợ chi phí nuôi con." },
+    { kr: "자연스럽다", rom: "ja-yeon-seu-reop-da", vi: "Tự nhiên", exKr: "발음이 아주 자연스러워서 원어민 같아요.", exVi: "Phát âm tự nhiên như người bản xứ." },
+    { kr: "치료하다", rom: "chi-ryo-ha-da", vi: "Điều trị", exKr: "초기에 치료해야 빨리 나을 수 있어요.", exVi: "Điều trị sớm mới mau khỏi." },
+    { kr: "함께", rom: "ham-kke", vi: "Cùng nhau", exKr: "모두가 함께 노력해서 목표를 달성했어요.", exVi: "Mọi người cùng nỗ lực nên đạt mục tiêu." },
+    { kr: "혼자", rom: "hon-ja", vi: "Một mình", exKr: "주말에는 혼자 카페에서 책을 읽어요.", exVi: "Cuối tuần mình đọc sách ở quán một mình." },
+    { kr: "등등", rom: "deung-deung", vi: "Vân vân", exKr: "문구류, 케이블, 라벨 등등을 주문했어요.", exVi: "Mình đã đặt văn phòng phẩm, cáp, nhãn v.v." },
+    { kr: "국내", rom: "gung-nae", vi: "Trong nước", exKr: "국내 시장 반응이 생각보다 좋아요.", exVi: "Phản ứng thị trường trong nước tốt hơn dự kiến." },
+    { kr: "기능", rom: "gi-neung", vi: "Chức năng", exKr: "새 버전에는 자동 저장 기능이 추가됐어요.", exVi: "Bản mới thêm chức năng tự lưu." },
+    { kr: "꾸준히", rom: "kku-jun-hi", vi: "Đều đặn", exKr: "매일 30분씩 꾸준히 복습하고 있어요.", exVi: "Mình ôn tập đều đặn mỗi ngày 30 phút." },
+    { kr: "맛", rom: "mat", vi: "Vị", exKr: "이 국은 담백해서 질리지 않는 맛이에요.", exVi: "Canh này thanh đạm nên ăn không ngán." },
+    { kr: "신경", rom: "sin-gyeong", vi: "Sự quan tâm, thần kinh", exKr: "사소한 말에 너무 신경 쓰지 마세요.", exVi: "Đừng bận tâm quá đến lời nói nhỏ nhặt." },
+    { kr: "심각하다", rom: "sim-gak-ha-da", vi: "Nghiêm trọng", exKr: "불량 추세가 심각해지기 전에 조치해야 해요.", exVi: "Phải xử lý trước khi xu hướng lỗi nghiêm trọng." },
+    { kr: "인정하다", rom: "in-jeong-ha-da", vi: "Công nhận", exKr: "모두가 그의 실력을 인정했어요.", exVi: "Ai cũng công nhận năng lực của anh ấy." },
+    { kr: "진행되다", rom: "jin-haeng-doe-da", vi: "Được tiến hành", exKr: "교육은 오전과 오후로 나뉘어 진행돼요.", exVi: "Đào tạo chia làm sáng và chiều để tiến hành." },
+    { kr: "하루", rom: "ha-ru", vi: "Một ngày", exKr: "하루 일과를 마치고 집에 돌아왔어요.", exVi: "Xong việc một ngày mình về nhà." },
+    { kr: "행복하다", rom: "haeng-bok-ha-da", vi: "Hạnh phúc", exKr: "가족과 함께 식사할 때 가장 행복해요.", exVi: "Ăn cơm cùng gia đình là hạnh phúc nhất." },
+    { kr: "적당하다", rom: "jeok-dang-ha-da", vi: "Thích hợp", exKr: "이 온도가 작업하기에 가장 적당해요.", exVi: "Nhiệt độ này thích hợp nhất để làm việc." },
+    { kr: "정부", rom: "jeong-bu", vi: "Chính phủ", exKr: "정부에서 친환경 정책을 발표했어요.", exVi: "Chính phủ công bố chính sách thân thiện môi trường." },
+    { kr: "내리다", rom: "nae-ri-da", vi: "Giảm, hạ xuống", exKr: "겨울이 되면서 기온이 크게 내렸어요.", exVi: "Vào đông nhiệt độ hạ xuống nhiều." },
+    { kr: "동료", rom: "dong-ryo", vi: "Đồng nghiệp", exKr: "동료들과 의견을 나누며 해결책을 찾았어요.", exVi: "Trao đổi với đồng nghiệp để tìm cách giải quyết." },
+    { kr: "떠나다", rom: "tteo-na-da", vi: "Rời đi", exKr: "이른 아침에 출장지로 떠났어요.", exVi: "Sáng sớm mình khởi hành đi công tác." },
+    { kr: "그만두다", rom: "geu-man-du-da", vi: "Thôi, nghỉ việc", exKr: "건강 문제로 아르바이트를 그만뒀어요.", exVi: "Vì sức khỏe nên mình nghỉ làm thêm." },
+    { kr: "무조건", rom: "mu-jo-geon", vi: "Vô điều kiện", exKr: "무조건 외우기보다 예문으로 이해하세요.", exVi: "Đừng học vẹt vô điều kiện, hãy hiểu qua ví dụ." },
+    { kr: "물론", rom: "mul-lon", vi: "Tất nhiên", exKr: "물론 비상시에는 예외가 적용돼요.", exVi: "Tất nhiên trường hợp khẩn cấp có ngoại lệ." },
+    { kr: "바라다", rom: "ba-ra-da", vi: "Mong muốn", exKr: "이번 시험에서 좋은 성적을 거두길 바라요.", exVi: "Mong kỳ thi này bạn đạt điểm tốt." },
+    { kr: "발명되다", rom: "bal-myeong-doe-da", vi: "Được phát minh", exKr: "전기가 발명되면서 생활이 크게 변했어요.", exVi: "Khi điện được phát minh, đời sống đổi lớn." },
+    { kr: "방문", rom: "bang-mun", vi: "Chuyến thăm", exKr: "거래처 담당자가 내일 공장을 방문해요.", exVi: "Người phụ trách đối tác mai thăm nhà máy." },
+    { kr: "방송", rom: "bang-song", vi: "Phát thanh, truyền hình", exKr: "그 다큐멘터리는 어제 저녁 방송됐어요.", exVi: "Phim tài liệu đó phát sóng tối qua." }
+  ],
+  7: [
+    { kr: "붙다", rom: "but-da", vi: "Dính, đỗ (kỳ thi)", exKr: "열심히 준비한 덕분에 시험에 붙었어요.", exVi: "Nhờ chuẩn bị kỹ nên mình đã đỗ kỳ thi." },
+    { kr: "비슷하다", rom: "bi-seut-ha-da", vi: "Giống nhau", exKr: "두 모델의 사양이 꽤 비슷해요.", exVi: "Cấu hình hai mẫu khá giống nhau." },
+    { kr: "상담하다", rom: "sang-dam-ha-da", vi: "Tư vấn", exKr: "진로 고민이 있어서 교수님과 상담했어요.", exVi: "Có băn khoăn định hướng nên mình gặp giáo sư tư vấn." },
+    { kr: "시설", rom: "si-seol", vi: "Cơ sở vật chất", exKr: "복지 시설이 잘 갖춰져 있어서 만족해요.", exVi: "Cơ sở phúc lợi đầy đủ nên rất hài lòng." },
+    { kr: "실수", rom: "sil-su", vi: "Lỗi lầm", exKr: "같은 실수를 반복하지 않도록 체크리스트를 만들었어요.", exVi: "Làm checklist để không lặp lại lỗi cũ." },
+    { kr: "안전하다", rom: "an-jeon-ha-da", vi: "An toàn", exKr: "점검을 마친 뒤에는 설비가 안전해요.", exVi: "Kiểm tra xong thì thiết bị an toàn." },
+    { kr: "없애다", rom: "eop-sae-da", vi: "Loại bỏ", exKr: "불필요한 절차를 없애서 속도를 높였어요.", exVi: "Loại bỏ bước thừa để tăng tốc độ." },
+    { kr: "자격", rom: "ja-gyeok", vi: "Tư cách, bằng cấp", exKr: "관련 자격증을 따 두면 취업에 유리해요.", exVi: "Có chứng chỉ liên quan sẽ lợi khi xin việc." },
+    { kr: "작가", rom: "jak-ga", vi: "Tác giả", exKr: "그 작가는 현실적인 이야기로 유명해요.", exVi: "Tác giả đó nổi tiếng với truyện sát thực tế." },
+    { kr: "전하다", rom: "jeo-na-da", vi: "Truyền đạt, chuyển lời", exKr: "팀장님께 회의 결과를 전해 주세요.", exVi: "Nhờ chuyển kết quả họp cho trưởng nhóm." },
+    { kr: "제공하다", rom: "je-gong-ha-da", vi: "Cung cấp", exKr: "사내에서 무료 교육 자료를 제공해요.", exVi: "Công ty cung cấp tài liệu đào tạo miễn phí." },
+    { kr: "제시하다", rom: "je-si-ha-da", vi: "Đưa ra, đề xuất", exKr: "비용을 아낄 수 있는 대안을 제시했어요.", exVi: "Mình đề xuất phương án thay thế tiết kiệm chi phí." },
+    { kr: "조건", rom: "jo-geon", vi: "Điều kiện", exKr: "계약 조건을 꼼꼼히 읽고 서명하세요.", exVi: "Đọc kỹ điều kiện hợp đồng rồi ký." },
+    { kr: "조심하다", rom: "jo-sim-ha-da", vi: "Cẩn thận", exKr: "바닥이 미끄러우니 걸을 때 조심하세요.", exVi: "Sàn trơn nên đi lại cẩn thận." },
+    { kr: "즐기다", rom: "jeul-gi-da", vi: "Tận hưởng", exKr: "주말에는 가족과 여행을 즐겨요.", exVi: "Cuối tuần mình tận hưởng chuyến đi cùng gia đình." },
+    { kr: "증가하다", rom: "jeung-ga-ha-da", vi: "Tăng lên", exKr: "온라인 주문량이 최근 크게 증가했어요.", exVi: "Đơn đặt online gần đây tăng mạnh." },
+    { kr: "취업하다", rom: "chwi-eop-ha-da", vi: "Xin việc", exKr: "졸업 전에 희망 기업에 취업했어요.", exVi: "Mình xin được việc ở công ty mong muốn trước tốt nghiệp." },
+    { kr: "팔다", rom: "pal-da", vi: "Bán", exKr: "이 제품은 계절에 따라 판매량이 달라져요.", exVi: "Sản phẩm này bán chạy khác nhau theo mùa." },
+    { kr: "프로그램", rom: "peu-ro-geu-raem", vi: "Chương trình", exKr: "신입 사원 적응 프로그램에 참여했어요.", exVi: "Mình tham gia chương trình hội nhập nhân viên mới." },
+    { kr: "피하다", rom: "pi-ha-da", vi: "Tránh", exKr: "출근 시간대 혼잡을 피하려고 일찍 나섰어요.", exVi: "Ra sớm để tránh kẹt xe giờ đi làm." },
+    { kr: "넘다", rom: "neom-da", vi: "Vượt qua", exKr: "방문자 수가 천 명을 넘었어요.", exVi: "Số lượt khách đã vượt qua 1.000 người." },
+    { kr: "발길", rom: "bal-gil", vi: "Bước chân", exKr: "퇴근길에 자연스럽게 서점으로 발길이 향했어요.", exVi: "Tan làm bước chân vô thức rẽ vào hiệu sách." },
+    { kr: "가득하다", rom: "ga-deuk-ha-da", vi: "Đầy ắp", exKr: "홀이 사람들로 가득했어요.", exVi: "Hội trường chật kín người." },
+    { kr: "가지다", rom: "ga-ji-da", vi: "Có", exKr: "문제를 해결할 수 있다는 믿음을 가지세요.", exVi: "Hãy giữ niềm tin rằng mình giải quyết được." },
+    { kr: "거의", rom: "geo-i", vi: "Hầu như", exKr: "오늘 준비 작업이 거의 끝났어요.", exVi: "Công tác chuẩn bị hôm nay gần như xong." },
+    { kr: "결국", rom: "gyeol-guk", vi: "Cuối cùng", exKr: "오랜 논의 끝에 결국 합의에 이르렀어요.", exVi: "Sau thảo luận lâu, cuối cùng cũng thống nhất." },
+    { kr: "공공장소", rom: "gong-gong-jang-so", vi: "Nơi công cộng", exKr: "공공장소에서는 통화를 작게 해 주세요.", exVi: "Ở nơi công cộng hãy nói chuyện nhỏ tiếng." },
+    { kr: "관광객", rom: "gwan-gwang-gaek", vi: "Khách du lịch", exKr: "연휴 동안 해변에 관광객이 몰렸어요.", exVi: "Dịp nghỉ khách du lịch đổ về bãi biển." },
+    { kr: "기대하다", rom: "gi-dae-ha-da", vi: "Mong đợi", exKr: "새 프로젝트의 성과를 크게 기대하고 있어요.", exVi: "Rất mong đợi kết quả của dự án mới." },
+    { kr: "대신하다", rom: "dae-sin-ha-da", vi: "Thay thế", exKr: "부재 중인 팀장을 대신해 보고했어요.", exVi: "Mình báo cáo thay trưởng nhóm đang vắng." },
+    { kr: "대중교통", rom: "dae-jung-gyo-tong", vi: "Giao thông công cộng", exKr: "도심에서는 대중교통이 가장 편리해요.", exVi: "Trong nội đô phương tiện công cộng tiện nhất." },
+    { kr: "미리", rom: "mi-ri", vi: "Trước", exKr: "내일 쓸 부품은 미리 준비해 두세요.", exVi: "Linh kiện dùng mai nhớ chuẩn bị trước." },
+    { kr: "반응", rom: "ba-neung", vi: "Phản ứng", exKr: "시제품에 대한 고객 반응이 긍정적이에요.", exVi: "Phản hồi của khách với hàng mẫu khá tích cực." }
+  ],
+  8: [
+    { kr: "봉사하다", rom: "bong-sa-ha-da", vi: "Tình nguyện", exKr: "동아리 회원들과 지역 청소 봉사를 했어요.", exVi: "Mình cùng CLB làm tình nguyện dọn khu vực." },
+    { kr: "서비스", rom: "seo-bi-seu", vi: "Dịch vụ", exKr: "사후 서비스가 빨라서 신뢰가 가요.", exVi: "Dịch vụ hậu mãi nhanh nên rất đáng tin." },
+    { kr: "스트레스", rom: "seu-teu-re-seu", vi: "Căng thẳng", exKr: "가벼운 산책이 스트레스를 풀어 줘요.", exVi: "Đi bộ nhẹ giúp giải tỏa căng thẳng." },
+    { kr: "시청", rom: "si-cheong", vi: "Xem (TV)", exKr: "주말에 뉴스 프로그램을 자주 시청해요.", exVi: "Cuối tuần mình hay xem chương trình tin tức." },
+    { kr: "신문", rom: "sin-mun", vi: "Báo", exKr: "아침마다 경제 신문을 훑어봐요.", exVi: "Sáng nào mình cũng lướt báo kinh tế." },
+    { kr: "움직이다", rom: "um-ji-gi-da", vi: "Di chuyển", exKr: "자재를 옮길 때 팔레트 위치를 정확히 움직이세요.", exVi: "Khi chuyển vật tư hãy chỉnh đúng vị trí pallet." },
+    { kr: "가격", rom: "ga-gyeok", vi: "Giá cả", exKr: "품질에 비해 가격이 합리적이에요.", exVi: "So với chất lượng thì giá hợp lý." },
+    { kr: "전통", rom: "jeon-tong", vi: "Truyền thống", exKr: "전통 시장을 구경하며 간식을 먹었어요.", exVi: "Đi chợ truyền thống ngắm cảnh và ăn vặt." },
+    { kr: "젊다", rom: "jeom-da", vi: "Trẻ", exKr: "젊은 세대일수록 새 도구에 빨리 적응해요.", exVi: "Thế hệ trẻ thích nghi công cụ mới càng nhanh." },
+    { kr: "점", rom: "jeom", vi: "Điểm", exKr: "주의해야 할 점을 세 가지로 정리했어요.", exVi: "Mình tóm tắt 3 điểm cần lưu ý." },
+    { kr: "정확하다", rom: "jeong-hwak-ha-da", vi: "Chính xác", exKr: "데이터가 정확해야 판단을 내릴 수 있어요.", exVi: "Dữ liệu chính xác mới đưa ra quyết định được." },
+    { kr: "주문하다", rom: "ju-mun-ha-da", vi: "Gọi món, đặt hàng", exKr: "부족한 자재를 시스템에서 주문했어요.", exVi: "Mình đặt thêm vật tư thiếu trên hệ thống." },
+    { kr: "지나치다", rom: "ji-na-chi-da", vi: "Quá mức", exKr: "야근이 지나치면 집중력이 떨어져요.", exVi: "Tăng ca quá mức sẽ giảm tập trung." },
+    { kr: "지원하다", rom: "ji-won-ha-da", vi: "Ứng tuyển", exKr: "관심 있던 직무에 서류를 지원했어요.", exVi: "Mình nộp hồ sơ ứng tuyển vị trí quan tâm." },
+    { kr: "청소년", rom: "cheong-so-nyeon", vi: "Thanh thiếu niên", exKr: "청소년 진로 체험 캠프가 열렸어요.", exVi: "Đã mở trại trải nghiệm nghề cho thanh thiếu niên." },
+    { kr: "추억", rom: "chu-eok", vi: "Kỷ niệm", exKr: "함께 여행했던 추억이 오래 남아요.", exVi: "Kỷ niệm đi du lịch cùng nhau đọng lại lâu." },
+    { kr: "현재", rom: "hyeon-jae", vi: "Hiện tại", exKr: "현재 라인 가동률은 95%예요.", exVi: "Hiện tại tỷ lệ vận hành dây chuyền là 95%." },
+    { kr: "활동하다", rom: "hwal-dong-ha-da", vi: "Hoạt động", exKr: "여러 커뮤니티에서 활발히 활동하고 있어요.", exVi: "Mình hoạt động tích cực ở vài cộng đồng." },
+    { kr: "희망하다", rom: "hui-mang-ha-da", vi: "Hy vọng", exKr: "모든 팀원이 무사히 목표를 이루길 희망해요.", exVi: "Hy vọng mọi người đạt mục tiêu an toàn." },
+    { kr: "관람하다", rom: "gwan-ram-ha-da", vi: "Xem, tham quan", exKr: "주말에 미술관 전시를 관람했어요.", exVi: "Cuối tuần mình đi xem triển lãm mỹ thuật." },
+    { kr: "기준", rom: "gi-jun", vi: "Tiêu chuẩn", exKr: "판정 기준이 바뀌었는지 확인해 주세요.", exVi: "Kiểm tra giúp tiêu chuẩn đánh giá có đổi không." },
+    { kr: "감상하다", rom: "gam-sang-ha-da", vi: "Thưởng thức, cảm thụ", exKr: "조용히 음악을 감상하며 쉬었어요.", exVi: "Mình nghỉ ngơi bằng cách nghe nhạc yên tĩnh." },
+    { kr: "경쟁", rom: "gyeong-jaeng", vi: "Cạnh tranh", exKr: "기술 경쟁이 갈수록 치열해지고 있어요.", exVi: "Cạnh tranh công nghệ ngày càng khốc liệt." },
+    { kr: "공기", rom: "gong-gi", vi: "Không khí", exKr: "아침 산책길의 공기가 맑아요.", exVi: "Không khí đường đi bộ buổi sáng trong lành." },
+    { kr: "담다", rom: "dam-da", vi: "Chứa đựng", exKr: "이 보고서에는 현장 개선 사례가 담겨 있어요.", exVi: "Báo cáo này chứa các ca cải tiến hiện trường." },
+    { kr: "도시", rom: "do-si", vi: "Thành phố", exKr: "대도시는 교통망이 잘 발달해 있어요.", exVi: "Thành phố lớn có mạng lưới giao thông phát triển." },
+    { kr: "뛰다", rom: "ttu-i-da", vi: "Chạy", exKr: "늦지 않으려고 정류장까지 뛰었어요.", exVi: "Sợ trễ nên mình chạy tới trạm xe." },
+    { kr: "분위기", rom: "bun-wi-gi", vi: "Bầu không khí", exKr: "오늘 회의실 분위기가 꽤 부드러웠어요.", exVi: "Không khí phòng họp hôm nay khá nhẹ nhàng." },
+    { kr: "빛", rom: "bit", vi: "Ánh sáng", exKr: "검사 구역의 조명이 충분한 빛을 내야 해요.", exVi: "Đèn khu kiểm tra cần đủ ánh sáng." },
+    { kr: "생명", rom: "saeng-myeong", vi: "Sinh mệnh", exKr: "안전 수칙은 생명과 직결돼요.", exVi: "Quy tắc an toàn gắn trực tiếp với sinh mạng." },
+    { kr: "세탁하다", rom: "se-tak-ha-da", vi: "Giặt giũ", exKr: "작업복은 분리해서 세탁해야 해요.", exVi: "Quần áo bảo hộ cần giặt riêng." },
+    { kr: "안정", rom: "an-jeong", vi: "Sự ổn định", exKr: "공급망 안정이 최우선 과제예요.", exVi: "Ổn định chuỗi cung ứng là ưu tiên hàng đầu." },
+    { kr: "어울리다", rom: "eo-ul-li-da", vi: "Hợp, phù hợp", exKr: "이 디자인이 브랜드 이미지와 잘 어울려요.", exVi: "Thiết kế này hợp với hình ảnh thương hiệu." }
+  ],
+  9: [
+    { kr: "연장하다", rom: "yeon-jang-ha-da", vi: "Gia hạn", exKr: "계약 기간을 1년 더 연장하기로 했어요.", exVi: "Quyết định gia hạn hợp đồng thêm 1 năm." },
+    { kr: "옮기다", rom: "om-gi-da", vi: "Chuyển", exKr: "파일을 새 폴더로 옮겨 두세요.", exVi: "Hãy chuyển file sang thư mục mới." },
+    { kr: "유행하다", rom: "yu-haeng-ha-da", vi: "Thịnh hành", exKr: "짧은 영상 콘텐츠가 크게 유행하고 있어요.", exVi: "Nội dung video ngắn đang thịnh hành mạnh." },
+    { kr: "일부", rom: "il-bu", vi: "Một phần", exKr: "일부 항목만 수정하면 돼요.", exVi: "Chỉ cần sửa một vài mục thôi." },
+    { kr: "전시회", rom: "jeon-si-hoe", vi: "Triển lãm", exKr: "산업 기술 전시회에 다녀왔어요.", exVi: "Mình vừa đi triển lãm công nghệ công nghiệp." },
+    { kr: "처리하다", rom: "cheo-ri-ha-da", vi: "Xử lý", exKr: "대기 중인 요청을 순서대로 처리했어요.", exVi: "Mình xử lý lần lượt các yêu cầu đang chờ." },
+    { kr: "처음", rom: "cheo-eum", vi: "Lần đầu", exKr: "처음 해 보는 작업이라 조금 긴장됐어요.", exVi: "Lần đầu làm nên hơi hồi hộp." },
+    { kr: "선배", rom: "seon-bae", vi: "Tiền bối", exKr: "선배님의 조언 덕분에 빨리 적응했어요.", exVi: "Nhờ tiền bối khuyên nên mình thích nghi nhanh." },
+    { kr: "고생", rom: "go-saeng", vi: "Sự vất vả", exKr: "주말 특근하느라 정말 고생 많았어요.", exVi: "Làm tăng ca cuối tuần vất vả nhiều rồi." },
+    { kr: "구매하다", rom: "gu-mae-ha-da", vi: "Mua", exKr: "법인 카드로 장비를 구매했어요.", exVi: "Mình mua thiết bị bằng thẻ công ty." },
+    { kr: "기업", rom: "gi-eop", vi: "Doanh nghiệp", exKr: "중소기업을 위한 지원 사업이 늘었어요.", exVi: "Chương trình hỗ trợ doanh nghiệp vừa và nhỏ tăng." },
+    { kr: "남", rom: "nam", vi: "Người khác", exKr: "남의 탓만 하면 발전하기 어려워요.", exVi: "Chỉ đổ lỗi cho người khác thì khó tiến bộ." },
+    { kr: "다치다", rom: "da-chi-da", vi: "Bị thương", exKr: "급하게 움직이다가 손을 다칠 수 있어요.", exVi: "Cử động vội dễ bị thương ở tay." },
+    { kr: "마침", rom: "ma-chim", vi: "Vừa đúng lúc", exKr: "마침 담당자가 자리에 있어서 바로 물었어요.", exVi: "Vừa đúng lúc phụ trách có mặt nên mình hỏi luôn." },
+    { kr: "물질", rom: "mul-jil", vi: "Vật chất", exKr: "유해 물질 관리 기준을 철저히 지켜요.", exVi: "Tuân thủ chặt tiêu chuẩn quản lý chất độc hại." },
+    { kr: "미래", rom: "mi-rae", vi: "Tương lai", exKr: "미래를 대비해 꾸준히 역량을 키워요.", exVi: "Rèn năng lực đều đặn để chuẩn bị cho tương lai." },
+    { kr: "미술", rom: "mi-sul", vi: "Mỹ thuật", exKr: "아이와 함께 미술관에 가 보려고 해요.", exVi: "Định cùng con đi bảo tàng mỹ thuật." },
+    { kr: "별로", rom: "byeol-lo", vi: "Không hẳn, không đặc biệt", exKr: "처음엔 별로였는데 쓰다 보니 괜찮아요.", exVi: "Lúc đầu thấy thường nhưng dùng riết lại ổn." },
+    { kr: "분석하다", rom: "bun-seok-ha-da", vi: "Phân tích", exKr: "원인별 데이터를 표로 분석했어요.", exVi: "Mình phân tích dữ liệu theo nguyên nhân bằng bảng." },
+    { kr: "비교하다", rom: "bi-gyo-ha-da", vi: "So sánh", exKr: "견적서 두 개를 나란히 비교해 보세요.", exVi: "Hãy đặt hai báo giá cạnh nhau để so sánh." },
+    { kr: "사무실", rom: "sa-mu-sil", vi: "Văn phòng", exKr: "회의 끝나고 사무실로 복귀할게요.", exVi: "Họp xong mình quay về văn phòng." },
+    { kr: "살펴보다", rom: "sal-pyeo-bo-da", vi: "Xem xét kỹ", exKr: "변경 사항을 꼼꼼히 살펴봤어요.", exVi: "Mình đã xem xét kỹ các điểm thay đổi." },
+    { kr: "어른", rom: "eo-reun", vi: "Người lớn", exKr: "어른들의 지혜를 배울 점이 많아요.", exVi: "Có nhiều điều đáng học từ người lớn." },
+    { kr: "예방하다", rom: "ye-bang-ha-da", vi: "Phòng ngừa", exKr: "고장을 예방하려면 정기 정비가 필수예요.", exVi: "Muốn phòng hỏng hóc thì bảo dưỡng định kỳ là bắt buộc." },
+    { kr: "음식", rom: "eum-sik", vi: "Thức ăn", exKr: "위생 관리가 철저한 음식점을 골라요.", exVi: "Chọn quán ăn quản lý vệ sinh chặt chẽ." },
+    { kr: "의미", rom: "ui-mi", vi: "Ý nghĩa", exKr: "이 지표가 뜻하는 의미를 다시 설명해 주세요.", exVi: "Giải thích lại ý nghĩa của chỉ số này giúp mình." },
+    { kr: "일시적", rom: "il-si-jeok", vi: "Tạm thời", exKr: "네트워크 지연은 일시적인 현상이에요.", exVi: "Trễ mạng chỉ là hiện tượng tạm thời." },
+    { kr: "일으키다", rom: "i-reu-ki-da", vi: "Gây ra", exKr: "부주의한 조작이 오작동을 일으킬 수 있어요.", exVi: "Thao tác bất cẩn có thể gây lỗi vận hành." },
+    { kr: "자신감", rom: "ja-sin-gam", vi: "Sự tự tin", exKr: "준비된 발표가 자신감을 줘요.", exVi: "Bài trình bày chuẩn bị kỹ tạo sự tự tin." },
+    { kr: "재산", rom: "jae-san", vi: "Tài sản", exKr: "지식도 중요한 무형 자산이에요.", exVi: "Kiến thức cũng là tài sản vô hình quan trọng." },
+    { kr: "정신", rom: "jeong-sin", vi: "Tinh thần", exKr: "정신 건강을 챙기는 것도 중요해요.", exVi: "Chăm sóc sức khỏe tinh thần cũng quan trọng." },
+    { kr: "얻다", rom: "eot-da", vi: "Đạt được, nhận được", exKr: "현장 피드백에서 값진 힌트를 얻었어요.", exVi: "Nhận được gợi ý quý giá từ phản hồi hiện trường." },
+    { kr: "제도", rom: "je-do", vi: "Chế độ, chính sách", exKr: "유연 근무 제도가 만족도를 높였어요.", exVi: "Chế độ làm việc linh hoạt nâng cao mức hài lòng." }
+  ],
+  10: [
+    { kr: "제출하다", rom: "je-chul-ha-da", vi: "Nộp", exKr: "점검 결과를 기한 내에 제출하세요.", exVi: "Nộp kết quả kiểm tra trong thời hạn." },
+    { kr: "지속되다", rom: "ji-sok-doe-da", vi: "Kéo dài, tiếp diễn", exKr: "비슷한 알람이 계속 지속되고 있어요.", exVi: "Cảnh báo tương tự vẫn đang kéo dài." },
+    { kr: "집중하다", rom: "jip-jung-ha-da", vi: "Tập trung", exKr: "지금은 핵심 작업에만 집중합시다.", exVi: "Giờ hãy tập trung vào việc cốt lõi thôi." },
+    { kr: "체험하다", rom: "che-heom-ha-da", vi: "Trải nghiệm", exKr: "박물관에서 전통 공예를 체험했어요.", exVi: "Mình trải nghiệm thủ công truyền thống ở bảo tàng." },
+    { kr: "최선", rom: "choe-seon", vi: "Sự tốt nhất", exKr: "남은 시간 동안 최선을 다해 봅시다.", exVi: "Thời gian còn lại hãy cố gắng hết sức." },
+    { kr: "평소", rom: "pyeong-so", vi: "Bình thường, thường ngày", exKr: "평소보다 출근길이 조금 막혔어요.", exVi: "Đường đi làm hơi tắc hơn ngày thường." },
+    { kr: "학습하다", rom: "hak-seup-ha-da", vi: "Học tập", exKr: "예문 위주로 학습하면 기억이 오래가요.", exVi: "Học theo câu ví dụ thì nhớ lâu hơn." },
+    { kr: "고객", rom: "go-gaek", vi: "Khách hàng", exKr: "고객 요구 사항을 먼저 정리했어요.", exVi: "Mình tổng hợp yêu cầu khách hàng trước." },
+    { kr: "고려하다", rom: "go-ryeo-ha-da", vi: "Xem xét", exKr: "예산과 납기를 함께 고려해야 해요.", exVi: "Phải xem xét cả ngân sách lẫn tiến độ." },
+    { kr: "고장나다", rom: "go-jang-na-da", vi: "Bị hỏng", exKr: "센서가 고장 나서 수리를 요청했어요.", exVi: "Cảm biến bị hỏng nên mình gọi sửa." },
+    { kr: "교환", rom: "gyo-hwan", vi: "Trao đổi", exKr: "불량 부품은 즉시 교환 처리해요.", exVi: "Linh kiện lỗi xử lý đổi ngay." },
+    { kr: "그냥", rom: "geu-nyang", vi: "Cứ thế, chỉ", exKr: "넘기지 말고 원인을 확인해 보세요.", exVi: "Đừng bỏ qua cứ thế, hãy kiểm tra nguyên nhân." },
+    { kr: "기술", rom: "gi-sul", vi: "Kỹ thuật", exKr: "신기술 도입으로 불량률이 줄었어요.", exVi: "Áp dụng kỹ thuật mới giúp giảm tỷ lệ lỗi." },
+    { kr: "나중에", rom: "na-jung-e", vi: "Sau này", exKr: "나중에 다시 찾을 수 있게 이름을 적어 두세요.", exVi: "Ghi tên lại để sau này dễ tìm." },
+    { kr: "드러내다", rom: "deu-reo-nae-da", vi: "Bộc lộ", exKr: "보고서에서 병목 구간이 드러났어요.", exVi: "Báo cáo đã lộ ra điểm nghẽn." },
+    { kr: "디자인", rom: "di-ja-in", vi: "Thiết kế", exKr: "모바일 화면에 맞게 디자인을 수정했어요.", exVi: "Mình chỉnh thiết kế cho hợp màn hình điện thoại." },
+    { kr: "마찬가지", rom: "ma-chan-ga-ji", vi: "Giống như, tương tự", exKr: "다른 라인도 마찬가지 기준을 적용해요.", exVi: "Các line khác cũng áp dụng tiêu chuẩn tương tự." },
+    { kr: "초대하다", rom: "cho-dae-ha-da", vi: "Mời", exKr: "연말 모임에 협력사 담당자도 초대했어요.", exVi: "Mình mời cả đại diện đối tác dự tiệc cuối năm." },
+    { kr: "목표", rom: "mok-pyo", vi: "Mục tiêu", exKr: "이번 달 목표는 30일치 단어 완성입니다.", exVi: "Mục tiêu tháng này là hoàn thành 30 ngày từ vựng." },
+    { kr: "방해하다", rom: "bang-hae-ha-da", vi: "Làm phiền, cản trở", exKr: "집중할 때는 알림을 꺼 두는 게 좋아요.", exVi: "Khi tập trung nên tắt thông báo để đỡ bị phân tâm." },
+    { kr: "보내다", rom: "bo-nae-da", vi: "Gửi", exKr: "수정본을 방금 메일로 보냈어요.", exVi: "Mình vừa gửi bản sửa qua email." },
+    { kr: "빌리다", rom: "bil-li-da", vi: "Mượn", exKr: "도서관에서 참고서를 빌렸어요.", exVi: "Mình mượn sách tham khảo ở thư viện." },
+    { kr: "설문조사", rom: "seol-mun-jo-sa", vi: "Khảo sát", exKr: "직원 만족도 설문조사를 진행했어요.", exVi: "Đã tiến hành khảo sát mức độ hài lòng nhân viên." },
+    { kr: "사건", rom: "sa-geon", vi: "Sự kiện, vụ việc", exKr: "비슷한 사건이 재발하지 않게 대책을 세웠어요.", exVi: "Lập biện pháp để sự việc tương tự không tái diễn." },
+    { kr: "실패하다", rom: "sil-pae-ha-da", vi: "Thất bại", exKr: "첫 시도에 실패해도 기록을 남겨 두세요.", exVi: "Lần đầu chưa thành công vẫn nên lưu lại nhật ký." },
+    { kr: "실험", rom: "sil-heom", vi: "Thí nghiệm", exKr: "조건을 바꿔 가며 실험을 반복했어요.", exVi: "Lặp lại thí nghiệm bằng cách đổi điều kiện." },
+    { kr: "아무리", rom: "a-mu-ri", vi: "Dù cho, cho dù", exKr: "아무리 바빠도 안전 확인은 생략할 수 없어요.", exVi: "Dù bận mấy cũng không thể bỏ qua kiểm tra an toàn." },
+    { kr: "아이디어", rom: "a-i-di-eo", vi: "Ý tưởng", exKr: "현장 개선 아이디어가 채택됐어요.", exVi: "Ý tưởng cải tiến hiện trường đã được chọn." },
+    { kr: "안타깝다", rom: "an-ta-kkap-da", vi: "Đáng tiếc", exKr: "조금만 더 확인했으면 좋았을 텐데 안타까워요.", exVi: "Giá kiểm tra thêm chút nữa thì hay, thật tiếc." },
+    { kr: "알아보다", rom: "a-ra-bo-da", vi: "Nhận ra, tìm hiểu", exKr: "대체 부품 재고를 먼저 알아보세요.", exVi: "Tìm hiểu trước xem còn tồn kho phụ tùng thay thế không." },
+    { kr: "연결되다", rom: "yeon-gyeol-doe-da", vi: "Được kết nối", exKr: "단말기가 사내 네트워크에 연결됐어요.", exVi: "Thiết bị đã kết nối mạng nội bộ." },
+    { kr: "예", rom: "ye", vi: "Ví dụ", exKr: "구체적인 예를 하나 들어 주세요.", exVi: "Hãy nêu một ví dụ cụ thể." },
+    { kr: "변하다", rom: "byeon-ha-da", vi: "Thay đổi", exKr: "수요가 변하면 생산 계획도 조정해요.", exVi: "Nhu cầu đổi thì kế hoạch sản xuất cũng điều chỉnh." }
+  ],
+    11: [
+    { kr: "운전", rom: "un-jeon", vi: "Lái xe", exKr: "비 오는 날에는 안전 운전을 해야 해요.", exVi: "Ngày mưa phải lái xe an toàn." },
+    { kr: "이미", rom: "i-mi", vi: "Đã", exKr: "회의 자료는 이미 메일로 보냈어요.", exVi: "Tài liệu họp mình đã gửi qua mail rồi." },
+    { kr: "조용하다", rom: "jo-yong-ha-da", vi: "Yên tĩnh", exKr: "집중해서 공부하려면 조용한 곳이 좋아요.", exVi: "Muốn tập trung học thì chỗ yên tĩnh là tốt nhất." },
+    { kr: "주로", rom: "ju-ro", vi: "Chủ yếu", exKr: "주말에는 주로 가족들과 시간을 보내요.", exVi: "Cuối tuần mình chủ yếu dành thời gian cho gia đình." },
+    { kr: "주차장", rom: "ju-cha-jang", vi: "Bãi đậu xe", exKr: "지하 주차장에 자리가 많이 남았어요.", exVi: "Bãi đỗ xe dưới hầm còn nhiều chỗ." },
+    { kr: "직업", rom: "ji-geop", vi: "Nghề nghiệp", exKr: "적성에 맞는 직업을 선택하는 게 중요해요.", exVi: "Chọn nghề hợp với năng khiếu rất quan trọng." },
+    { kr: "특징", rom: "teuk-jing", vi: "Đặc điểm", exKr: "신제품의 가장 큰 특징을 설명해 주세요.", exVi: "Hãy giải thích đặc điểm lớn nhất của sản phẩm mới." },
+    { kr: "평균", rom: "pyeong-gyun", vi: "Trung bình", exKr: "이번 달 평균 불량률이 낮아졌어요.", exVi: "Tỷ lệ lỗi trung bình tháng này đã giảm." },
+    { kr: "끌다", rom: "kkeul-da", vi: "Thu hút", exKr: "그 광고가 소비자들의 관심을 끌었어요.", exVi: "Quảng cáo đó đã thu hút sự chú ý của người tiêu dùng." },
+    { kr: "포기하다", rom: "po-gi-ha-da", vi: "Từ bỏ", exKr: "조금 어렵더라도 끝까지 포기하지 마세요.", exVi: "Dù hơi khó cũng đừng từ bỏ đến phút cuối." },
+    { kr: "현상", rom: "hyeon-sang", vi: "Hiện tượng", exKr: "이상 현상이 나타나면 바로 보고하세요.", exVi: "Thấy hiện tượng bất thường thì báo ngay." },
+    { kr: "현실", rom: "hyeon-sil", vi: "Thực tế", exKr: "계획을 세울 때는 현실을 반영해야 해요.", exVi: "Khi lập kế hoạch cần bám sát thực tế." },
+    { kr: "현장", rom: "hyeon-jang", vi: "Hiện trường", exKr: "현장 상황을 직접 눈으로 확인했어요.", exVi: "Mình đã tận mắt kiểm tra tình hình hiện trường." },
+    { kr: "홈페이지", rom: "hom-pe-i-ji", vi: "Trang chủ", exKr: "자세한 일정은 홈페이지에 올라와 있어요.", exVi: "Lịch trình chi tiết đã đăng trên trang chủ." },
+    { kr: "환영하다", rom: "hwan-yeong-ha-da", vi: "Chào đón", exKr: "새로 온 팀원들을 진심으로 환영합니다.", exVi: "Nhiệt liệt chào đón các thành viên mới." },
+    { kr: "양", rom: "yang", vi: "Số lượng", exKr: "오늘 처리해야 할 업무의 양이 많아요.", exVi: "Khối lượng công việc cần xử lý hôm nay nhiều." },
+    { kr: "걸리다", rom: "geol-li-da", vi: "Bị mắc, bị (bệnh)", exKr: "감기에 걸려서 병원에 다녀왔어요.", exVi: "Bị cảm nên mình đã đi bệnh viện." },
+    { kr: "경기", rom: "gyeong-gi", vi: "Trận đấu", exKr: "오늘 저녁 축구 경기를 같이 볼래요?", exVi: "Tối nay cùng xem trận bóng đá không?" },
+    { kr: "기타", rom: "gi-ta", vi: "Khác", exKr: "기타 문의 사항은 담당자에게 연락하세요.", exVi: "Các thắc mắc khác xin liên hệ người phụ trách." },
+    { kr: "긴장", rom: "gin-jang", vi: "Căng thẳng", exKr: "발표 전이라서 조금 긴장이 돼요.", exVi: "Trước giờ thuyết trình nên hơi căng thẳng." },
+    { kr: "깊다", rom: "gip-da", vi: "Sâu", exKr: "서로에 대한 이해가 깊어졌어요.", exVi: "Sự thấu hiểu lẫn nhau đã sâu sắc hơn." },
+    { kr: "낭비하다", rom: "nang-bi-ha-da", vi: "Lãng phí", exKr: "시간과 자재를 낭비하지 않도록 주의해요.", exVi: "Chú ý đừng lãng phí thời gian và vật tư." },
+    { kr: "낮잠", rom: "nat-jam", vi: "Ngủ trưa", exKr: "점심 먹고 15분만 낮잠을 잤어요.", exVi: "Ăn trưa xong mình chợp mắt 15 phút." },
+    { kr: "농사", rom: "nong-sa", vi: "Nông nghiệp", exKr: "부모님은 시골에서 농사를 짓고 계세요.", exVi: "Bố mẹ mình làm nông ở quê." },
+    { kr: "능력", rom: "neung-nyeok", vi: "Năng lực", exKr: "문제 해결 능력을 키우려고 노력 중이에요.", exVi: "Đang nỗ lực nâng cao năng lực giải quyết vấn đề." },
+    { kr: "단", rom: "dan", vi: "Chỉ", exKr: "할인 행사는 단 3일 동안만 진행해요.", exVi: "Chương trình giảm giá chỉ diễn ra trong 3 ngày." },
+    { kr: "안심하다", rom: "an-sim-ha-da", vi: "Yên tâm", exKr: "검사 결과가 정상이라서 안심했어요.", exVi: "Kết quả kiểm tra bình thường nên yên tâm rồi." },
+    { kr: "대형", rom: "dae-hyeong", vi: "Loại lớn, quy mô lớn", exKr: "대형 화면으로 보니까 훨씬 선명해요.", exVi: "Xem trên màn hình lớn rõ nét hơn hẳn." },
+    { kr: "대화", rom: "dae-hwa", vi: "Cuộc trò chuyện", exKr: "서로 대화를 나누면 오해가 풀려요.", exVi: "Trò chuyện với nhau sẽ gỡ được hiểu lầm." },
+    { kr: "도로", rom: "do-ro", vi: "Trả lại", exKr: "빌린 공구는 사용 후 도로 제자리에 두세요.", exVi: "Dụng cụ mượn xong nhớ đặt lại chỗ cũ." },
+    { kr: "떠오르다", rom: "tteo-o-reu-da", vi: "Nảy ra, nổi lên", exKr: "갑자기 좋은 아이디어가 떠올랐어요.", exVi: "Đột nhiên nảy ra một ý tưởng hay." },
+    { kr: "만족하다", rom: "man-jok-ha-da", vi: "Hài lòng", exKr: "이번 결과에 팀원 모두 만족했어요.", exVi: "Cả nhóm đều hài lòng với kết quả lần này." },
+    { kr: "멀리하다", rom: "meol-li-ha-da", vi: "Tránh xa", exKr: "건강을 위해 야식은 멀리하는 게 좋아요.", exVi: "Vì sức khỏe nên tránh ăn khuya." }
+  ],
+  12: [
+    { kr: "목적", rom: "mok-jeok", vi: "Mục đích", exKr: "이번 회의의 목적을 먼저 공유하겠습니다.", exVi: "Mình xin chia sẻ trước mục đích cuộc họp này." },
+    { kr: "문의", rom: "mun-ui", vi: "Hỏi", exKr: "배송 관련 문의가 많이 들어왔어요.", exVi: "Có nhiều câu hỏi liên quan đến giao hàng." },
+    { kr: "및", rom: "mit", vi: "Và", exKr: "일정 및 장소를 다시 안내해 드릴게요.", exVi: "Mình sẽ thông báo lại lịch trình và địa điểm." },
+    { kr: "바라보다", rom: "ba-ra-bo-da", vi: "Nhìn", exKr: "창밖의 호수를 조용히 바라봤어요.", exVi: "Lặng lẽ nhìn ra mặt hồ ngoài cửa sổ." },
+    { kr: "발견하다", rom: "bal-gyeon-ha-da", vi: "Phát hiện", exKr: "검사 중에 미세한 흠집을 발견했어요.", exVi: "Trong lúc kiểm tra phát hiện vết xước nhỏ." },
+    { kr: "보고서", rom: "bo-go-seo", vi: "Báo cáo", exKr: "오전 중으로 주간 보고서를 제출할게요.", exVi: "Trong buổi sáng mình sẽ nộp báo cáo tuần." },
+    { kr: "부담", rom: "bu-dam", vi: "Áp lực", exKr: "비용 부담을 줄일 방법을 찾고 있어요.", exVi: "Đang tìm cách giảm bớt áp lực chi phí." },
+    { kr: "부분", rom: "bu-bun", vi: "Phần", exKr: "이해가 안 되는 부분만 다시 표시해 두세요.", exVi: "Đánh dấu lại những phần chưa hiểu." },
+    { kr: "분야", rom: "bun-ya", vi: "Lĩnh vực", exKr: "그는 데이터 분석 분야의 전문가예요.", exVi: "Anh ấy là chuyên gia lĩnh vực phân tích dữ liệu." },
+    { kr: "상상력", rom: "sang-sang-nyeok", vi: "Trí tưởng tượng", exKr: "독서는 아이들의 상상력을 키워 줘요.", exVi: "Đọc sách nuôi dưỡng trí tưởng tượng cho trẻ." },
+    { kr: "서두르다", rom: "seo-du-reu-da", vi: "Vội vàng", exKr: "서두르다가 중요한 절차를 빠뜨렸어요.", exVi: "Vì vội vàng nên bỏ sót bước quan trọng." },
+    { kr: "서류", rom: "seo-ryu", vi: "Tài liệu", exKr: "필요한 서류를 미리 챙겨 오세요.", exVi: "Hãy mang sẵn các giấy tờ cần thiết." },
+    { kr: "설득하다", rom: "seol-deuk-ha-da", vi: "Thuyết phục", exKr: "근거 자료로 팀장님을 설득했어요.", exVi: "Mình thuyết phục trưởng nhóm bằng số liệu." },
+    { kr: "본", rom: "bon", vi: "Này", exKr: "본 규정은 다음 달부터 적용됩니다.", exVi: "Quy định này áp dụng từ tháng sau." },
+    { kr: "성장하다", rom: "seong-jang-ha-da", vi: "Phát triển", exKr: "경험을 쌓으면서 실력이 빠르게 성장했어요.", exVi: "Tích lũy kinh nghiệm giúp năng lực tiến bộ nhanh." },
+    { kr: "소중하다", rom: "so-jung-ha-da", vi: "Quý giá", exKr: "가족과 보내는 시간이 가장 소중해요.", exVi: "Thời gian bên gia đình là quý giá nhất." },
+    { kr: "숲", rom: "sup", vi: "Rừng", exKr: "주말에 숲길을 걸으며 머리를 식혔어요.", exVi: "Cuối tuần đi bộ đường rừng cho khuây khỏa." },
+    { kr: "시각", rom: "si-gak", vi: "Thị giác", exKr: "문제를 다른 시각으로 바라볼 필요가 있어요.", exVi: "Cần nhìn nhận vấn đề từ góc độ khác." },
+    { kr: "영양", rom: "yeong-yang", vi: "Dinh dưỡng", exKr: "아이들에게는 균형 잡힌 영양이 필요해요.", exVi: "Trẻ nhỏ cần chế độ dinh dưỡng cân bằng." },
+    { kr: "옛", rom: "yet", vi: "Cũ", exKr: "옛 친구를 우연히 길에서 만났어요.", exVi: "Tình cờ gặp lại bạn cũ trên đường." },
+    { kr: "운동", rom: "un-dong", vi: "Vận động", exKr: "퇴근 후에 가볍게 운동을 하고 있어요.", exVi: "Tan làm mình tập vận động nhẹ nhàng." },
+    { kr: "일정하다", rom: "il-jeong-ha-da", vi: "Ổn định", exKr: "품질을 일정하게 유지하는 게 목표예요.", exVi: "Mục tiêu là giữ chất lượng luôn ổn định." },
+    { kr: "자원봉사", rom: "ja-won-bong-sa", vi: "Tình nguyện", exKr: "이번 주말에 자원봉사 활동에 참여해요.", exVi: "Cuối tuần này mình tham gia hoạt động tình nguyện." },
+    { kr: "재료", rom: "jae-ryo", vi: "Nguyên liệu", exKr: "신선한 재료로 음식을 준비했어요.", exVi: "Chuẩn bị món ăn bằng nguyên liệu tươi." },
+    { kr: "전달하다", rom: "jeon-dal-ha-da", vi: "Chuyển", exKr: "공지 내용을 전 팀원에게 전달했어요.", exVi: "Đã chuyển nội dung thông báo tới cả nhóm." },
+    { kr: "점점", rom: "jeom-jeom", vi: "Dần dần", exKr: "발음이 점점 자연스러워지고 있어요.", exVi: "Phát âm đang dần tự nhiên hơn." },
+    { kr: "정기적", rom: "jeong-gi-jeok", vi: "Thường xuyên", exKr: "설비는 정기적으로 점검해야 해요.", exVi: "Thiết bị cần được kiểm tra định kỳ." },
+    { kr: "정작", rom: "jeong-jak", vi: "Thực ra", exKr: "준비만 하다가 정작 시작을 못 했어요.", exVi: "Cứ lo chuẩn bị mà thực ra chưa bắt đầu được." },
+    { kr: "정치", rom: "jeong-chi", vi: "Chính trị", exKr: "아침 뉴스에서 정치 소식을 들었어요.", exVi: "Nghe tin chính trị trên bản tin sáng." },
+    { kr: "즐겁다", rom: "jeul-geop-da", vi: "Vui vẻ", exKr: "팀원들과 즐겁게 식사했어요.", exVi: "Ăn cơm vui vẻ cùng các đồng nghiệp." },
+    { kr: "진정하다", rom: "jin-jeong-ha-da", vi: "Bình tĩnh", exKr: "흥분하지 말고 잠시 진정하세요.", exVi: "Đừng nóng vội, hãy bình tĩnh lại một chút." },
+    { kr: "집안일", rom: "ji-ban-il", vi: "Việc nhà", exKr: "주말에 부부가 함께 집안일을 해요.", exVi: "Cuối tuần hai vợ chồng cùng làm việc nhà." },
+    { kr: "축제", rom: "chuk-je", vi: "Lễ hội", exKr: "가을마다 지역 축제가 열려요.", exVi: "Mỗi mùa thu địa phương đều tổ chức lễ hội." }
+  ],
+  13: [
+    { kr: "편", rom: "pyeon", vi: "Bộ (lượng từ)", exKr: "주말에 재미있는 영화를 한 편 봤어요.", exVi: "Cuối tuần mình xem một bộ phim hay." },
+    { kr: "포장하다", rom: "po-jang-ha-da", vi: "Gói", exKr: "파손되지 않게 꼼꼼히 포장해 주세요.", exVi: "Hãy đóng gói kỹ để không bị vỡ." },
+    { kr: "품질", rom: "pum-jil", vi: "Chất lượng", exKr: "우리 팀은 품질 관리를 최우선으로 해요.", exVi: "Nhóm mình đặt quản lý chất lượng lên hàng đầu." },
+    { kr: "화", rom: "hwa", vi: "Tức giận", exKr: "갑자기 화를 내면 대화가 어려워져요.", exVi: "Đột nhiên nổi giận thì khó trao đổi." },
+    { kr: "훌륭하다", rom: "hul-lyung-ha-da", vi: "Xuất sắc", exKr: "정말 훌륭한 아이디어네요.", exVi: "Đúng là một ý tưởng xuất sắc." },
+    { kr: "이웃", rom: "i-ut", vi: "Hàng xóm", exKr: "이웃과 인사를 나누며 지내요.", exVi: "Sống hòa thuận, chào hỏi hàng xóm." },
+    { kr: "고등학교", rom: "go-deung-hak-gyo", vi: "Trường cấp ba", exKr: "고등학교 때부터 한국에 관심이 있었어요.", exVi: "Từ hồi cấp ba đã thích Hàn Quốc." },
+    { kr: "가장", rom: "ga-jang", vi: "Trụ cột gia đình", exKr: "한 가정의 가장으로서 책임감을 느껴요.", exVi: "Là trụ cột gia đình nên thấy có trách nhiệm." },
+    { kr: "가져오다", rom: "ga-jyeo-da", vi: "Mang lại", exKr: "내일 회의에 노트북을 가져오세요.", exVi: "Mai đi họp nhớ mang máy tính xách tay." },
+    { kr: "간단하다", rom: "gan-dan-ha-da", vi: "Đơn giản", exKr: "절차가 생각보다 훨씬 간단해요.", exVi: "Quy trình đơn giản hơn nghĩ nhiều." },
+    { kr: "거리", rom: "geo-ri", vi: "Khoảng cách", exKr: "회사와 집 사이 거리가 꽤 돼요.", exVi: "Khoảng cách từ nhà đến công ty khá xa." },
+    { kr: "구체적", rom: "gu-che-jeok", vi: "Cụ thể", exKr: "구체적인 계획을 세워 봅시다.", exVi: "Hãy lập một kế hoạch cụ thể." },
+    { kr: "극복하다", rom: "geuk-bok-ha-da", vi: "Vượt qua", exKr: "어려움을 함께 극복해 냈어요.", exVi: "Đã cùng nhau vượt qua khó khăn." },
+    { kr: "기름", rom: "gi-reum", vi: "Dầu", exKr: "장비에 윤활 기름을 보충했어요.", exVi: "Đã châm thêm dầu bôi trơn cho thiết bị." },
+    { kr: "먹이", rom: "meo-gi", vi: "Thức ăn", exKr: "아침마다 강아지에게 먹이를 줘요.", exVi: "Sáng nào cũng cho cún ăn." },
+    { kr: "기본", rom: "gi-bon", vi: "Cơ bản", exKr: "기본 수칙부터 철저히 지켜야 해요.", exVi: "Phải tuân thủ kỹ từ những quy tắc cơ bản." },
+    { kr: "기사", rom: "gi-sa", vi: "Bài báo", exKr: "아침에 흥미로운 기사를 읽었어요.", exVi: "Sáng nay đọc được một bài báo thú vị." },
+    { kr: "냄새", rom: "naem-sae", vi: "Mùi", exKr: "환기를 시켜서 냄새를 뺐어요.", exVi: "Thông gió để bay hết mùi." },
+    { kr: "다가가다", rom: "da-ga-ga-da", vi: "Tiếp cận", exKr: "목표에 한 걸음 더 다가갔어요.", exVi: "Đã tiến gần hơn một bước tới mục tiêu." },
+    { kr: "담당하다", rom: "dam-dang-ha-da", vi: "Phụ trách", exKr: "저는 재고 관리를 담당하고 있어요.", exVi: "Mình đang phụ trách quản lý tồn kho." },
+    { kr: "도전하다", rom: "do-jeon-ha-da", vi: "Thử thách", exKr: "새로운 목표에 다시 도전해 보세요.", exVi: "Hãy thử thách lại với mục tiêu mới." },
+    { kr: "뛰어나다", rom: "ttwi-eo-na-da", vi: "Xuất sắc", exKr: "문제 파악 능력이 아주 뛰어나요.", exVi: "Khả năng nắm bắt vấn đề rất xuất sắc." },
+    { kr: "면접", rom: "myeon-jeop", vi: "Phỏng vấn", exKr: "내일 오전 10시에 면접이 있어요.", exVi: "10 giờ sáng mai có buổi phỏng vấn." },
+    { kr: "목소리", rom: "mok-so-ri", vi: "Giọng nói", exKr: "조금 더 큰 목소리로 말씀해 주세요.", exVi: "Xin nói lớn giọng hơn một chút." },
+    { kr: "무시하다", rom: "mu-si-ha-da", vi: "Coi thường", exKr: "작은 경고 신호도 무시하면 안 돼요.", exVi: "Không được bỏ qua cả tín hiệu cảnh báo nhỏ." },
+    { kr: "바닷가", rom: "ba-dat-ga", vi: "Bờ biển", exKr: "연휴에 가족과 바닷가에 다녀왔어요.", exVi: "Dịp nghỉ cùng gia đình đi chơi bờ biển." },
+    { kr: "밤새우다", rom: "bam-sae-u-da", vi: "Thức suốt đêm", exKr: "보고서 마감 때문에 밤을 새웠어요.", exVi: "Vì hạn nộp báo cáo nên thức trắng đêm." },
+    { kr: "배달", rom: "bae-dal", vi: "Giao hàng", exKr: "오늘 안에 배달이 완료될 예정이에요.", exVi: "Dự kiến giao hàng xong trong hôm nay." },
+    { kr: "벌다", rom: "beol-da", vi: "Kiếm", exKr: "열심히 일해서 돈을 벌고 있어요.", exVi: "Làm việc chăm chỉ để kiếm tiền." },
+    { kr: "보관하다", rom: "bo-gwan-ha-da", vi: "Lưu trữ", exKr: "중요 문서는 따로 보관해 두세요.", exVi: "Giấy tờ quan trọng nhớ cất giữ riêng." },
+    { kr: "부드럽다", rom: "bu-deu-reop-da", vi: "Mềm mại", exKr: "부드러운 말투로 부탁해 보세요.", exVi: "Hãy nhờ bằng giọng điệu nhẹ nhàng." },
+    { kr: "불러일으키다", rom: "bul-leo-i-reu-ki-da", vi: "Gây ra", exKr: "잘못된 정보가 오해를 불러일으켰어요.", exVi: "Thông tin sai đã gây ra hiểu lầm." },
+    { kr: "비율", rom: "bi-yul", vi: "Tỷ lệ", exKr: "불량 비율이 지난달보다 줄었어요.", exVi: "Tỷ lệ lỗi giảm so với tháng trước." }
+  ],
+  14: [
+    { kr: "비판하다", rom: "bi-pan-ha-da", vi: "Chỉ trích", exKr: "비판하기보다 대안을 함께 제안해요.", exVi: "Thay vì chỉ trích hãy đề xuất giải pháp." },
+    { kr: "소설", rom: "so-seol", vi: "Tiểu thuyết", exKr: "잠들기 전에 소설을 조금씩 읽어요.", exVi: "Trước khi ngủ đọc vài trang tiểu thuyết." },
+    { kr: "소재", rom: "so-jae", vi: "Vật liệu", exKr: "가벼운 소재로 만들어서 쓰기 편해요.", exVi: "Làm bằng vật liệu nhẹ nên dễ dùng." },
+    { kr: "속", rom: "sok", vi: "Bên trong", exKr: "상자 속을 먼저 확인해 주세요.", exVi: "Kiểm tra bên trong hộp trước nhé." },
+    { kr: "승객", rom: "seung-gaek", vi: "Hành khách", exKr: "승객 여러분, 안전벨트를 매 주세요.", exVi: "Quý hành khách vui lòng thắt dây an toàn." },
+    { kr: "시", rom: "si", vi: "Thơ", exKr: "짧은 시 한 편이 마음에 울림을 줬어요.", exVi: "Một bài thơ ngắn đã chạm đến cảm xúc." },
+    { kr: "시절", rom: "si-jeol", vi: "Thời kỳ", exKr: "학창 시절 친구들과 가끔 만나요.", exVi: "Thỉnh thoảng gặp lại bạn thời đi học." },
+    { kr: "싸다", rom: "ssa-da", vi: "Đóng gói", exKr: "짐을 미리 싸 두면 출발이 편해요.", exVi: "Đóng gói hành lý trước lúc đi sẽ nhàn." },
+    { kr: "쓰레기", rom: "sseu-re-gi", vi: "Rác", exKr: "쓰레기는 종류별로 분리해서 버려요.", exVi: "Rác thì phân loại rồi mới vứt." },
+    { kr: "아까", rom: "a-kka", vi: "Một lúc trước", exKr: "아까 보낸 파일을 다시 확인해 주세요.", exVi: "Kiểm tra lại file vừa gửi lúc nãy nhé." },
+    { kr: "앞장서다", rom: "ap-jang-seo-da", vi: "Dẫn đầu", exKr: "팀장님이 개선 활동에 앞장섰어요.", exVi: "Trưởng nhóm đi đầu trong hoạt động cải tiến." },
+    { kr: "약하다", rom: "yak-ha-da", vi: "Yếu", exKr: "기계는 습기에 약한 편이에요.", exVi: "Máy móc thường nhạy cảm với độ ẩm." },
+    { kr: "에너지", rom: "e-neo-ji", vi: "Năng lượng", exKr: "에너지 절약 습관을 실천해요.", exVi: "Thực hành thói quen tiết kiệm năng lượng." },
+    { kr: "연기하다", rom: "yeon-gi-ha-da", vi: "Diễn xuất", exKr: "그 배우는 감정을 섬세하게 연기해요.", exVi: "Diễn viên đó diễn xuất cảm xúc tinh tế." },
+    { kr: "예상되다", rom: "ye-sang-doe-da", vi: "Được dự kiến", exKr: "내일 오전까지 비가 올 것으로 예상돼요.", exVi: "Dự kiến mưa đến sáng mai." },
+    { kr: "온도", rom: "on-do", vi: "Nhiệt độ", exKr: "보관 창고의 온도를 일정하게 유지해요.", exVi: "Giữ nhiệt độ kho bảo quản luôn ổn định." },
+    { kr: "원고", rom: "won-go", vi: "Bản thảo", exKr: "발표 원고를 한 번 더 다듬었어요.", exVi: "Chỉnh lại bản thảo thuyết trình thêm một lần." },
+    { kr: "N위", rom: "wi", vi: "Hạng N", exKr: "우리 팀이 만족도 조사에서 1위를 했어요.", exVi: "Nhóm mình đứng hạng 1 trong khảo sát hài lòng." },
+    { kr: "의심하다", rom: "ui-sim-ha-da", vi: "Nghi ngờ", exKr: "데이터가 이상해서 센서를 의심했어요.", exVi: "Số liệu lạ nên nghi ngờ cảm biến." },
+    { kr: "이어지다", rom: "i-eo-ji-da", vi: "Dẫn đến", exKr: "작은 실수가 큰 사고로 이어질 수 있어요.", exVi: "Lỗi nhỏ có thể dẫn đến sự cố lớn." },
+    { kr: "인물", rom: "in-mul", vi: "Nhân vật", exKr: "역사 속 인물에 대한 책을 읽었어요.", exVi: "Đọc sách về nhân vật trong lịch sử." },
+    { kr: "인생", rom: "in-saeng", vi: "Cuộc đời", exKr: "새로운 도전이 인생을 풍요롭게 해요.", exVi: "Thử thách mới làm cuộc đời phong phú hơn." },
+    { kr: "인식하다", rom: "in-sik-ha-da", vi: "Nhận dạng", exKr: "카메라가 바코드를 정확히 인식했어요.", exVi: "Camera đã nhận dạng chính xác mã vạch." },
+    { kr: "자유롭다", rom: "ja-yu-rop-da", vi: "Tự do", exKr: "자유로운 분위기에서 의견을 나눴어요.", exVi: "Trao đổi ý kiến trong không khí thoải mái tự do." },
+    { kr: "절약하다", rom: "jeol-yak-ha-da", vi: "Tiết kiệm", exKr: "전기세를 절약하려고 불을 껐어요.", exVi: "Tắt đèn để tiết kiệm tiền điện." },
+    { kr: "정책", rom: "jeong-chaek", vi: "Chính sách", exKr: "새 보안 정책이 다음 주부터 시행돼요.", exVi: "Chính sách bảo mật mới áp dụng từ tuần sau." },
+    { kr: "종류", rom: "jong-nyu", vi: "Loại, chủng loại", exKr: "부품 종류가 다양해서 분류가 필요해요.", exVi: "Chủng loại linh kiện đa dạng nên cần phân loại." },
+    { kr: "종종", rom: "jong-jong", vi: "Thường xuyên", exKr: "퇴근길에 종종 서점에 들러요.", exVi: "Tan làm thỉnh thoảng ghé hiệu sách." },
+    { kr: "주장하다", rom: "ju-jang-ha-da", vi: "Khẳng định", exKr: "객관적인 자료를 들어 주장했어요.", exVi: "Đưa số liệu khách quan để khẳng định." },
+    { kr: "주제", rom: "ju-je", vi: "Chủ đề", exKr: "오늘 회의의 주제는 비용 절감이에요.", exVi: "Chủ đề cuộc họp hôm nay là giảm chi phí." },
+    { kr: "소식", rom: "so-sik", vi: "Tin tức", exKr: "오랜만에 반가운 소식을 들었어요.", exVi: "Lâu rồi mới nghe được tin vui." },
+    { kr: "중심", rom: "jung-sim", vi: "Trung tâm", exKr: "고객을 중심으로 서비스를 개선해요.", exVi: "Cải tiến dịch vụ lấy khách hàng làm trung tâm." },
+    { kr: "지나다", rom: "ji-na-da", vi: "Trôi qua", exKr: "시간이 정말 빨리 지나갔어요.", exVi: "Thời gian trôi qua nhanh thật." }
+  ],
+  15: [
+    { kr: "채소", rom: "chae-so", vi: "Rau", exKr: "식사할 때마다 채소를 챙겨 먹어요.", exVi: "Bữa nào ăn cũng cố gắng ăn thêm rau." },
+    { kr: "특성", rom: "teuk-seong", vi: "Đặc tính", exKr: "재료의 특성을 이해하고 다뤄야 해요.", exVi: "Cần hiểu đặc tính vật liệu khi thao tác." },
+    { kr: "특히", rom: "teuk-hi", vi: "Đặc biệt", exKr: "특히 여름철에는 습도 관리가 중요해요.", exVi: "Đặc biệt mùa hè việc kiểm soát độ ẩm rất quan trọng." },
+    { kr: "평가하다", rom: "pyeong-ga-ha-da", vi: "Đánh giá", exKr: "객관적인 기준으로 성과를 평가해요.", exVi: "Đánh giá thành quả bằng tiêu chí khách quan." },
+    { kr: "향상시키다", rom: "hyang-sang-si-ki-da", vi: "Cải thiện", exKr: "공정 효율을 크게 향상시켰어요.", exVi: "Đã cải thiện rõ rệt hiệu suất công đoạn." },
+    { kr: "혹시", rom: "hok-si", vi: "Có lẽ", exKr: "혹시 시간 되시면 잠깐 봐 주실래요?", exVi: "Nếu tiện bạn xem giúp mình chút được không?" },
+    { kr: "홍보하다", rom: "hong-bo-ha-da", vi: "Quảng cáo", exKr: "SNS를 통해 채용 소식을 홍보했어요.", exVi: "Quảng bá tin tuyển dụng qua mạng xã hội." },
+    { kr: "회원", rom: "hoe-won", vi: "Thành viên", exKr: "신규 회원을 위한 혜택이 있어요.", exVi: "Có ưu đãi dành cho thành viên mới." },
+    { kr: "머릿결", rom: "meo-rit-gyeol", vi: "Tóc", exKr: "관리를 잘해서 머릿결이 부드러워요.", exVi: "Chăm sóc kỹ nên chất tóc mềm mượt." },
+    { kr: "감독", rom: "gam-dok", vi: "Đạo diễn", exKr: "그 영화 감독의 신작이 개봉했어요.", exVi: "Phim mới của vị đạo diễn đó vừa ra rạp." },
+    { kr: "계단", rom: "gye-dan", vi: "Cầu thang", exKr: "건강을 위해 엘리베이터 대신 계단을 이용해요.", exVi: "Vì sức khỏe nên đi cầu thang bộ thay thang máy." },
+    { kr: "골고루", rom: "gol-go-ru", vi: "Cân bằng", exKr: "음식을 편식하지 말고 골고루 드세요.", exVi: "Đừng kén ăn, hãy ăn uống cân bằng đủ chất." },
+    { kr: "공동", rom: "gong-dong", vi: "Chung", exKr: "공동 목표를 향해 함께 달려갑시다.", exVi: "Cùng hướng về mục tiêu chung nhé." },
+    { kr: "과연", rom: "gwa-yeon", vi: "Thực sự", exKr: "과연 이 방법이 가장 효율적일까요?", exVi: "Liệu cách này có thực sự hiệu quả nhất không?" },
+    { kr: "관객", rom: "gwan-gaek", vi: "Khán giả", exKr: "공연장이 관객으로 가득 찼어요.", exVi: "Nhà hát chật kín khán giả." },
+    { kr: "규모", rom: "gyu-mo", vi: "Quy mô", exKr: "올해는 행사 규모가 더 커졌어요.", exVi: "Năm nay quy mô sự kiện lớn hơn." },
+    { kr: "규칙", rom: "gyu-chik", vi: "Quy tắc", exKr: "안전 규칙을 반드시 지켜 주세요.", exVi: "Nhất định phải tuân thủ quy tắc an toàn." },
+    { kr: "스스로", rom: "seu-seu-ro", vi: "Tự mình", exKr: "모르는 문제는 스스로 먼저 찾아봐요.", exVi: "Chỗ nào chưa biết tự mình tìm hiểu trước." },
+    { kr: "기부하다", rom: "gi-bu-ha-da", vi: "Quyên góp", exKr: "연말에 어려운 이웃을 위해 기부했어요.", exVi: "Cuối năm quyên góp giúp người khó khăn." },
+    { kr: "깨다", rom: "kkae-da", vi: "Tỉnh giấc", exKr: "알람이 울려서 일찍 잠에서 깼어요.", exVi: "Chuông báo thức reo nên tỉnh giấc sớm." },
+    { kr: "나누다", rom: "na-nu-da", vi: "Chia", exKr: "작업을 세 단계로 나누어 진행했어요.", exVi: "Chia công việc thành 3 bước để làm." },
+    { kr: "뇌", rom: "noe", vi: "Não", exKr: "충분한 수면이 뇌 건강에 좋아요.", exVi: "Ngủ đủ giấc rất tốt cho não bộ." },
+    { kr: "눕다", rom: "nup-da", vi: "Nằm", exKr: "피곤해서 잠시 소파에 누웠어요.", exVi: "Mệt nên nằm nghỉ một lát trên ghế sofa." },
+    { kr: "다행이다", rom: "da-haeng-i-da", vi: "May mắn", exKr: "큰 피해가 없어서 정말 다행이에요.", exVi: "May quá không có thiệt hại lớn." },
+    { kr: "당연하다", rom: "dang-yeon-ha-da", vi: "Đương nhiên", exKr: "열심히 준비했으니 합격하는 게 당연해요.", exVi: "Chuẩn bị kỹ vậy nên đỗ là đương nhiên." },
+    { kr: "대책", rom: "dae-chaek", vi: "Biện pháp", exKr: "재발 방지 대책을 마련해 보고했어요.", exVi: "Đã lập và báo cáo biện pháp phòng ngừa tái diễn." },
+    { kr: "훨씬", rom: "hwol-ssin", vi: "Hơn nhiều", exKr: "자동화하니까 훨씬 편해졌어요.", exVi: "Tự động hóa xong tiện hơn nhiều." },
+    { kr: "두렵다", rom: "du-ryeop-da", vi: "Sợ hãi", exKr: "실패를 두려워하지 말고 시도해 보세요.", exVi: "Đừng sợ thất bại, cứ thử đi nhé." },
+    { kr: "등장", rom: "deung-jang", vi: "Xuất hiện", exKr: "새로운 기술의 등장이 시장을 바꿨어요.", exVi: "Sự xuất hiện của công nghệ mới làm đổi thị trường." },
+    { kr: "또한", rom: "tto-han", vi: "Cũng", exKr: "가격이 저렴하고 또한 품질도 좋아요.", exVi: "Giá rẻ mà chất lượng cũng tốt." },
+    { kr: "말리다", rom: "mal-li-da", vi: "Làm khô", exKr: "젖은 옷을 바람이 잘 통하는 곳에 말렸어요.", exVi: "Phơi khô quần áo ướt ở nơi thoáng gió." },
+    { kr: "맑다", rom: "mak-da", vi: "Trong", exKr: "오늘은 하늘이 맑고 공기가 좋아요.", exVi: "Hôm nay trời trong và không khí dễ chịu." },
+    { kr: "무대", rom: "mu-dae", vi: "Sân khấu", exKr: "배우들이 무대 위에서 열연을 펼쳤어요.", exVi: "Các diễn viên diễn hết mình trên sân khấu." }
+  ],
+    16: [
+    { kr: "묻다", rom: "mut-da", vi: "Hỏi", exKr: "모르는 것이 있으면 언제든지 물어보세요.", exVi: "Nếu có gì chưa rõ thì cứ hỏi bất cứ lúc nào." },
+    { kr: "반영하다", rom: "ban-yeong-ha-da", vi: "Phản ánh", exKr: "현장 의견을 수정본에 반영했어요.", exVi: "Đã phản ánh ý kiến hiện trường vào bản sửa." },
+    { kr: "밝다", rom: "bak-da", vi: "Tươi sáng", exKr: "조명이 밝아서 작업하기 편해요.", exVi: "Đèn sáng nên làm việc rất thuận tiện." },
+    { kr: "발달", rom: "bal-dal", vi: "Phát triển", exKr: "정보 기술의 발달로 업무가 빨라졌어요.", exVi: "Nhờ công nghệ thông tin phát triển mà việc nhanh hơn." },
+    { kr: "발전", rom: "bal-jeon", vi: "Tiến bộ", exKr: "회사의 발전을 위해 함께 노력합시다.", exVi: "Cùng nỗ lực vì sự phát triển của công ty." },
+    { kr: "병", rom: "byeong", vi: "Bệnh", exKr: "병이 심해지기 전에 병원에 가세요.", exVi: "Trước khi bệnh nặng hơn hãy đi khám." },
+    { kr: "보호", rom: "bo-ho", vi: "Bảo vệ", exKr: "개인 정보 보호가 매우 중요해요.", exVi: "Bảo vệ thông tin cá nhân rất quan trọng." },
+    { kr: "부딪치다", rom: "bu-dit-chi-da", vi: "Đâm phải", exKr: "모퉁이에서 사람과 부딪칠 뻔했어요.", exVi: "Suýt nữa va phải người ở góc đường." },
+    { kr: "비상구", rom: "bi-sang-gu", vi: "Lối thoát hiểm", exKr: "비상구 앞에는 물건을 두지 마세요.", exVi: "Đừng để đồ trước lối thoát hiểm." },
+    { kr: "사귀다", rom: "sa-gwi-da", vi: "Kết bạn", exKr: "새 직장에서도 좋은 친구를 사귀었어요.", exVi: "Ở chỗ làm mới cũng kết được nhiều bạn tốt." },
+    { kr: "사례", rom: "sa-rye", vi: "Ví dụ", exKr: "실제 개선 사례를 공유해 주세요.", exVi: "Hãy chia sẻ các ví dụ cải tiến thực tế." },
+    { kr: "상관없이", rom: "sang-gwan-eop-si", vi: "Bất kể", exKr: "경력에 상관없이 누구나 지원 가능해요.", exVi: "Bất kể kinh nghiệm, ai cũng ứng tuyển được." },
+    { kr: "선호하다", rom: "seon-ho-ha-da", vi: "Thích hơn", exKr: "요즘은 온라인 학습을 더 선호해요.", exVi: "Dạo này mọi người chuộng học online hơn." },
+    { kr: "소득", rom: "so-deuk", vi: "Thu nhập", exKr: "가구 평균 소득이 조금 늘었어요.", exVi: "Thu nhập bình quân hộ gia đình tăng nhẹ." },
+    { kr: "손님", rom: "son-nim", vi: "Khách", exKr: "손님이 오시기 전에 회의실을 정리해요.", exVi: "Dọn phòng họp trước khi khách tới." },
+    { kr: "수면", rom: "su-myeon", vi: "Ngủ", exKr: "건강을 위해 충분한 수면이 필요해요.", exVi: "Cần ngủ đủ giấc để giữ sức khỏe." },
+    { kr: "순간", rom: "sun-gan", vi: "Khoảnh khắc", exKr: "합격 소식을 들은 순간 정말 기뻤어요.", exVi: "Khoảnh khắc nghe tin đỗ thật sự rất vui." },
+    { kr: "시끄럽다", rom: "si-kkeu-reop-da", vi: "Ồn ào", exKr: "주변이 시끄러워서 목소리가 잘 안 들려요.", exVi: "Xung quanh ồn quá nên nghe không rõ tiếng." },
+    { kr: "실력", rom: "sil-lyeok", vi: "Khả năng", exKr: "매일 연습하니까 실력이 확실히 늘었어요.", exVi: "Luyện mỗi ngày nên năng lực lên rõ rệt." },
+    { kr: "직급", rom: "jik-geup", vi: "Chức vụ", exKr: "직급에 따라 맡는 책임이 달라요.", exVi: "Tùy chức vụ mà trách nhiệm đảm nhận khác nhau." },
+    { kr: "실천하다", rom: "sil-cheon-ha-da", vi: "Thực hiện", exKr: "세운 계획을 꾸준히 실천해야 해요.", exVi: "Phải đều đặn thực hiện kế hoạch đã đặt ra." },
+    { kr: "심리", rom: "sim-ni", vi: "Tâm lý", exKr: "고객 심리를 이해하면 설명이 쉬워져요.", exVi: "Hiểu tâm lý khách thì giải thích dễ hơn." },
+    { kr: "약속", rom: "yak-sok", vi: "Lời hứa", exKr: "약속 시간 5분 전에 도착했어요.", exVi: "Mình đã đến sớm 5 phút trước giờ hẹn." },
+    { kr: "업체", rom: "eop-che", vi: "Doanh nghiệp", exKr: "협력 업체에 견적을 요청했어요.", exVi: "Đã yêu cầu báo giá từ doanh nghiệp đối tác." },
+    { kr: "여기다", rom: "yeo-gi-da", vi: "Coi", exKr: "이 일을 매우 중요하게 여기고 있어요.", exVi: "Mình coi việc này là rất quan trọng." },
+    { kr: "영업", rom: "yeong-eop", vi: "Kinh doanh", exKr: "영업 팀과 생산 팀이 긴밀히 소통해요.", exVi: "Nhóm kinh doanh và sản xuất trao đổi sát sao." },
+    { kr: "오염되다", rom: "o-yeom-doe-da", vi: "Bị ô nhiễm", exKr: "하천이 쓰레기로 오염되지 않게 지켜요.", exVi: "Giữ gìn không để sông suối bị ô nhiễm rác." },
+    { kr: "요구되다", rom: "yo-gu-doe-da", vi: "Được yêu cầu", exKr: "이 업무에는 꼼꼼함이 요구돼요.", exVi: "Công việc này đòi hỏi sự tỉ mỉ." },
+    { kr: "원래", rom: "won-lae", vi: "Ban đầu", exKr: "원래 계획보다 일정이 앞당겨졌어요.", exVi: "Lịch trình đẩy sớm hơn kế hoạch ban đầu." },
+    { kr: "위하다", rom: "wi-ha-da", vi: "Quan tâm", exKr: "안전을 위한 점검은 생략하면 안 돼요.", exVi: "Kiểm tra vì an toàn thì không được bỏ qua." },
+    { kr: "음악", rom: "eum-ak", vi: "Âm nhạc", exKr: "이동할 때 잔잔한 음악을 들어요.", exVi: "Lúc di chuyển mình nghe nhạc nhẹ." },
+    { kr: "응답자", rom: "eung-dap-ja", vi: "Người trả lời", exKr: "응답자의 80%가 만족한다고 답했어요.", exVi: "80% người trả lời cho biết hài lòng." },
+    { kr: "작성하다", rom: "jak-seong-ha-da", vi: "Viết", exKr: "점검표를 빠짐없이 작성해 주세요.", exVi: "Hãy điền đầy đủ bảng kiểm tra." }
+  ],
+  17: [
+    { kr: "접수하다", rom: "jeop-su-ha-da", vi: "Đăng ký", exKr: "서류를 기한 내에 접수했어요.", exVi: "Mình đã nộp/đăng ký hồ sơ đúng hạn." },
+    { kr: "정서 발달", rom: "jeong-seo bal-dal", vi: "Phát triển cảm xúc", exKr: "놀이는 아이의 정서 발달에 도움이 돼요.", exVi: "Vui chơi giúp ích cho sự phát triển cảm xúc của trẻ." },
+    { kr: "정성", rom: "jeong-seong", vi: "Tâm huyết", exKr: "정성을 들여 준비한 자료예요.", exVi: "Đây là tài liệu chuẩn bị bằng cả tâm huyết." },
+    { kr: "정하다", rom: "jeong-ha-da", vi: "Quyết định", exKr: "다음 회의 날짜를 미리 정합시다.", exVi: "Chốt trước ngày họp tiếp theo nhé." },
+    { kr: "제한하다", rom: "je-han-ha-da", vi: "Hạn chế", exKr: "보안 구역 출입을 제한하고 있어요.", exVi: "Đang hạn chế ra vào khu vực bảo mật." },
+    { kr: "짐", rom: "jim", vi: "Hành lý", exKr: "출장 갈 짐을 미리 챙겨 뒀어요.", exVi: "Đã chuẩn bị sẵn hành lý đi công tác." },
+    { kr: "창업하다", rom: "chang-eop-ha-da", vi: "Khởi nghiệp", exKr: "작년에 작은 가게를 창업했어요.", exVi: "Năm ngoái anh ấy khởi nghiệp mở cửa hàng nhỏ." },
+    { kr: "창의력", rom: "chang-ui-ryeok", vi: "Sáng tạo", exKr: "다양한 경험이 창의력을 키워 줘요.", exVi: "Trải nghiệm đa dạng nuôi dưỡng óc sáng tạo." },
+    { kr: "출퇴근하다", rom: "chul-toe-geun-ha-da", vi: "Đi làm", exKr: "통근 버스로 편하게 출퇴근해요.", exVi: "Đi làm và về bằng xe đưa đón rất tiện." },
+    { kr: "토론하다", rom: "to-ron-ha-da", vi: "Thảo luận", exKr: "팀원들과 개선 방안을 토론했어요.", exVi: "Đã thảo luận phương án cải tiến với cả nhóm." },
+    { kr: "파악하다", rom: "pa-ak-ha-da", vi: "Tìm ra", exKr: "문제 원인을 먼저 파악해야 해요.", exVi: "Cần nắm rõ/tìm ra nguyên nhân vấn đề trước." },
+    { kr: "평범하다", rom: "pyeong-beom-ha-da", vi: "Bình thường", exKr: "평범한 일상도 소중하게 느껴져요.", exVi: "Cả cuộc sống bình thường cũng thấy quý giá." },
+    { kr: "함부로", rom: "ham-bu-ro", vi: "Tùy tiện", exKr: "장비 설정을 함부로 바꾸면 안 돼요.", exVi: "Không được tùy tiện đổi cài đặt thiết bị." },
+    { kr: "화재", rom: "hwa-jae", vi: "Hỏa hoạn", exKr: "화재 예방을 위해 정기 점검을 해요.", exVi: "Kiểm tra định kỳ để phòng ngừa hỏa hoạn." },
+    { kr: "화제", rom: "hwa-je", vi: "Chủ đề", exKr: "그 소식이 요즘 큰 화제예요.", exVi: "Tin tức đó dạo này là chủ đề bàn tán lớn." },
+    { kr: "활발하다", rom: "hwal-bal-ha-da", vi: "Năng động", exKr: "회의에서 의견 교환이 활발했어요.", exVi: "Cuộc họp trao đổi ý kiến rất sôi nổi." },
+    { kr: "후회하다", rom: "hu-hoe-ha-da", vi: "Hối hận", exKr: "나중에 후회하지 않도록 미리 준비해요.", exVi: "Chuẩn bị trước để sau này không hối hận." },
+    { kr: "흔히", rom: "heun-hi", vi: "Thường", exKr: "초보자가 흔히 하는 실수예요.", exVi: "Đây là lỗi người mới thường gặp." },
+    { kr: "부정적", rom: "bu-jeong-jeok", vi: "Tiêu cực", exKr: "부정적인 생각보다 해결책에 집중해요.", exVi: "Thay vì nghĩ tiêu cực hãy tập trung giải pháp." },
+    { kr: "연습하다", rom: "yeon-seup-ha-da", vi: "Luyện tập", exKr: "발표 전에 소리 내어 연습했어요.", exVi: "Luyện đọc thành tiếng trước khi thuyết trình." },
+    { kr: "상", rom: "sang", vi: "Giải thưởng", exKr: "아이디어 공모전에서 상을 받았어요.", exVi: "Nhận được giải thưởng ở cuộc thi ý tưởng." },
+    { kr: "가만히", rom: "ga-man-hi", vi: "Đứng yên", exKr: "잠시 가만히 서서 안내를 들어 주세요.", exVi: "Đứng yên một lát nghe hướng dẫn nhé." },
+    { kr: "개성", rom: "gae-seong", vi: "Cá tính", exKr: "각자 다른 개성을 존중해야 해요.", exVi: "Cần tôn trọng cá tính riêng của mỗi người." },
+    { kr: "개최하다", rom: "gae-choe-ha-da", vi: "Tổ chức", exKr: "다음 달에 세미나를 개최할 예정이에요.", exVi: "Dự kiến tháng sau sẽ tổ chức hội thảo." },
+    { kr: "공포감", rom: "gong-po-gam", vi: "Nỗi sợ hãi", exKr: "어두운 곳에서 공포감을 느꼈어요.", exVi: "Cảm thấy sợ hãi ở nơi tối tăm." },
+    { kr: "관련되다", rom: "gwal-lyeon-doe-da", vi: "Liên quan đến", exKr: "품질과 관련된 자료를 모두 모았어요.", exVi: "Đã gom tất cả tài liệu liên quan chất lượng." },
+    { kr: "그립다", rom: "geu-rip-da", vi: "Nhớ", exKr: "고향 음식이 가끔 그리워요.", exVi: "Thỉnh thoảng nhớ món ăn quê nhà." },
+    { kr: "그만", rom: "geu-man", vi: "Dừng lại", exKr: "이제 그만 쉬었다가 다시 합시다.", exVi: "Nghỉ một chút rồi làm tiếp nhé." },
+    { kr: "근거", rom: "geun-geo", vi: "Căn cứ", exKr: "모든 판단에는 명확한 근거가 있어야 해요.", exVi: "Mọi đánh giá cần có căn cứ rõ ràng." },
+    { kr: "기념", rom: "gi-nyeom", vi: "Kỷ niệm", exKr: "창립 10주년 기념 행사가 있었어요.", exVi: "Có sự kiện kỷ niệm 10 năm thành lập." },
+    { kr: "금방", rom: "geum-bang", vi: "Sớm", exKr: "금방 확인해서 다시 알려 드릴게요.", exVi: "Mình kiểm tra nhanh rồi báo lại ngay." },
+    { kr: "기뻐하다", rom: "gi-ppeo-ha-da", vi: "Vui mừng", exKr: "좋은 소식에 모두 기뻐했어요.", exVi: "Mọi người đều vui mừng trước tin tốt." },
+    { kr: "날개", rom: "nal-gae", vi: "Cánh", exKr: "새가 날개를 펴고 날아올랐어요.", exVi: "Con chim dang cánh bay lên." }
+  ],
+  18: [
+    { kr: "날다", rom: "nal-da", vi: "Bay", exKr: "드론이 하늘 높이 날고 있어요.", exVi: "Thiết bị bay đang bay cao trên trời." },
+    { kr: "낮추다", rom: "nat-chu-da", vi: "Giảm", exKr: "불량률을 목표치 이하로 낮췄어요.", exVi: "Đã hạ tỷ lệ lỗi xuống dưới mục tiêu." },
+    { kr: "넘치다", rom: "neom-chi-da", vi: "Tràn", exKr: "열정이 넘치는 신입 사원이에요.", exVi: "Là nhân viên mới tràn đầy nhiệt huyết." },
+    { kr: "놀라다", rom: "nol-la-da", vi: "Ngạc nhiên", exKr: "생각보다 빠른 결과에 깜짝 놀랐어요.", exVi: "Bất ngờ vì kết quả nhanh hơn dự kiến." },
+    { kr: "승진", rom: "seung-jin", vi: "Thăng chức", exKr: "동료의 승진 소식을 듣고 축하했어요.", exVi: "Nghe tin đồng nghiệp thăng chức nên chúc mừng." },
+    { kr: "대표", rom: "dae-pyo", vi: "Đại diện", exKr: "팀 대표로 회의에 참석했어요.", exVi: "Tham dự họp với tư cách đại diện nhóm." },
+    { kr: "독자", rom: "dok-ja", vi: "Độc giả", exKr: "독자들의 의견을 반영해 개정했어요.", exVi: "Chỉnh sửa dựa trên ý kiến của độc giả." },
+    { kr: "돌보다", rom: "dol-bo-da", vi: "Chăm sóc", exKr: "퇴근 후 아이들을 정성껏 돌봐요.", exVi: "Tan làm về chăm sóc con cái chu đáo." },
+    { kr: "동아리", rom: "dong-a-ri", vi: "Câu lạc bộ", exKr: "주말마다 축구 동아리 활동을 해요.", exVi: "Cuối tuần nào cũng sinh hoạt CLB bóng đá." },
+    { kr: "등산객", rom: "deung-san-gaek", vi: "Người leo núi", exKr: "가을에는 산에 등산객이 많아요.", exVi: "Mùa thu có rất nhiều người đi leo núi." },
+    { kr: "땀", rom: "ttam", vi: "Mồ hôi", exKr: "운동해서 땀을 흘리고 나니 개운해요.", exVi: "Tập thể dục ra mồ hôi xong thấy sảng khoái." },
+    { kr: "로봇", rom: "ro-bot", vi: "Robot", exKr: "공정 곳곳에 자동화 로봇이 도입됐어요.", exVi: "Robot tự động được đưa vào nhiều công đoạn." },
+    { kr: "마라톤", rom: "ma-ra-ton", vi: "Marathon", exKr: "꾸준히 연습해서 마라톤을 완주했어요.", exVi: "Luyện đều đặn nên đã hoàn thành cự ly marathon." },
+    { kr: "아무", rom: "a-mu", vi: "Bất cứ ai", exKr: "아무 문제 없이 작업이 끝났어요.", exVi: "Công việc kết thúc không có vấn đề gì." },
+    { kr: "막", rom: "mak", vi: "Vừa", exKr: "회의가 막 끝나서 이제 자리로 돌아가요.", exVi: "Họp vừa xong nên giờ quay về chỗ." },
+    { kr: "면", rom: "myeon", vi: "Nhiều cách", exKr: "여러 면에서 개선 효과가 나타났어요.", exVi: "Hiệu quả cải tiến thấy rõ ở nhiều mặt." },
+    { kr: "모", rom: "mo", vi: "Giấu tên", exKr: "설문조사는 익명(모)으로 진행했어요.", exVi: "Khảo sát thực hiện dưới dạng ẩn danh." },
+    { kr: "모기", rom: "mo-gi", vi: "Muỗi", exKr: "여름 저녁에는 모기가 많아요.", exVi: "Buổi tối mùa hè có rất nhiều muỗi." },
+    { kr: "미끄럽다", rom: "mi-kkeu-reop-da", vi: "Trơn", exKr: "물기가 있어서 바닥이 미끄러워요.", exVi: "Sàn bị ướt nên rất trơn." },
+    { kr: "반복", rom: "ban-bok", vi: "Lặp lại", exKr: "반복 학습이 기억을 오래가게 해요.", exVi: "Học lặp lại giúp nhớ lâu." },
+    { kr: "법", rom: "beop", vi: "Luật", exKr: "도로 교통법을 꼭 지켜야 해요.", exVi: "Nhất định phải tuân thủ luật giao thông." },
+    { kr: "벽", rom: "byeok", vi: "Tường", exKr: "벽에 안전 수칙 포스터를 붙였어요.", exVi: "Dán áp phích quy tắc an toàn lên tường." },
+    { kr: "불가", rom: "bul-ga", vi: "Không được phép", exKr: "관계자 외 출입 불가 구역이에요.", exVi: "Khu vực cấm vào trừ người có nhiệm vụ." },
+    { kr: "비밀", rom: "bi-mil", vi: "Bí mật", exKr: "사내 비밀 자료는 외부 유출 금지예요.", exVi: "Tài liệu mật công ty cấm mang ra ngoài." },
+    { kr: "사물", rom: "sa-mul", vi: "Đồ vật", exKr: "주변 사물을 깔끔하게 정리해 주세요.", exVi: "Sắp xếp đồ vật xung quanh gọn gàng." },
+    { kr: "사업", rom: "sa-eop", vi: "Kinh doanh", exKr: "신규 사업 계획을 검토 중이에요.", exVi: "Đang xem xét kế hoạch kinh doanh mới." },
+    { kr: "사정", rom: "sa-jeong", vi: "Lý do", exKr: "개인 사정으로 하루 연차를 썼어요.", exVi: "Vì việc cá nhân nên mình xin nghỉ 1 ngày." },
+    { kr: "속도", rom: "sok-do", vi: "Tốc độ", exKr: "처리 속도가 이전보다 훨씬 빨라졌어요.", exVi: "Tốc độ xử lý nhanh hơn trước nhiều." },
+    { kr: "시기", rom: "si-gi", vi: "Thời điểm", exKr: "지금이 교체하기에 적절한 시기예요.", exVi: "Lúc này là thời điểm thích hợp để thay thế." },
+    { kr: "신설하다", rom: "sin-seol-ha-da", vi: "Thành lập", exKr: "품질 개선 전담 팀을 신설했어요.", exVi: "Đã thành lập nhóm chuyên trách cải tiến chất lượng." },
+    { kr: "시대", rom: "si-dae", vi: "Thời đại", exKr: "디지털 시대에 맞는 역량이 필요해요.", exVi: "Cần năng lực phù hợp thời đại số." },
+    { kr: "심다", rom: "sim-da", vi: "Trồng", exKr: "식목일에 나무를 함께 심었어요.", exVi: "Cùng trồng cây vào ngày trồng cây." },
+    { kr: "쌀", rom: "ssal", vi: "Gạo", exKr: "장볼 때 쌀 한 포대를 샀어요.", exVi: "Đi chợ mua một bao gạo." }
+  ],
+  19: [
+    { kr: "아무래도", rom: "a-mu-rae-do", vi: "Dù thế nào", exKr: "아무래도 직접 확인하는 게 좋겠어요.", exVi: "Dù sao thì tự kiểm tra trực tiếp vẫn hơn." },
+    { kr: "양심", rom: "yang-sim", vi: "Lương tâm", exKr: "양심에 따라 정직하게 행동해요.", exVi: "Hành xử trung thực theo lương tâm." },
+    { kr: "연주하다", rom: "yeon-ju-ha-da", vi: "Biểu diễn", exKr: "무대에서 피아노를 멋지게 연주했어요.", exVi: "Biểu diễn piano trên sân khấu rất hay." },
+    { kr: "과소비", rom: "gwa-so-bi", vi: "Tiêu dùng quá mức", exKr: "불필요한 과소비를 줄이려고 해요.", exVi: "Cố gắng giảm bớt chi tiêu quá mức không cần thiết." },
+    { kr: "예술가", rom: "ye-sul-ga", vi: "Nghệ sĩ", exKr: "그 예술가의 전시회에 다녀왔어요.", exVi: "Đã đi xem triển lãm của nghệ sĩ đó." },
+    { kr: "예의", rom: "ye-ui", vi: "Lễ nghi", exKr: "어른들께 예의를 갖추어 인사해요.", exVi: "Chào hỏi người lớn đúng lễ phép." },
+    { kr: "외", rom: "oe", vi: "Ngoài ra", exKr: "이 항목 외에는 수정할 게 없어요.", exVi: "Ngoài mục này ra không còn gì cần sửa." },
+    { kr: "외모", rom: "oe-mo", vi: "Ngoại hình", exKr: "외모보다 내면의 태도가 더 중요해요.", exVi: "Thái độ bên trong quan trọng hơn ngoại hình." },
+    { kr: "외출하다", rom: "oe-chul-ha-da", vi: "Ra ngoài", exKr: "잠깐 볼일이 있어서 외출했어요.", exVi: "Có chút việc nên mình ra ngoài." },
+    { kr: "우수하다", rom: "u-su-ha-da", vi: "Xuất sắc", exKr: "우수한 성과를 낸 팀을 표창했어요.", exVi: "Tuyên dương nhóm đạt thành tích xuất sắc." },
+    { kr: "위기", rom: "wi-gi", vi: "Khủng hoảng", exKr: "침착하게 대응해서 위기를 넘겼어요.", exVi: "Xử lý bình tĩnh nên vượt qua khủng hoảng." },
+    { kr: "이내", rom: "i-nae", vi: "Trong vòng", exKr: "요청 후 2시간 이내에 답변드릴게요.", exVi: "Sẽ phản hồi trong vòng 2 tiếng sau yêu cầu." },
+    { kr: "이사하다", rom: "i-sa-ha-da", vi: "Chuyển nhà", exKr: "다음 주말에 새 집으로 이사해요.", exVi: "Cuối tuần sau chuyển sang nhà mới." },
+    { kr: "예매하다", rom: "ye-mae-ha-da", vi: "Đặt vé", exKr: "기차표를 미리 온라인으로 예매했어요.", exVi: "Đã đặt trước vé tàu online." },
+    { kr: "이익", rom: "i-ik", vi: "Lợi nhuận", exKr: "비용을 줄여서 이익이 늘어났어요.", exVi: "Giảm chi phí nên lợi nhuận tăng lên." },
+    { kr: "이제", rom: "i-je", vi: "Bây giờ", exKr: "이제 거의 다 끝나 가요.", exVi: "Bây giờ gần xong hết rồi." },
+    { kr: "자랑하다", rom: "ja-rang-ha-da", vi: "Khoe", exKr: "아이들 그림을 친구들에게 자랑했어요.", exVi: "Khoe tranh các con vẽ với bạn bè." },
+    { kr: "저렴하다", rom: "jeo-ryeom-ha-da", vi: "Rẻ", exKr: "품질도 좋고 가격도 저렴해요.", exVi: "Chất lượng tốt mà giá cũng rẻ." },
+    { kr: "전공하다", rom: "jeon-gong-ha-da", vi: "Chuyên ngành", exKr: "대학에서 전자 공학을 전공했어요.", exVi: "Học chuyên ngành kỹ thuật điện tử ở đại học." },
+    { kr: "전국", rom: "jeon-guk", vi: "Toàn quốc", exKr: "전국적으로 비가 내릴 예정이에요.", exVi: "Dự báo có mưa trên toàn quốc." },
+    { kr: "전기", rom: "jeon-gi", vi: "Điện", exKr: "퇴근할 때 전기를 모두 꺼 주세요.", exVi: "Lúc về nhớ tắt hết điện." },
+    { kr: "전자", rom: "jeon-ja", vi: "Điện tử", exKr: "전자 문서로 결재를 올렸어요.", exVi: "Gửi duyệt bằng văn bản điện tử." },
+    { kr: "전체", rom: "jeon-che", vi: "Toàn bộ", exKr: "전체 수량을 다시 세어 볼게요.", exVi: "Sẽ đếm lại toàn bộ số lượng." },
+    { kr: "전혀", rom: "jeon-hyeo", vi: "Hoàn toàn không", exKr: "오늘은 전혀 피곤하지 않아요.", exVi: "Hôm nay hoàn toàn không thấy mệt." },
+    { kr: "절대로", rom: "jeol-dae-ro", vi: "Tuyệt đối", exKr: "비밀번호는 절대로 공유하면 안 돼요.", exVi: "Tuyệt đối không chia sẻ mật khẩu." },
+    { kr: "조정하다", rom: "jo-jeong-ha-da", vi: "Sắp xếp lại", exKr: "일정을 조금 조정해서 맞췄어요.", exVi: "Điều chỉnh nhẹ lịch trình cho khớp." },
+    { kr: "졸업", rom: "jol-eop", vi: "Tốt nghiệp", exKr: "대학교 졸업 후 바로 취업했어요.", exVi: "Tốt nghiệp đại học xong đi làm ngay." },
+    { kr: "졸음", rom: "jol-eum", vi: "Buồn ngủ", exKr: "운전 중 졸음이 오면 꼭 쉬세요.", exVi: "Lái xe thấy buồn ngủ thì nhớ dừng nghỉ." },
+    { kr: "주고받다", rom: "ju-go-bat-da", vi: "Trao đổi", exKr: "메일로 자료를 빠르게 주고받았어요.", exVi: "Trao đổi tài liệu nhanh qua email." },
+    { kr: "증정하다", rom: "jeung-jeong-ha-da", vi: "Tặng, phát", exKr: "참가자 전원에게 기념품을 증정해요.", exVi: "Tặng quà lưu niệm cho tất cả người tham gia." },
+    { kr: "최고", rom: "choe-go", vi: "Tốt nhất", exKr: "팀워크 덕분에 최고 기록을 세웠어요.", exVi: "Nhờ làm việc nhóm tốt mà lập kỷ lục cao nhất." },
+    { kr: "출연하다", rom: "chul-yeon-ha-da", vi: "Xuất hiện", exKr: "유명 배우가 예능에 출연했어요.", exVi: "Diễn viên nổi tiếng xuất hiện trên show giải trí." },
+    { kr: "취소되다", rom: "chwi-so-doe-da", vi: "Bị hủy", exKr: "기상 악화로 행사가 취소됐어요.", exVi: "Vì thời tiết xấu nên sự kiện bị hủy." },
+    { kr: "가꾸다", rom: "ga-kku-da", vi: "Trồng", exKr: "주말마다 베란다 화분을 가꿔요.", exVi: "Cuối tuần chăm cây cảnh ngoài ban công." }
+  ],
+  20: [
+    { kr: "친하다", rom: "chin-ha-da", vi: "Thân", exKr: "입사 동기들이랑 아주 친해요.", exVi: "Rất thân với các bạn vào làm cùng đợt." },
+    { kr: "파괴하다", rom: "pa-goe-ha-da", vi: "Phá hủy", exKr: "환경을 파괴하지 않게 주의해야 해요.", exVi: "Cần chú ý không phá hủy môi trường." },
+    { kr: "피로", rom: "pi-ro", vi: "Mệt mỏi", exKr: "스트레칭으로 눈의 피로를 풀어요.", exVi: "Giãn cơ để giảm mỏi mắt và mệt mỏi." },
+    { kr: "한꺼번에", rom: "han-kkeo-beo-ne", vi: "Cùng một lúc", exKr: "한꺼번에 외우지 말고 나눠서 하세요.", exVi: "Đừng học dồn một lúc, hãy chia nhỏ ra." },
+    { kr: "화려하다", rom: "hwa-ryeo-ha-da", vi: "Lộng lẫy", exKr: "축제 불꽃놀이가 정말 화려했어요.", exVi: "Pháo hoa lễ hội thật lộng lẫy." },
+    { kr: "화면", rom: "hwa-myeon", vi: "Màn hình", exKr: "화면을 확대해서 숫자를 확인하세요.", exVi: "Phóng to màn hình để xem rõ số." },
+    { kr: "화장품", rom: "hwa-jang-pum", vi: "Mỹ phẩm", exKr: "선물용으로 화장품 세트를 샀어요.", exVi: "Mua bộ mỹ phẩm để làm quà tặng." },
+    { kr: "횡단보도", rom: "hoeng-dan-bo-do", vi: "Vạch sang đường", exKr: "길을 건널 때는 횡단보도를 이용해요.", exVi: "Khi sang đường hãy đi trên vạch kẻ." },
+    { kr: "효율성", rom: "hyo-yul-seong", vi: "Hiệu suất", exKr: "자동화 덕분에 업무 효율성이 높아졌어요.", exVi: "Nhờ tự động hóa mà hiệu suất công việc tăng." },
+    { kr: "휴식", rom: "hyu-sik", vi: "Nghỉ ngơi", exKr: "잠깐 휴식을 취하고 다시 집중합시다.", exVi: "Nghỉ ngơi chút rồi tập trung làm tiếp." },
+    { kr: "흔하다", rom: "heun-ha-da", vi: "Phổ biến", exKr: "이 문제는 겨울철에 흔한 현상이에요.", exVi: "Vấn đề này rất phổ biến vào mùa đông." },
+    { kr: "켜다", rom: "kyeo-da", vi: "Bật, mở", exKr: "작업 시작 전에 조명을 먼저 켜세요.", exVi: "Trước khi làm hãy bật đèn lên trước." },
+    { kr: "가정", rom: "ga-jeong", vi: "Gia đình", exKr: "화목한 가정이 가장 큰 힘이에요.", exVi: "Gia đình hòa thuận là nguồn sức mạnh lớn nhất." },
+    { kr: "감각", rom: "gam-gak", vi: "Giác quan", exKr: "시각적 감각이 뛰어난 디자인이에요.", exVi: "Thiết kế có cảm quan thị giác tốt." },
+    { kr: "강화하다", rom: "gang-hwa-ha-da", vi: "Tăng cường, củng cố", exKr: "안전 점검 기준을 더 강화했어요.", exVi: "Đã siết chặt hơn tiêu chuẩn kiểm tra an toàn." },
+    { kr: "갖추다", rom: "gat-chu-da", vi: "Có, trang bị", exKr: "필수 보호 장비를 모두 갖추고 들어가요.", exVi: "Trang bị đủ đồ bảo hộ bắt buộc rồi vào." },
+    { kr: "거짓말", rom: "geo-jit-mal", vi: "Lời nói dối", exKr: "거짓말은 신뢰를 잃게 만들어요.", exVi: "Lời nói dối làm đánh mất lòng tin." },
+    { kr: "검사", rom: "geom-sa", vi: "Kiểm tra, xét nghiệm", exKr: "정기 건강 검사를 받고 왔어요.", exVi: "Vừa đi khám sức khỏe định kỳ về." },
+    { kr: "겨우", rom: "gyeo-u", vi: "Chật vật lắm mới, vừa đủ", exKr: "마감 10분 전에 겨우 제출했어요.", exVi: "Sát hạn 10 phút mới kịp nộp." },
+    { kr: "계산", rom: "gye-san", vi: "Tính toán, phép tính", exKr: "수량 계산이 맞는지 다시 확인했어요.", exVi: "Kiểm tra lại xem tính số lượng đúng chưa." },
+    { kr: "고속도로", rom: "go-sok-do-ro", vi: "Đường cao tốc", exKr: "주말이라 고속도로가 조금 막혀요.", exVi: "Vì cuối tuần nên cao tốc hơi tắc." },
+    { kr: "공지", rom: "gong-ji", vi: "Thông báo", exKr: "사내 게시판 공지를 꼭 읽어 보세요.", exVi: "Hãy đọc kỹ thông báo trên bảng tin nội bộ." },
+    { kr: "공통되다", rom: "gong-tong-doe-da", vi: "Trùng nhau, giống nhau", exKr: "공통되는 문제점을 먼저 묶었어요.", exVi: "Gom các điểm lỗi trùng nhau trước." },
+    { kr: "구조하다", rom: "gu-jo-ha-da", vi: "Cứu hộ, giải cứu", exKr: "구조대가 신속하게 사람을 구조했어요.", exVi: "Đội cứu hộ đã nhanh chóng giải cứu người." },
+    { kr: "국가", rom: "guk-ga", vi: "Quốc gia", exKr: "국가별 규정이 다를 수 있어요.", exVi: "Quy định từng quốc gia có thể khác nhau." },
+    { kr: "궁금하다", rom: "gung-geum-ha-da", vi: "Tò mò, thắc mắc", exKr: "새로운 결과가 어떻게 나올지 궁금해요.", exVi: "Thắc mắc không biết kết quả mới ra sao." },
+    { kr: "귀찮다", rom: "gwi-chan-ta", vi: "Phiền phức, ngại", exKr: "귀찮더라도 백업은 꼭 해 두세요.", exVi: "Dù hơi ngại nhưng vẫn nhớ sao lưu dữ liệu." },
+    { kr: "그치다", rom: "geu-chi-da", vi: "Ngừng, tạnh", exKr: "오후에 비가 그쳐서 다행이에요.", exVi: "May quá buổi chiều trời tạnh mưa." },
+    { kr: "깜빡", rom: "kkam-ppak", vi: "Vô ý, quên mất", exKr: "바빠서 메일 회신을 깜빡했어요.", exVi: "Bận quá nên lỡ quên trả lời email." },
+    { kr: "깜짝", rom: "kkam-jjak", vi: "Giật mình", exKr: "갑작스러운 알람 소리에 깜짝 놀랐어요.", exVi: "Giật mình vì tiếng chuông báo đột ngột." },
+    { kr: "깨닫다", rom: "kkae-dat-da", vi: "Nhận ra", exKr: "복습의 중요성을 다시 깨달았어요.", exVi: "Nhận ra lại tầm quan trọng của việc ôn tập." },
+    { kr: "꺼내다", rom: "kkeo-nae-da", vi: "Lấy ra, mở lời", exKr: "서랍에서 점검 도구를 꺼냈어요.", exVi: "Lấy dụng cụ kiểm tra từ trong ngăn kéo." },
+    { kr: "이혼", rom: "i-hon", vi: "Ly hôn", exKr: "드라마에서 두 인물이 이혼을 결정했어요.", exVi: "Trong phim hai nhân vật quyết định ly hôn." }
+  ],  21: [
+    { kr: "꽤", rom: "kkwae", vi: "Khá", exKr: "이번 시험 문제가 꽤 어려웠어요.", exVi: "Đề thi lần này khá khó." },
+    { kr: "끊임없이", rom: "kkeun-im-eop-si", vi: "Liên tục, không ngừng", exKr: "기술 개발은 끊임없이 이어져야 해요.", exVi: "Phát triển kỹ thuật phải diễn ra không ngừng." },
+    { kr: "노동", rom: "no-dong", vi: "Lao động", exKr: "노동 환경을 개선하기 위해 노력하고 있어요.", exVi: "Đang nỗ lực cải thiện môi trường lao động." },
+    { kr: "강조되다", rom: "gang-jo-doe-da", vi: "Được nhấn mạnh", exKr: "회의에서 안전 수칙이 거듭 강조됐어요.", exVi: "Quy tắc an toàn được nhấn mạnh nhiều lần trong họp." },
+    { kr: "길이", rom: "gil-i", vi: "Chiều dài", exKr: "케이블 길이를 작업대에 맞게 재 주세요.", exVi: "Hãy đo chiều dài cáp cho vừa bàn thao tác." },
+    { kr: "논리적", rom: "non-ri-jeok", vi: "Có tính logic", exKr: "근거를 들어 논리적으로 설명했어요.", exVi: "Giải thích có logic dựa trên số liệu." },
+    { kr: "누르다", rom: "nu-reu-da", vi: "Bấm, nhấn", exKr: "이상 알람이 울리면 정지 버튼을 누르세요.", exVi: "Khi chuông lỗi kêu hãy nhấn nút dừng." },
+    { kr: "닦다", rom: "dak-da", vi: "Lau, đánh", exKr: "작업 후 렌즈를 부드러운 천으로 닦아요.", exVi: "Sau khi làm lau ống kính bằng khăn mềm." },
+    { kr: "단위", rom: "dan-wi", vi: "Đơn vị", exKr: "보고서 수량 단위를 통일해 주세요.", exVi: "Thống nhất đơn vị số lượng trong báo cáo." },
+    { kr: "대기하다", rom: "dae-gi-ha-da", vi: "Chờ đợi", exKr: "출하 승인 전까지 자재를 대기시켜 두세요.", exVi: "Cho vật tư chờ trước khi duyệt xuất hàng." },
+    { kr: "대하다", rom: "dae-ha-da", vi: "Đối xử", exKr: "동료들을 존중하는 태도로 대해요.", exVi: "Đối xử với đồng nghiệp bằng thái độ tôn trọng." },
+    { kr: "남기다", rom: "nam-gi-da", vi: "Để lại", exKr: "나중에 참고할 수 있게 메모를 남겨 두세요.", exVi: "Để lại ghi chú để sau tiện tra cứu." },
+    { kr: "독창성", rom: "dok-chang-seong", vi: "Tính sáng tạo, độc đáo", exKr: "그 기획안은 독창성이 돋보였어요.", exVi: "Bản kế hoạch đó nổi bật ở tính sáng tạo." },
+    { kr: "돌", rom: "dol", vi: "Sinh nhật đầu tiên", exKr: "주말에 둘째 아이 돌잔치를 열었어요.", exVi: "Cuối tuần tổ chức thôi nôi cho bé thứ hai." },
+    { kr: "동화책", rom: "dong-hwa-chaek", vi: "Sách truyện cổ tích", exKr: "자기 전에 아이에게 동화책을 읽어 줘요.", exVi: "Trước khi ngủ đọc truyện cổ tích cho con." },
+    { kr: "마치", rom: "ma-chi", vi: "Như thể", exKr: "마치 처음부터 잘 알았던 것처럼 설명했어요.", exVi: "Giải thích như thể đã rành từ đầu." },
+    { kr: "못지않다", rom: "mot-ji-an-ta", vi: "Không kém", exKr: "이 모델은 성능이 상위 기종 못지않아요.", exVi: "Mẫu này hiệu năng không kém dòng cao cấp." },
+    { kr: "무척", rom: "mu-cheok", vi: "Rất, vô cùng", exKr: "오늘 날씨가 무척 추우니 따뜻하게 입으세요.", exVi: "Hôm nay trời rất lạnh nên mặc ấm nhé." },
+    { kr: "미치다", rom: "mi-chi-da", vi: "Ảnh hưởng", exKr: "습도 변화가 품질에 큰 영향을 미쳐요.", exVi: "Thay đổi độ ẩm tác động lớn tới chất lượng." },
+    { kr: "별", rom: "byeol", vi: "Không nhiều", exKr: "별 이상 없이 점검을 마쳤어요.", exVi: "Kiểm tra xong không có gì bất thường." },
+    { kr: "배", rom: "bae", vi: "Gấp đôi", exKr: "자동화 뒤 처리 속도가 두 배로 늘었어요.", exVi: "Sau tự động hóa tốc độ xử lý tăng gấp đôi." },
+    { kr: "벗어나다", rom: "beot-eo-na-da", vi: "Thoát khỏi", exKr: "기존 틀에서 벗어나 새로운 방법을 시도했어요.", exVi: "Thoát khỏi lối mòn để thử cách mới." },
+    { kr: "보험", rom: "bo-heom", vi: "Bảo hiểm", exKr: "여행 전에 여행자 보험에 가입했어요.", exVi: "Trước chuyến đi mình mua bảo hiểm du lịch." },
+    { kr: "복사", rom: "bok-sa", vi: "Sao chép", exKr: "원본 대신 복사본을 제출해도 돼요.", exVi: "Nộp bản sao thay bản gốc cũng được." },
+    { kr: "부럽다", rom: "bu-reop-da", vi: "Ghen tị, ngưỡng mộ", exKr: "한국어를 유창하게 말하는 모습이 부러워요.", exVi: "Ngưỡng mộ cách bạn nói tiếng Hàn lưu loát." },
+    { kr: "부부", rom: "bu-bu", vi: "Vợ chồng", exKr: "부부가 함께 계획을 세우면 실천하기 쉬워요.", exVi: "Vợ chồng cùng lập kế hoạch thì dễ thực hiện." },
+    { kr: "불쾌하다", rom: "bul-kwae-ha-da", vi: "Khó chịu", exKr: "무례한 말투 때문에 불쾌했어요.", exVi: "Thấy khó chịu vì cách nói thiếu lịch sự." },
+    { kr: "비치다", rom: "bi-chi-da", vi: "Phản chiếu", exKr: "유리창에 햇빛이 환하게 비쳤어요.", exVi: "Ánh nắng chiếu sáng rực lên ô cửa kính." },
+    { kr: "사연", rom: "sa-yeon", vi: "Câu chuyện, sự tình", exKr: "그 프로젝트에는 특별한 사연이 있어요.", exVi: "Dự án đó có câu chuyện đặc biệt phía sau." },
+    { kr: "성과", rom: "seong-gwa", vi: "Thành tích, kết quả", exKr: "꾸준한 개선 활동이 좋은 성과로 이어졌어요.", exVi: "Cải tiến đều đặn dẫn đến thành quả tốt." },
+    { kr: "상하다", rom: "sang-ha-da", vi: "Bị hỏng", exKr: "보관 온도가 맞지 않으면 재료가 상해요.", exVi: "Nhiệt độ bảo quản không đúng thì nguyên liệu hỏng." },
+    { kr: "성분", rom: "seong-bun", vi: "Thành phần", exKr: "제품 뒷면에서 성분을 먼저 확인하세요.", exVi: "Kiểm tra thành phần ở mặt sau sản phẩm trước." },
+    { kr: "세상", rom: "se-sang", vi: "Thế giới", exKr: "세상이 빠르게 변하는 만큼 배움도 계속돼야 해요.", exVi: "Thế giới đổi nhanh thì việc học cũng phải tiếp diễn." },
+    { kr: "세제", rom: "se-je", vi: "Chất tẩy rửa", exKr: "장비 세척에는 전용 세제만 사용하세요.", exVi: "Chỉ dùng dung dịch vệ sinh chuyên dụng cho máy." }
+  ],
+  22: [
+    { kr: "소극장", rom: "so-geuk-jang", vi: "Nhà hát nhỏ", exKr: "소극장에서 연극을 가까이서 봤어요.", exVi: "Xem kịch ở nhà hát nhỏ nên rất gần." },
+    { kr: "수상하다", rom: "su-sang-ha-da", vi: "Được trao giải", exKr: "우리 팀이 사내 혁신상을 수상했어요.", exVi: "Nhóm mình được trao giải đổi mới nội bộ." },
+    { kr: "숨", rom: "sum", vi: "Hơi thở", exKr: "잠깐 멈춰서 깊게 숨을 쉬어 보세요.", exVi: "Dừng lại chút và hít thở sâu." },
+    { kr: "시장", rom: "si-jang", vi: "Thị trưởng", exKr: "시장이 지역 교통 개선 계획을 발표했어요.", exVi: "Thị trưởng công bố kế hoạch cải thiện giao thông." },
+    { kr: "식품", rom: "sik-pum", vi: "Thực phẩm", exKr: "식품 안전 기준을 철저히 지켜야 해요.", exVi: "Phải tuân thủ nghiêm tiêu chuẩn an toàn thực phẩm." },
+    { kr: "신제품", rom: "sin-je-pum", vi: "Sản phẩm mới", exKr: "신제품 양산 일정을 앞당기기로 했어요.", exVi: "Quyết định đẩy sớm lịch sản xuất hàng loạt mẫu mới." },
+    { kr: "신체", rom: "sin-che", vi: "Cơ thể", exKr: "스트레칭은 신체 긴장을 풀어 줘요.", exVi: "Giãn cơ giúp giải tỏa căng thẳng cơ thể." },
+    { kr: "주인공", rom: "ju-in-gong", vi: "Nhân vật chính", exKr: "그 영화의 주인공 선택이 아주 좋았어요.", exVi: "Lựa chọn diễn viên chính của phim rất hợp." },
+    { kr: "신호", rom: "sin-ho", vi: "Tín hiệu", exKr: "센서 신호가 정상으로 돌아왔어요.", exVi: "Tín hiệu cảm biến đã trở về bình thường." },
+    { kr: "실외", rom: "sir-oe", vi: "Ngoài trời", exKr: "실외 작업 시 자외선 차단에 신경 쓰세요.", exVi: "Làm việc ngoài trời chú ý chống nắng." },
+    { kr: "심장", rom: "sim-jang", vi: "Tim", exKr: "유산소 운동은 심장 건강에 좋아요.", exVi: "Tập tim mạch tốt cho sức khỏe tim." },
+    { kr: "교사", rom: "gyo-sa", vi: "Giáo viên", exKr: "교사들의 연수 프로그램이 확대됐어요.", exVi: "Chương trình bồi dưỡng giáo viên được mở rộng." },
+    { kr: "씹다", rom: "ssip-da", vi: "Nhai", exKr: "음식을 천천히 씹어 먹으면 소화에 좋아요.", exVi: "Ăn nhai chậm giúp tiêu hóa tốt hơn." },
+    { kr: "아쉽다", rom: "a-swip-da", vi: "Tiếc, đáng tiếc", exKr: "마감 시간이 조금 부족해서 아쉬웠어요.", exVi: "Hơi tiếc vì thiếu chút thời gian chốt hạn." },
+    { kr: "악화되다", rom: "ak-hwa-doe-da", vi: "Trở nên xấu đi", exKr: "조치가 늦어지면 상황이 악화될 수 있어요.", exVi: "Xử lý chậm thì tình hình có thể xấu đi." },
+    { kr: "애쓰다", rom: "ae-sseu-da", vi: "Cố gắng", exKr: "납기를 맞추려고 모두 애썼어요.", exVi: "Ai cũng cố gắng để kịp giao hàng." },
+    { kr: "애완동물", rom: "ae-wan-dong-mul", vi: "Thú cưng", exKr: "애완동물을 키우려면 책임감이 필요해요.", exVi: "Nuôi thú cưng cần có trách nhiệm." },
+    { kr: "양보하다", rom: "yang-bo-ha-da", vi: "Nhường", exKr: "교차로에서는 서로 양보하며 운전해요.", exVi: "Ở ngã tư lái xe nhường nhịn lẫn nhau." },
+    { kr: "얼른", rom: "eol-leun", vi: "Nhanh lên, mau chóng", exKr: "비 오기 전에 얼른 퇴근합시다.", exVi: "Về nhanh trước khi trời mưa nào." },
+    { kr: "연말", rom: "yeon-mal", vi: "Cuối năm", exKr: "연말에는 재고 실사와 정산이 많아요.", exVi: "Cuối năm có nhiều đợt kiểm kê và quyết toán." },
+    { kr: "완성되다", rom: "wan-seong-doe-da", vi: "Được hoàn thành", exKr: "새 Lookup 툴이 마침내 완성됐어요.", exVi: "Công cụ tra cứu mới cuối cùng cũng hoàn thiện." },
+    { kr: "외면", rom: "oe-myeon", vi: "Sự phớt lờ", exKr: "현장의 목소리를 외면하면 개선이 어려워요.", exVi: "Phớt lờ tiếng nói hiện trường thì khó cải tiến." },
+    { kr: "운영하다", rom: "un-yeong-ha-da", vi: "Vận hành, điều hành", exKr: "사내 포털을 안정적으로 운영하고 있어요.", exVi: "Đang vận hành cổng thông tin nội bộ ổn định." },
+    { kr: "위협하다", rom: "wi-hyeop-ha-da", vi: "Đe dọa", exKr: "보안 취약점이 시스템 안전을 위협해요.", exVi: "Lỗ hổng bảo mật đe dọa an toàn hệ thống." },
+    { kr: "유리창", rom: "yu-ri-chang", vi: "Cửa kính", exKr: "유리창을 깨끗이 닦아서 시야가 좋아요.", exVi: "Lau kính sạch sẽ nên tầm nhìn thoáng." },
+    { kr: "유익하다", rom: "yu-ik-ha-da", vi: "Có ích, bổ ích", exKr: "오늘 세미나가 실무에 아주 유익했어요.", exVi: "Hội thảo hôm nay rất bổ ích cho công việc." },
+    { kr: "이", rom: "i", vi: "Răng", exKr: "식사 후에는 이를 꼼꼼히 닦아야 해요.", exVi: "Sau bữa ăn phải đánh răng kỹ." },
+    { kr: "입다", rom: "ip-da", vi: "Chịu (thiệt hại, tổn thất)", exKr: "예기치 못한 지연으로 손실을 입었어요.", exVi: "Chịu thiệt hại do chậm trễ ngoài dự kiến." },
+    { kr: "잊다", rom: "it-da", vi: "Quên", exKr: "중요한 수정 사항을 잊지 말고 반영하세요.", exVi: "Đừng quên cập nhật điểm sửa quan trọng." },
+    { kr: "자꾸", rom: "ja-kku", vi: "Cứ, liên tục", exKr: "같은 위치에서 자꾸 알람이 떠요.", exVi: "Cứ liên tục báo lỗi ở cùng một vị trí." },
+    { kr: "자라다", rom: "ja-ra-da", vi: "Lớn lên", exKr: "아이들이 건강하게 자라는 걸 보면 뿌듯해요.", exVi: "Thấy các con lớn lên khỏe mạnh rất tự hào." },
+    { kr: "자세하다", rom: "ja-se-ha-da", vi: "Chi tiết", exKr: "원인 분석 내용을 자세하게 적어 주세요.", exVi: "Hãy ghi chi tiết nội dung phân tích nguyên nhân." },
+    { kr: "저축하다", rom: "jeo-chuk-ha-da", vi: "Tiết kiệm", exKr: "미래를 위해 매달 일정 금액을 저축해요.", exVi: "Mỗi tháng tiết kiệm một khoản cho tương lai." },
+    { kr: "N별", rom: "byeol", vi: "Phân theo N, từng loại N", exKr: "모델별 재고 현황을 한눈에 볼 수 있어요.", exVi: "Có thể xem tồn kho theo từng mẫu ngay." }
+  ],
+  23: [
+    { kr: "적성", rom: "jeok-seong", vi: "Năng khiếu", exKr: "적성에 맞는 업무를 하면 성취감이 커요.", exVi: "Làm việc hợp năng khiếu sẽ thấy thỏa mãn hơn." },
+    { kr: "적절하다", rom: "jeok-jeol-ha-da", vi: "Phù hợp", exKr: "상황에 적절한 대응 방안을 선택하세요.", exVi: "Chọn phương án xử lý phù hợp hoàn cảnh." },
+    { kr: "조언", rom: "jo-eon", vi: "Lời khuyên", exKr: "선배의 조언이 큰 도움이 됐어요.", exVi: "Lời khuyên của tiền bối giúp ích rất nhiều." },
+    { kr: "좌석", rom: "jwa-seok", vi: "Ghế", exKr: "행사장 좌석 배치를 미리 확인해 두세요.", exVi: "Kiểm tra trước sơ đồ chỗ ngồi sự kiện." },
+    { kr: "중소기업", rom: "jung-so-gi-eop", vi: "Doanh nghiệp vừa và nhỏ", exKr: "중소기업과의 기술 협력이 늘고 있어요.", exVi: "Hợp tác kỹ thuật với doanh nghiệp vừa và nhỏ tăng." },
+    { kr: "지구", rom: "ji-gu", vi: "Trái đất", exKr: "지구를 지키기 위해 일회용품을 줄여요.", exVi: "Giảm đồ dùng một lần để bảo vệ Trái Đất." },
+    { kr: "슬프다", rom: "seul-peu-da", vi: "Buồn", exKr: "오랜 동료가 떠나게 돼서 조금 슬퍼요.", exVi: "Đồng nghiệp lâu năm sắp rời đi nên hơi buồn." },
+    { kr: "지적하다", rom: "ji-jeok-ha-da", vi: "Chỉ ra", exKr: "검토 과정에서 누락된 항목을 지적했어요.", exVi: "Đã chỉ ra mục bị thiếu trong lúc rà soát." },
+    { kr: "첫인상", rom: "cheot-in-sang", vi: "Ấn tượng đầu tiên", exKr: "깔끔한 정리가 좋은 첫인상을 남겨요.", exVi: "Sắp xếp gọn gàng tạo ấn tượng đầu tốt." },
+    { kr: "초", rom: "cho", vi: "Nến", exKr: "생일 케이크에 초를 켜고 소원을 빌었어요.", exVi: "Thắp nến bánh sinh nhật và ước nguyện." },
+    { kr: "최대한", rom: "choe-dae-han", vi: "Tối đa, hết mức có thể", exKr: "가용 인력을 최대한 효율적으로 배치했어요.", exVi: "Bố trí nhân lực hiệu quả tối đa." },
+    { kr: "추천하다", rom: "chu-cheon-ha-da", vi: "Giới thiệu, đề xuất", exKr: "초보자에게 좋은 복습 방법을 추천해 주세요.", exVi: "Gợi ý cách ôn tập hay cho người mới." },
+    { kr: "치우다", rom: "chi-u-da", vi: "Dọn dẹp", exKr: "작업 끝나고 주변 자재를 깔끔히 치워요.", exVi: "Xong việc dọn sạch vật tư xung quanh." },
+    { kr: "내", rom: "nae", vi: "Trong, bên trong", exKr: "사내 규정을 반드시 준수해 주세요.", exVi: "Nhất định tuân thủ quy định nội bộ." },
+    { kr: "통행", rom: "tong-haeng", vi: "Sự qua lại", exKr: "통로에 물건을 두면 통행이 불편해요.", exVi: "Để đồ ở lối đi sẽ cản trở qua lại." },
+    { kr: "튼튼하다", rom: "teun-teun-ha-da", vi: "Vững chắc, khỏe mạnh", exKr: "포장 박스가 튼튼해서 운송에 안심돼요.", exVi: "Thùng đóng gói chắc chắn nên vận chuyển yên tâm." },
+    { kr: "퍼센트", rom: "peo-sen-teu", vi: "Phần trăm", exKr: "출석률이 95퍼센트를 넘었어요.", exVi: "Tỷ lệ chuyên cần vượt 95%." },
+    { kr: "한자", rom: "han-ja", vi: "Chữ Hán", exKr: "한자어를 알면 중급 어휘 이해가 빨라져요.", exVi: "Biết từ Hán-Hàn thì hiểu từ vựng trung cấp nhanh." },
+    { kr: "한참", rom: "han-cham", vi: "Một lúc lâu", exKr: "원인을 찾느라 한참 동안 로그를 봤어요.", exVi: "Xem log một lúc lâu mới tìm ra nguyên nhân." },
+    { kr: "허락하다", rom: "heo-rak-ha-da", vi: "Cho phép", exKr: "관리자 승인 후에 시스템 변경이 허락돼요.", exVi: "Đổi hệ thống chỉ được phép sau khi quản trị duyệt." },
+    { kr: "혜택", rom: "hye-taek", vi: "Lợi ích, ưu đãi", exKr: "장기 근속자에게 추가 복지 혜택이 있어요.", exVi: "Nhân viên gắn bó lâu năm có thêm phúc lợi." },
+    { kr: "호기심", rom: "ho-gi-sim", vi: "Sự tò mò", exKr: "호기심이 새로운 기술을 배우게 만들어요.", exVi: "Sự tò mò thúc đẩy học công nghệ mới." },
+    { kr: "흘러가다", rom: "heul-leo-ga-da", vi: "Trôi qua", exKr: "바쁘게 일하다 보니 하루가 금방 흘러가요.", exVi: "Làm bận rộn nên một ngày trôi qua rất nhanh." },
+    { kr: "늙다", rom: "neuk-da", vi: "Già đi", exKr: "건강 관리가 잘되면 나이 들어도 활기차요.", exVi: "Giữ sức khỏe tốt thì có tuổi vẫn năng động." },
+    { kr: "흥미", rom: "heung-mi", vi: "Hứng thú", exKr: "실생활 예문을 보니 단어 학습에 흥미가 생겼어요.", exVi: "Thấy ví dụ đời sống nên hứng thú học từ hơn." },
+    { kr: "일상생활", rom: "il-sang-saeng-hwal", vi: "Cuộc sống hằng ngày", exKr: "일상생활에서 자주 쓰는 표현부터 익혀요.", exVi: "Học trước các cách nói hay dùng hằng ngày." },
+    { kr: "특정", rom: "teuk-jeong", vi: "Nhất định, cụ thể", exKr: "특정 모델에서만 발생하는 현상이에요.", exVi: "Đây là hiện tượng chỉ xảy ra ở mẫu cụ thể." },
+    { kr: "두통", rom: "du-tong", vi: "Đau đầu", exKr: "모니터를 오래 보니 가벼운 두통이 왔어요.", exVi: "Nhìn màn hình lâu nên hơi đau đầu." },
+    { kr: "이상", rom: "i-sang", vi: "Trở lên, hơn", exKr: "3년 이상 경력자를 우대합니다.", exVi: "Ưu tiên ứng viên kinh nghiệm từ 3 năm trở lên." },
+    { kr: "간식", rom: "gan-sik", vi: "Đồ ăn vặt", exKr: "오후 교대 전에 간단한 간식을 먹어요.", exVi: "Ăn nhẹ đồ ăn vặt trước ca chiều." },
+    { kr: "감동적", rom: "gam-dong-jeok", vi: "Cảm động", exKr: "팀원들의 응원 메시지가 정말 감동적이었어요.", exVi: "Lời cổ vũ của đồng nghiệp thật sự cảm động." },
+    { kr: "거칠다", rom: "geo-chil-da", vi: "Thô ráp", exKr: "표면이 거칠지 않게 마감 처리를 해요.", exVi: "Xử lý bề mặt để không bị thô ráp." },
+    { kr: "건설", rom: "geon-seol", vi: "Xây dựng", exKr: "신규 물류 센터 건설이 진행 중이에요.", exVi: "Đang xây dựng trung tâm logistics mới." },
+    { kr: "경향", rom: "gyeong-hyang", vi: "Xu hướng", exKr: "최근에는 모바일 조회가 늘어나는 경향이 있어요.", exVi: "Gần đây có xu hướng tra cứu trên di động tăng." }
+  ],
+  24: [
+    { kr: "곧", rom: "got", vi: "Sớm, chẳng bao lâu nữa", exKr: "점검이 곧 끝나니 잠시만 기다려 주세요.", exVi: "Kiểm tra sắp xong nên đợi chút nhé." },
+    { kr: "골목", rom: "gol-mok", vi: "Ngõ, hẻm", exKr: "골목 안쪽에 숨은 맛집이 많아요.", exVi: "Trong ngõ có nhiều quán ngon ít người biết." },
+    { kr: "곱다", rom: "gop-da", vi: "Đẹp, xinh", exKr: "단풍이 곱게 물든 산책로를 걸었어요.", exVi: "Đi dạo trên con đường lá đỏ rực đẹp." },
+    { kr: "공격적", rom: "gong-gyeok-jeok", vi: "Hung hăng, hiếu chiến", exKr: "공격적인 표현 대신 정중한 말을 써요.", exVi: "Dùng lời lịch sự thay cho cách nói gay gắt." },
+    { kr: "공급하다", rom: "gong-geup-ha-da", vi: "Cung cấp", exKr: "필요한 자재를 제때 공급해야 해요.", exVi: "Phải cung cấp vật tư cần thiết đúng lúc." },
+    { kr: "명절", rom: "myeong-jeol", vi: "Ngày lễ", exKr: "명절 연휴에 가족들과 시간을 보냈어요.", exVi: "Dịp lễ dành thời gian cho gia đình." },
+    { kr: "공모하다", rom: "gong-mo-ha-da", vi: "Kêu gọi tham gia", exKr: "사내 슬로건을 전 직원을 대상으로 공모했어요.", exVi: "Kêu gọi toàn nhân viên gửi ý tưởng slogan." },
+    { kr: "공사", rom: "gong-sa", vi: "Công trình, xây dựng", exKr: "주말 동안 설비 보수 공사를 해요.", exVi: "Cuối tuần thi công bảo trì thiết bị." },
+    { kr: "과정", rom: "gwa-jeong", vi: "Quá trình", exKr: "결과만큼이나 준비 과정도 중요해요.", exVi: "Quá trình chuẩn bị quan trọng không kém kết quả." },
+    { kr: "구독", rom: "gu-dok", vi: "Đăng ký", exKr: "유용한 학습 채널을 구독해 뒀어요.", exVi: "Đã đăng ký kênh học tập hữu ích." },
+    { kr: "금지되다", rom: "geum-ji-doe-da", vi: "Bị cấm", exKr: "해당 구역 내 사진 촬영은 금지돼요.", exVi: "Cấm chụp ảnh trong khu vực này." },
+    { kr: "기관", rom: "gi-gwan", vi: "Cơ quan, tổ chức", exKr: "공인 기관의 인증을 받은 제품이에요.", exVi: "Sản phẩm được cơ quan uy tín chứng nhận." },
+    { kr: "기운", rom: "gi-un", vi: "Sức lực, năng lượng", exKr: "아침 식사를 하니 기운이 나요.", exVi: "Ăn sáng xong thấy có sức lực hơn." },
+    { kr: "기존", rom: "gi-jon", vi: "Hiện có, vốn có", exKr: "기존 양식을 유지하면서 항목만 추가했어요.", exVi: "Giữ biểu mẫu cũ và chỉ thêm mục mới." },
+    { kr: "깎다", rom: "kkak-da", vi: "Cắt, gọt, cạo", exKr: "불필요한 공정 시간을 조금씩 깎았어요.", exVi: "Cắt giảm dần thời gian công đoạn thừa." },
+    { kr: "깨지다", rom: "kkae-ji-da", vi: "Bị vỡ", exKr: "유리 부품이 깨지지 않게 완충재를 넣어요.", exVi: "Lót đệm để linh kiện kính không bị vỡ." },
+    { kr: "미루다", rom: "mi-ru-da", vi: "Hoãn lại", exKr: "복습을 미루면 나중에 더 힘들어져요.", exVi: "Trì hoãn ôn tập thì sau càng vất vả." },
+    { kr: "껌", rom: "kkeom", vi: "Kẹo cao su", exKr: "졸음을 쫓으려고 껌을 씹었어요.", exVi: "Nhai kẹo cao su để tỉnh táo bớt buồn ngủ." },
+    { kr: "꼽다", rom: "kkop-da", vi: "Chọn, xếp vào", exKr: "가장 큰 강점으로 신속한 대응을 꼽아요.", exVi: "Điểm mạnh nhất được kể đến là phản ứng nhanh." },
+    { kr: "남녀노소", rom: "nam-nyeo-no-so", vi: "Nam nữ già trẻ, mọi lứa tuổi", exKr: "남녀노소 누구나 쉽게 쓸 수 있는 화면이에요.", exVi: "Giao diện ai cũng dùng dễ dàng ở mọi lứa tuổi." },
+    { kr: "널리", rom: "neol-li", vi: "Rộng rãi", exKr: "이 방법이 현장에서 널리 쓰이고 있어요.", exVi: "Cách này được áp dụng rộng rãi ở hiện trường." },
+    { kr: "단체", rom: "dan-che", vi: "Tập thể, nhóm", exKr: "단체 이동을 위해 버스를 예약했어요.", exVi: "Đặt xe buýt để di chuyển theo đoàn." },
+    { kr: "달리다", rom: "dal-ri-da", vi: "Chạy", exKr: "아침에 공원을 30분 동안 달렸어요.", exVi: "Sáng chạy bộ quanh công viên 30 phút." },
+    { kr: "답답하다", rom: "dap-dap-ha-da", vi: "Ngột ngạt, bí bách", exKr: "창문을 열어서 실내 공기를 환기했어요.", exVi: "Mở cửa sổ thông gió cho đỡ bí bách." },
+    { kr: "당일", rom: "dang-il", vi: "Trong ngày, ngày hôm đó", exKr: "당일 접수된 건은 당일 처리가 원칙이에요.", exVi: "Hồ sơ nhận trong ngày nguyên tắc xử lý trong ngày." },
+    { kr: "대비", rom: "dae-bi", vi: "Sự chuẩn bị, đối phó", exKr: "성수기에 대비해 예비 자재를 확보했어요.", exVi: "Chuẩn bị vật tư dự phòng để đối phó mùa cao điểm." },
+    { kr: "덜다", rom: "deol-da", vi: "Múc bớt, lấy bớt", exKr: "초기 부담을 덜기 위해 단계별로 나눠요.", exVi: "Chia theo từng giai đoạn để giảm áp lực ban đầu." },
+    { kr: "동네", rom: "dong-nae", vi: "Khu phố, khu dân cư", exKr: "동네 산책로가 잘 정비돼 있어요.", exVi: "Đường dạo khu dân cư được làm rất đẹp." },
+    { kr: "순서", rom: "sun-seo", vi: "Thứ tự, lượt", exKr: "작업 순서대로 체크리스트를 진행하세요.", exVi: "Làm checklist theo đúng thứ tự thao tác." },
+    { kr: "동시", rom: "dong-si", vi: "Đồng thời", exKr: "두 가지 지표를 동시에 모니터링해요.", exVi: "Theo dõi đồng thời hai chỉ số." },
+    { kr: "동의하다", rom: "dong-ui-ha-da", vi: "Đồng ý", exKr: "개선 방향에 팀원 대부분이 동의했어요.", exVi: "Hầu hết thành viên đồng ý hướng cải tiến." },
+    { kr: "둘러보다", rom: "dul-leo-bo-da", vi: "Nhìn quanh, tham quan", exKr: "입고 전에 현장 라인을 한 바퀴 둘러봤어요.", exVi: "Đi một vòng nhìn quanh line trước khi nhận ca." },
+    { kr: "뚜렷하다", rom: "ttu-ryeot-ha-da", vi: "Rõ ràng", exKr: "전후 비교 그래프에서 차이가 뚜렷해요.", exVi: "Sự khác biệt thể hiện rõ trên biểu đồ so sánh." },
+    { kr: "마감", rom: "ma-gam", vi: "Hạn chót, thời hạn kết thúc", exKr: "오늘 오후 4시가 보고서 마감이에요.", exVi: "4 giờ chiều nay là hạn chót nộp báo cáo." }
+  ],
+  25: [
+    { kr: "마땅하다", rom: "ma-ttang-ha-da", vi: "Phù hợp, thích đáng", exKr: "노력에 마땅한 보상이 주어져야 해요.", exVi: "Nỗ lực cần được đền đáp xứng đáng." },
+    { kr: "마지막", rom: "ma-ji-mak", vi: "Cuối cùng", exKr: "출하 전 마지막 검수를 진행 중이에요.", exVi: "Đang làm khâu kiểm tra cuối trước xuất hàng." },
+    { kr: "만", rom: "man", vi: "Tuổi theo cách tính tuổi quốc tế", exKr: "만 나이 기준 적용 안내를 확인했어요.", exVi: "Đã xem hướng dẫn áp dụng tuổi quốc tế." },
+    { kr: "약", rom: "yak", vi: "Khoảng, xấp xỉ", exKr: "회의는 약 40분 정도 걸렸어요.", exVi: "Cuộc họp kéo dài khoảng 40 phút." },
+    { kr: "멈추다", rom: "meom-chu-da", vi: "Dừng lại", exKr: "이상 감지 시 설비를 즉시 멈추세요.", exVi: "Khi phát hiện bất thường hãy dừng máy ngay." },
+    { kr: "명함", rom: "myeong-ham", vi: "Danh thiếp", exKr: "미팅이 끝나고 담당자와 명함을 교환했어요.", exVi: "Hết buổi gặp mình trao đổi danh thiếp với phụ trách." },
+    { kr: "몰리다", rom: "mol-li-da", vi: "Bị dồn vào", exKr: "연휴 전날이라 작업이 한꺼번에 몰렸어요.", exVi: "Vì sát nghỉ lễ nên việc dồn lại một lúc." },
+    { kr: "무늬", rom: "mu-nui", vi: "Họa tiết", exKr: "심플한 무늬가 질리지 않고 깔끔해요.", exVi: "Họa tiết đơn giản nhìn gọn và không bị chán." },
+    { kr: "무역", rom: "mu-yeok", vi: "Thương mại", exKr: "글로벌 무역 환경 변화를 주시하고 있어요.", exVi: "Đang theo dõi biến động thương mại toàn cầu." },
+    { kr: "민속", rom: "min-sok", vi: "Dân gian", exKr: "민속 박물관에서 전통 놀이를 봤어요.", exVi: "Thấy trò chơi dân gian ở bảo tàng." },
+    { kr: "바닥", rom: "ba-dak", vi: "Sàn nhà, đáy", exKr: "작업장 바닥에 기름기가 없게 유지해요.", exVi: "Giữ sàn khu làm việc không dính dầu mỡ." },
+    { kr: "바람직하다", rom: "ba-ram-jik-ha-da", vi: "Đáng mong muốn, nên làm", exKr: "근거를 첨부해 보고하는 게 바람직해요.", exVi: "Nên báo cáo có kèm số liệu căn cứ." },
+    { kr: "반사되다", rom: "ban-sa-doe-da", vi: "Được phản chiếu", exKr: "조명이 화면에 반사되지 않게 각도를 조절해요.", exVi: "Chỉnh góc để đèn không phản chiếu lên màn hình." },
+    { kr: "발송", rom: "bal-song", vi: "Gửi đi, chuyển phát", exKr: "샘플 발송 내역을 시스템에 등록했어요.", exVi: "Đã đăng ký lịch sử gửi mẫu lên hệ thống." },
+    { kr: "방안", rom: "bang-an", vi: "Phương án", exKr: "대기 시간을 줄일 방안을 논의했어요.", exVi: "Thảo luận phương án giảm thời gian chờ." },
+    { kr: "버릇", rom: "beo-reut", vi: "Thói quen", exKr: "마무리 후 로그를 확인하는 버릇을 들였어요.", exVi: "Tạo thói quen kiểm tra log sau khi xong việc." },
+    { kr: "벌이다", rom: "beo-ri-da", vi: "Tiến hành, tổ chức", exKr: "무리하게 일을 벌이기보다 우선순위를 정해요.", exVi: "Thay vì ôm đồm quá sức hãy đặt ưu tiên." },
+    { kr: "범죄", rom: "beom-joe", vi: "Tội phạm", exKr: "개인 정보 유출은 범죄로 이어질 수 있어요.", exVi: "Rò rỉ thông tin cá nhân có thể dẫn tới vi phạm pháp luật." },
+    { kr: "변경하다", rom: "byeon-gyeong-ha-da", vi: "Thay đổi", exKr: "승인 없이 기준값을 변경하면 안 돼요.", exVi: "Không được sửa giá trị chuẩn nếu chưa duyệt." },
+    { kr: "보람", rom: "bo-ram", vi: "Ý nghĩa, cảm giác xứng đáng", exKr: "현장 문제를 해결했을 때 큰 보람을 느껴요.", exVi: "Giải quyết được vấn đề hiện trường thấy rất xứng đáng." },
+    { kr: "보수", rom: "bo-su", vi: "Tiền công, thù lao", exKr: "계약서에 명시된 보수 조건을 확인했어요.", exVi: "Đã kiểm tra điều kiện thù lao ghi trong hợp đồng." },
+    { kr: "보상", rom: "bo-sang", vi: "Bồi thường, đền bù", exKr: "운송 중 파손에 대한 보상 기준이 있어요.", exVi: "Có quy định bồi thường cho hư hỏng khi vận chuyển." },
+    { kr: "입원", rom: "ip-won", vi: "Nhập viện", exKr: "갑작스러운 증상으로 며칠간 입원했어요.", exVi: "Vì triệu chứng đột ngột nên nhập viện vài ngày." },
+    { kr: "부상", rom: "bu-sang", vi: "Thương tích, chấn thương", exKr: "보호구 착용으로 큰 부상을 막았어요.", exVi: "Mang bảo hộ giúp tránh chấn thương nặng." },
+    { kr: "부작용", rom: "bu-jak-yong", vi: "Tác dụng phụ", exKr: "변경 적용 전 부작용 가능성을 검토해요.", exVi: "Xem xét khả năng tác dụng phụ trước khi áp dụng." },
+    { kr: "부지런하다", rom: "bu-ji-reon-ha-da", vi: "Siêng năng, chăm chỉ", exKr: "부지런히 기록을 남기면 나중에 편해요.", exVi: "Ghi chép siêng năng thì sau này rất nhàn." },
+    { kr: "불가능하다", rom: "bul-ga-neung-ha-da", vi: "Không thể, bất khả thi", exKr: "자료 없이 정확한 원인을 단정하기는 불가능해요.", exVi: "Không có dữ liệu thì không thể kết luận chính xác." },
+    { kr: "빨다", rom: "ppal-da", vi: "Giặt", exKr: "주말에 밀린 옷을 한꺼번에 빨았어요.", exVi: "Cuối tuần giặt một lượt đống quần áo dồn." },
+    { kr: "빼다", rom: "ppae-da", vi: "Bỏ ra, lấy ra", exKr: "중복된 항목은 목록에서 빼 주세요.", exVi: "Bỏ các mục trùng lặp ra khỏi danh sách." },
+    { kr: "상승하다", rom: "sang-seung-ha-da", vi: "Tăng lên", exKr: "개선 이후 수율이 꾸준히 상승했어요.", exVi: "Sau cải tiến hiệu suất tăng đều đặn." },
+    { kr: "서투르다", rom: "seo-tu-reu-da", vi: "Vụng về, chưa thành thạo", exKr: "새 툴 조작이 아직 조금 서툴러요.", exVi: "Thao tác công cụ mới vẫn còn hơi vụng." },
+    { kr: "선거", rom: "seon-geo", vi: "Bầu cử", exKr: "선거일에 투표소를 방문했어요.", exVi: "Ngày bầu cử mình đi bỏ phiếu." },
+    { kr: "선발하다", rom: "seon-bal-ha-da", vi: "Tuyển chọn", exKr: "공정한 기준으로 연수생을 선발했어요.", exVi: "Tuyển chọn học viên theo tiêu chí công bằng." },
+    { kr: "재학생", rom: "jae-hak-saeng", vi: "Sinh viên đang theo học", exKr: "재학생 대상 인턴십 모집이 시작됐어요.", exVi: "Bắt đầu tuyển thực tập cho sinh viên đang học." }
+  ],  26: [
+    { kr: "세기", rom: "se-gi", vi: "Thế kỷ", exKr: "21세기는 정보와 기술의 시대예요.", exVi: "Thế kỷ 21 là thời đại của thông tin và công nghệ." },
+    { kr: "소화", rom: "so-hwa", vi: "Tiêu hóa", exKr: "밥을 천천히 먹어야 소화가 잘돼요.", exVi: "Ăn cơm chậm thì tiêu hóa mới tốt." },
+    { kr: "손쉽다", rom: "son-swip-da", vi: "Dễ dàng", exKr: "이 툴은 누구나 손쉽게 사용할 수 있어요.", exVi: "Công cụ này ai cũng dùng được dễ dàng." },
+    { kr: "근무", rom: "geun-mu", vi: "Làm việc, công tác", exKr: "주말 근무 일정을 미리 공유했어요.", exVi: "Đã chia sẻ trước lịch làm việc cuối tuần." },
+    { kr: "수분", rom: "su-bun", vi: "Nước, độ ẩm", exKr: "운동 후에는 수분을 충분히 보충하세요.", exVi: "Sau khi tập thể dục nhớ bổ sung đủ nước." },
+    { kr: "수출", rom: "su-chul", vi: "Xuất khẩu", exKr: "이번 달 수출 물량이 크게 늘었어요.", exVi: "Lượng hàng xuất khẩu tháng này tăng mạnh." },
+    { kr: "시급하다", rom: "si-geup-ha-da", vi: "Khẩn cấp", exKr: "안전 문제 해결이 가장 시급해요.", exVi: "Giải quyết vấn đề an toàn là khẩn cấp nhất." },
+    { kr: "시키다", rom: "si-ki-da", vi: "Bắt làm, sai khiến", exKr: "점심에 회사 근처 식당에서 음식을 시켰어요.", exVi: "Bữa trưa gọi món ở quán gần công ty." },
+    { kr: "신고하다", rom: "sin-go-ha-da", vi: "Báo cáo, trình báo", exKr: "분실물이 생기면 바로 신고해 주세요.", exVi: "Nếu mất đồ thì báo ngay nhé." },
+    { kr: "신분증", rom: "sin-bun-jeung", vi: "Giấy tờ tùy thân", exKr: "방문객은 출입 시 신분증을 제시해야 해요.", exVi: "Khách đến thăm cần xuất trình giấy tờ tùy thân." },
+    { kr: "심사", rom: "sim-sa", vi: "Xét duyệt", exKr: "서류 심사 결과는 다음 주에 나와요.", exVi: "Kết quả xét duyệt hồ sơ có vào tuần sau." },
+    { kr: "언어", rom: "eon-eo", vi: "Ngôn ngữ", exKr: "새로운 언어를 배우는 것은 즐거워요.", exVi: "Học một ngôn ngữ mới rất thú vị." },
+    { kr: "여부", rom: "yeo-bu", vi: "Liệu có hay không", exKr: "참석 여부를 오늘까지 알려 주세요.", exVi: "Cho biết có tham dự hay không trước hôm nay." },
+    { kr: "열람", rom: "yeol-ram", vi: "Đọc, xem tài liệu", exKr: "공용 폴더에서 자료를 열람할 수 있어요.", exVi: "Có thể xem tài liệu trong thư mục chung." },
+    { kr: "열쇠", rom: "yeol-soe", vi: "Chìa khóa", exKr: "보관함 열쇠를 제자리에 걸어 두세요.", exVi: "Treo chìa khóa tủ về đúng chỗ nhé." },
+    { kr: "열차", rom: "yeol-cha", vi: "Tàu hỏa", exKr: "열차가 10분 후에 출발합니다.", exVi: "Tàu hỏa sẽ khởi hành sau 10 phút nữa." },
+    { kr: "영수증", rom: "yeong-su-jeung", vi: "Hóa đơn", exKr: "비용 정산을 위해 영수증을 꼭 챙기세요.", exVi: "Nhớ giữ hóa đơn để quyết toán chi phí." },
+    { kr: "내놓다", rom: "nae-no-ta", vi: "Trưng bày, đưa ra", exKr: "팀원들이 좋은 해결책을 내놓았어요.", exVi: "Các thành viên đưa ra giải pháp hay." },
+    { kr: "예", rom: "ye", vi: "Ngày xưa", exKr: "옛 이야기를 들으면 마음이 따뜻해져요.", exVi: "Nghe chuyện ngày xưa thấy lòng ấm áp." },
+    { kr: "올라가다", rom: "ol-la-ga-da", vi: "Tăng lên, đi lên", exKr: "생산 효율이 지난달보다 올라갔어요.", exVi: "Hiệu suất sản xuất tăng so với tháng trước." },
+    { kr: "올바르다", rom: "ol-ba-reu-da", vi: "Đúng đắn", exKr: "올바른 작업 자세가 부상을 예방해요.", exVi: "Tư thế làm việc đúng giúp phòng chấn thương." },
+    { kr: "욕심", rom: "yok-sim", vi: "Lòng tham", exKr: "너무 욕심내지 말고 차근차근 외워요.", exVi: "Đừng tham quá, cứ học thuộc dần từng chút." },
+    { kr: "용도", rom: "yong-do", vi: "Công dụng", exKr: "이 도구는 어떤 용도로 사용하나요?", exVi: "Dụng cụ này dùng với công dụng gì?" },
+    { kr: "음료수", rom: "eum-ryo-su", vi: "Đồ uống", exKr: "휴게실에 시원한 음료수가 준비돼 있어요.", exVi: "Trong phòng nghỉ có sẵn đồ uống mát." },
+    { kr: "의무", rom: "ui-mu", vi: "Nghĩa vụ", exKr: "안전모 착용은 모든 작업자의 의무예요.", exVi: "Đội mũ bảo hộ là nghĩa vụ của mọi công nhân." },
+    { kr: "의사소통", rom: "ui-sa-so-tong", vi: "Giao tiếp", exKr: "부서 간 원활한 의사소통이 중요해요.", exVi: "Giao tiếp trôi chảy giữa các bộ phận rất quan trọng." },
+    { kr: "이성", rom: "i-seong", vi: "Người khác giới", exKr: "이성 친구와 주말에 영화를 봤어요.", exVi: "Cuối tuần đi xem phim cùng bạn khác giới." },
+    { kr: "넘어지다", rom: "neo-meo-ji-da", vi: "Ngã", exKr: "바닥이 젖어 있으니 넘어지지 않게 조심하세요.", exVi: "Sàn ướt nên cẩn thận kẻo ngã." },
+    { kr: "자극하다", rom: "ja-geuk-ha-da", vi: "Kích thích", exKr: "긍정적인 피드백이 학습 의욕을 자극해요.", exVi: "Phản hồi tích cực kích thích hứng thú học tập." },
+    { kr: "자동", rom: "ja-dong", vi: "Tự động", exKr: "데이터가 매일 자동으로 저장됩니다.", exVi: "Dữ liệu được tự động lưu mỗi ngày." },
+    { kr: "잠시", rom: "jam-si", vi: "Một lát", exKr: "잠시만 기다려 주시면 바로 확인해 드릴게요.", exVi: "Đợi một lát mình kiểm tra ngay cho." },
+    { kr: "자율", rom: "ja-yul", vi: "Tự chủ", exKr: "자율 학습을 통해 꾸준히 실력을 키워요.", exVi: "Tự học đều đặn để nâng cao năng lực." },
+    { kr: "장난", rom: "jang-nan", vi: "Trò đùa", exKr: "작업 중에는 위험하니 장난치지 마세요.", exVi: "Đang làm việc nguy hiểm, đừng đùa nghịch." }
+  ],
+  27: [
+    { kr: "장사", rom: "jang-sa", vi: "Buôn bán, kinh doanh", exKr: "요즘 가게 장사가 잘돼서 바빠요.", exVi: "Dạo này cửa hàng buôn bán tốt nên bận." },
+    { kr: "재능", rom: "jae-neung", vi: "Tài năng", exKr: "그 친구는 디자인에 뛰어난 재능이 있어요.", exVi: "Bạn ấy có tài năng nổi bật về thiết kế." },
+    { kr: "적용하다", rom: "jeok-yong-ha-da", vi: "Áp dụng", exKr: "새 기준을 내일부터 현장에 적용해요.", exVi: "Áp dụng tiêu chuẩn mới vào hiện trường từ mai." },
+    { kr: "전 N", rom: "jeon", vi: "Toàn bộ N", exKr: "전 직원에게 안전 교육이 실시됐어요.", exVi: "Tổ chức đào tạo an toàn cho toàn bộ nhân viên." },
+    { kr: "적응하다", rom: "jeok-eung-ha-da", vi: "Thích nghi", exKr: "새 시스템에 금방 적응했어요.", exVi: "Nhanh chóng thích nghi với hệ thống mới." },
+    { kr: "절반", rom: "jeol-ban", vi: "Một nửa", exKr: "업무 시간을 절반으로 줄일 수 있었어요.", exVi: "Đã có thể giảm thời gian làm việc đi một nửa." },
+    { kr: "늘", rom: "neul", vi: "Luôn luôn", exKr: "늘 건강 챙기시고 행복하세요.", exVi: "Luôn giữ gìn sức khỏe và hạnh phúc nhé." },
+    { kr: "접종", rom: "jeop-jong", vi: "Tiêm phòng", exKr: "가을철 독감 예방 접종을 받았어요.", exVi: "Đã tiêm phòng cúm mùa thu." },
+    { kr: "접하다", rom: "jeop-ha-da", vi: "Tiếp xúc, tiếp cận", exKr: "다양한 예문을 접하면 이해가 빨라요.", exVi: "Tiếp xúc nhiều ví dụ đa dạng sẽ hiểu nhanh." },
+    { kr: "제거하다", rom: "je-geo-ha-da", vi: "Loại bỏ", exKr: "표면의 먼지를 깨끗이 제거해 주세요.", exVi: "Hãy làm sạch hết bụi trên bề mặt." },
+    { kr: "제안하다", rom: "je-an-ha-da", vi: "Đề xuất", exKr: "효율적인 관리 방안을 제안했어요.", exVi: "Đã đề xuất phương án quản lý hiệu quả." },
+    { kr: "제작하다", rom: "je-jak-ha-da", vi: "Sản xuất", exKr: "학습용 웹 앱을 직접 제작했어요.", exVi: "Tự tay làm một ứng dụng web học tập." },
+    { kr: "조절하다", rom: "jo-jeol-ha-da", vi: "Kiểm soát, điều chỉnh", exKr: "온도와 습도를 알맞게 조절하세요.", exVi: "Điều chỉnh nhiệt độ và độ ẩm cho phù hợp." },
+    { kr: "존경하다", rom: "jon-gyeong-ha-da", vi: "Tôn trọng, kính trọng", exKr: "성실한 태도를 가진 선배를 존경해요.", exVi: "Kính trọng người tiền bối có thái độ chăm chỉ." },
+    { kr: "주택", rom: "ju-taek", vi: "Nhà ở", exKr: "조용한 주택가에 살고 있어요.", exVi: "Đang sống ở khu nhà ở yên tĩnh." },
+    { kr: "중요성", rom: "jung-yo-seong", vi: "Tầm quan trọng", exKr: "복습의 중요성을 다시 느꼈어요.", exVi: "Cảm nhận lại tầm quan trọng của việc ôn tập." },
+    { kr: "지르다", rom: "ji-reu-da", vi: "Hét lên", exKr: "놀라서 큰 소리를 지를 뻔했어요.", exVi: "Giật mình suýt hét to lên." },
+    { kr: "진심", rom: "jin-sim", vi: "Sự chân thành", exKr: "진심을 담아 감사 인사를 전했어요.", exVi: "Gửi lời cảm ơn bằng tất cả sự chân thành." },
+    { kr: "차지하다", rom: "cha-ji-ha-da", vi: "Chiếm", exKr: "이 항목이 전체의 40%를 차지해요.", exVi: "Mục này chiếm 40% tổng thể." },
+    { kr: "비롯하다", rom: "bi-rot-ha-da", vi: "Bắt đầu từ, bao gồm", exKr: "팀장님을 비롯한 모두가 참석했어요.", exVi: "Mọi người bao gồm cả trưởng nhóm đều có mặt." },
+    { kr: "챙기다", rom: "chaeng-gi-da", vi: "Mang theo, chuẩn bị", exKr: "외출하기 전에 우산을 챙기세요.", exVi: "Trước khi ra ngoài nhớ mang theo ô." },
+    { kr: "최신", rom: "choe-sin", vi: "Mới nhất", exKr: "최신 버전으로 업데이트해 주세요.", exVi: "Hãy cập nhật lên phiên bản mới nhất." },
+    { kr: "추가하다", rom: "chu-ga-ha-da", vi: "Thêm vào", exKr: "목록에 새로운 단어를 추가했어요.", exVi: "Đã thêm từ mới vào danh sách." },
+    { kr: "출입", rom: "chul-ip", vi: "Ra vào", exKr: "출입 기록을 시스템에 남겨야 해요.", exVi: "Phải lưu lại nhật ký ra vào trên hệ thống." },
+    { kr: "가전제품", rom: "ga-jeon-je-pum", vi: "Thiết bị gia dụng", exKr: "에너지 효율이 좋은 가전제품을 골랐어요.", exVi: "Chọn thiết bị gia dụng tiết kiệm điện." },
+    { kr: "취하다", rom: "chwi-ha-da", vi: "Say", exKr: "술에 취해서 일찍 귀가했어요.", exVi: "Hơi say nên về nhà sớm." },
+    { kr: "친밀하다", rom: "chin-mil-ha-da", vi: "Thân mật, gần gũi", exKr: "동료들과 친밀한 관계를 유지해요.", exVi: "Duy trì quan hệ gần gũi với đồng nghiệp." },
+    { kr: "택배", rom: "taek-bae", vi: "Dịch vụ giao hàng", exKr: "주문한 택배가 오늘 오후에 도착해요.", exVi: "Kiện hàng đặt giao sẽ tới chiều nay." },
+    { kr: "통화하다", rom: "tong-hwa-ha-da", vi: "Nói chuyện điện thoại", exKr: "담당자와 잠시 통화하고 올게요.", exVi: "Mình nghe điện thoại với người phụ trách một lát." },
+    { kr: "표시하다", rom: "pyo-si-ha-da", vi: "Đánh dấu, biểu thị", exKr: "어려운 단어에 별표를 표시해 두세요.", exVi: "Đánh dấu sao vào những từ khó nhớ." },
+    { kr: "풍부하다", rom: "pung-bu-ha-da", vi: "Phong phú", exKr: "현장 경험이 풍부한 전문가예요.", exVi: "Là chuyên gia giàu kinh nghiệm thực tế." },
+    { kr: "프린터", rom: "peu-rin-teo", vi: "Máy in", exKr: "프린터에 종이가 부족해서 채웠어요.", exVi: "Máy in hết giấy nên mình đã nạp thêm." },
+    { kr: "피부", rom: "pi-bu", vi: "Da", exKr: "건조한 날에는 피부 관리가 중요해요.", exVi: "Ngày hanh khô cần chú ý chăm sóc da." },
+    { kr: "협조하다", rom: "hyeop-jo-ha-da", vi: "Hợp tác", exKr: "원활한 점검을 위해 협조해 주셔서 감사합니다.", exVi: "Cảm ơn đã hợp tác để buổi kiểm tra suôn sẻ." }
+  ],
+  28: [
+    { kr: "형식", rom: "hyeong-sik", vi: "Định dạng, hình thức", exKr: "보고서 형식을 통일해서 제출하세요.", exVi: "Thống nhất định dạng báo cáo rồi nộp." },
+    { kr: "대여하다", rom: "dae-yeo-ha-da", vi: "Cho thuê", exKr: "필요한 장비를 하루 동안 대여했어요.", exVi: "Mình thuê thiết bị cần thiết trong một ngày." },
+    { kr: "아예", rom: "a-ye", vi: "Hoàn toàn, dứt khoát", exKr: "아예 처음부터 다시 정리하는 게 빨라요.", exVi: "Dứt khoát sắp xếp lại từ đầu còn nhanh hơn." },
+    { kr: "오해", rom: "o-hae", vi: "Hiểu lầm", exKr: "서로 솔직히 말해서 오해를 풀었어요.", exVi: "Nói thẳng với nhau nên gỡ được hiểu lầm." },
+    { kr: "원망스럽다", rom: "won-mang-seu-reop-da", vi: "Trách móc, oán trách", exKr: "약속을 지키지 않아 조금 원망스러웠어요.", exVi: "Hơi trách vì không giữ lời hứa." },
+    { kr: "응모", rom: "eung-mo", vi: "Tham gia dự thi", exKr: "사내 공모전에 작품을 응모했어요.", exVi: "Gửi tác phẩm tham gia cuộc thi nội bộ." },
+    { kr: "이동하다", rom: "i-dong-ha-da", vi: "Di chuyển", exKr: "다음 회의실로 함께 이동합시다.", exVi: "Cùng di chuyển sang phòng họp tiếp theo." },
+    { kr: "인류", rom: "in-ryu", vi: "Nhân loại", exKr: "과학 발전이 인류에게 많은 혜택을 줬어요.", exVi: "Khoa học phát triển mang lại nhiều lợi ích cho nhân loại." },
+    { kr: "현금", rom: "hyeon-geum", vi: "Tiền mặt", exKr: "현금 대신 카드로 결제할게요.", exVi: "Mình thanh toán bằng thẻ thay tiền mặt." },
+    { kr: "저장하다", rom: "jeo-jang-ha-da", vi: "Lưu trữ", exKr: "작업한 내용을 자주 저장해 두세요.", exVi: "Nhớ lưu lại nội dung đang làm thường xuyên." },
+    { kr: "정체", rom: "jeong-che", vi: "Tắc nghẽn", exKr: "퇴근 시간이라 도로 정체가 심해요.", exVi: "Giờ tan tầm nên đường tắc nghẽn nặng." },
+    { kr: "체조", rom: "che-jo", vi: "Thể dục", exKr: "작업 시작 전에 가벼운 체조를 해요.", exVi: "Tập thể dục nhẹ trước khi vào ca làm." },
+    { kr: "해당되다", rom: "hae-dang-doe-da", vi: "Được áp dụng, thuộc trường hợp", exKr: "이 규정은 신규 모델에도 해당돼요.", exVi: "Quy định này áp dụng cho cả mẫu mới." },
+    { kr: "해소하다", rom: "hae-so-ha-da", vi: "Giảm bớt, giải tỏa", exKr: "산책하면서 하루 피로를 해소했어요.", exVi: "Đi dạo giúp giải tỏa mệt mỏi cả ngày." },
+    { kr: "까다롭다", rom: "kka-da-rop-da", vi: "Khắt khe", exKr: "품질 검수 기준이 꽤 까다로운 편이에요.", exVi: "Tiêu chuẩn kiểm tra chất lượng khá khắt khe." },
+    { kr: "곁", rom: "gyeot", vi: "Bên cạnh", exKr: "힘들 때 곁에 있어 주는 친구가 좋아요.", exVi: "Quý người bạn luôn ở bên lúc khó khăn." },
+    { kr: "가리다", rom: "ga-ri-da", vi: "Kén chọn, phân biệt", exKr: "음식을 가리지 않고 골고루 먹어요.", exVi: "Không kén ăn, ăn uống đầy đủ các món." },
+    { kr: "간편하다", rom: "gan-pyeon-ha-da", vi: "Dễ dàng, tiện lợi", exKr: "모바일로 조회하니까 정말 간편해요.", exVi: "Tra cứu bằng điện thoại thật tiện lợi." },
+    { kr: "강요하다", rom: "gang-yo-ha-da", vi: "Ép buộc", exKr: "자신의 의견을 남에게 강요하면 안 돼요.", exVi: "Không được ép buộc người khác theo ý mình." },
+    { kr: "객관적", rom: "gaek-gwan-jeok", vi: "Khách quan", exKr: "객관적인 데이터를 바탕으로 판단하세요.", exVi: "Hãy đánh giá dựa trên dữ liệu khách quan." },
+    { kr: "건조하다", rom: "geon-jo-ha-da", vi: "Khô, làm khô", exKr: "겨울에는 실내 공기가 건조해지기 쉬워요.", exVi: "Mùa đông không khí trong phòng dễ bị khô." },
+    { kr: "겉", rom: "geot", vi: "Bên ngoài, vẻ ngoài", exKr: "겉모습만 보고 판단하지 마세요.", exVi: "Đừng chỉ nhìn vẻ bề ngoài mà đánh giá." },
+    { kr: "경조사비", rom: "gyeong-jo-sa-bi", vi: "Tiền mừng, tiền phúng viếng", exKr: "동료 결혼식 경조사비를 준비했어요.", exVi: "Chuẩn bị tiền mừng cưới đồng nghiệp." },
+    { kr: "고유하다", rom: "go-yu-ha-da", vi: "Độc đáo, đặc trưng", exKr: "각 지역마다 고유한 문화가 있어요.", exVi: "Mỗi địa phương đều có nét văn hóa đặc trưng." },
+    { kr: "고집", rom: "go-jip", vi: "Sự cố chấp, bướng bỉnh", exKr: "고집만 부리기보다 의견을 들어 보세요.", exVi: "Đừng cố chấp, hãy lắng nghe ý kiến mọi người." },
+    { kr: "도구", rom: "do-gu", vi: "Dụng cụ", exKr: "자동화 도구를 만들어서 시간이 절약됐어요.", exVi: "Làm công cụ tự động giúp tiết kiệm thời gian." },
+    { kr: "고통", rom: "go-tong", vi: "Nỗi đau", exKr: "초기에 치료해야 고통을 줄일 수 있어요.", exVi: "Điều trị sớm mới giảm được đau đớn." },
+    { kr: "공개", rom: "gong-gae", vi: "Công khai", exKr: "수정된 일정을 모두에게 공개했어요.", exVi: "Đã công khai lịch trình sửa đổi cho mọi người." },
+    { kr: "공고", rom: "gong-go", vi: "Thông báo, niêm yết", exKr: "채용 공고를 게시판에 올렸어요.", exVi: "Đăng thông báo tuyển dụng lên bảng tin." },
+    { kr: "과장되다", rom: "gwa-jang-doe-da", vi: "Bị phóng đại", exKr: "소문이 실제보다 과장되게 퍼졌어요.", exVi: "Tin đồn lan truyền bị phóng đại hơn thực tế." },
+    { kr: "관점", rom: "gwan-jeom", vi: "Quan điểm", exKr: "사용자 관점에서 화면을 개선했어요.", exVi: "Cải tiến giao diện từ góc nhìn người dùng." },
+    { kr: "괜히", rom: "gwaen-hi", vi: "Vô ích, chẳng vì lý do gì", exKr: "괜히 걱정하느라 잠을 못 잤어요.", exVi: "Lo lắng vô ích làm mất cả ngủ." },
+    { kr: "괴롭다", rom: "goe-rop-da", vi: "Đau khổ, khổ sở", exKr: "해결책이 안 보여서 마음이 괴로웠어요.", exVi: "Chưa thấy cách giải quyết nên thấy khổ tâm." },
+    { kr: "교과서", rom: "gyo-gwa-seo", vi: "Sách giáo khoa", exKr: "교과서 예문을 중심으로 공부했어요.", exVi: "Học tập trung theo ví dụ trong sách giáo khoa." }
+  ],
+  29: [
+    { kr: "굽다", rom: "gup-da", vi: "Nướng", exKr: "주말에 가족들과 고기를 구워 먹었어요.", exVi: "Cuối tuần cả nhà cùng nướng thịt ăn." },
+    { kr: "권리", rom: "gwon-ri", vi: "Quyền", exKr: "모든 사람은 존중받을 권리가 있어요.", exVi: "Mọi người đều có quyền được tôn trọng." },
+    { kr: "귀가", rom: "gwi-ga", vi: "Việc về nhà", exKr: "늦은 밤에는 안전하게 귀가하세요.", exVi: "Đêm muộn hãy về nhà an toàn." },
+    { kr: "동쪽", rom: "dong-jjok", vi: "Phía Đông", exKr: "해는 동쪽에서 떠서 서쪽으로 져요.", exVi: "Mặt trời mọc hướng Đông, lặn hướng Tây." },
+    { kr: "그늘", rom: "geu-neul", vi: "Bóng râm", exKr: "더울 때는 나무 그늘 아래에서 쉬어요.", exVi: "Trời nóng thì nghỉ dưới bóng cây." },
+    { kr: "기온", rom: "gi-on", vi: "Nhiệt độ không khí", exKr: "아침저녁으로 기온 차가 커요.", exVi: "Chênh lệch nhiệt độ sáng tối rất lớn." },
+    { kr: "까닭", rom: "kka-dak", vi: "Lý do", exKr: "불량이 생긴 까닭을 찾고 있어요.", exVi: "Đang tìm lý do phát sinh lỗi." },
+    { kr: "껍질", rom: "kkeop-jil", vi: "Vỏ", exKr: "사과를 껍질째 먹으면 영양에 좋아요.", exVi: "Ăn táo cả vỏ rất tốt cho dinh dưỡng." },
+    { kr: "끼다", rom: "kki-da", vi: "Có mây, bao phủ", exKr: "오늘은 하늘에 구름이 많이 끼었어요.", exVi: "Hôm nay trời có nhiều mây." },
+    { kr: "나름", rom: "na-reum", vi: "Tùy vào, theo cách riêng", exKr: "각자 나름의 공부 방법이 있어요.", exVi: "Mỗi người đều có cách học riêng." },
+    { kr: "날마다", rom: "nal-ma-da", vi: "Hằng ngày", exKr: "날마다 30단어씩 꾸준히 외웠어요.", exVi: "Hằng ngày đều học 30 từ đều đặn." },
+    { kr: "내내", rom: "nae-nae", vi: "Suốt, trong suốt", exKr: "지난주 내내 날씨가 아주 좋았어요.", exVi: "Suốt tuần trước thời tiết rất đẹp." },
+    { kr: "녹다", rom: "nok-da", vi: "Tan chảy", exKr: "따뜻해지니까 얼음이 금방 녹았어요.", exVi: "Trời ấm lên nên băng tan nhanh." },
+    { kr: "놀랍다", rom: "nol-lap-da", vi: "Đáng kinh ngạc", exKr: "불과 한 달 만에 놀라운 성과가 났어요.", exVi: "Chỉ sau 1 tháng đã có kết quả đáng kinh ngạc." },
+    { kr: "놀이터", rom: "no-ri-teo", vi: "Sân chơi", exKr: "아이들이 놀이터에서 신나게 놀고 있어요.", exVi: "Các bé đang chơi vui vẻ ngoài sân chơi." },
+    { kr: "곤란하다", rom: "gon-ran-ha-da", vi: "Khó khăn, khó xử", exKr: "갑자기 일정을 바꾸면 조금 곤란해요.", exVi: "Đổi lịch đột ngột thì hơi khó xử." },
+    { kr: "굳이", rom: "gu-ji", vi: "Nhất thiết, cố ý", exKr: "굳이 멀리까지 가지 않아도 돼요.", exVi: "Không nhất thiết phải đi xa như vậy." },
+    { kr: "다", rom: "da", vi: "Tất cả", exKr: "오늘 배운 단어를 다 복습했어요.", exVi: "Đã ôn lại tất cả từ học hôm nay." },
+    { kr: "다림질하다", rom: "da-rim-jil-ha-da", vi: "Ủi quần áo", exKr: "출근 전에 셔츠를 깔끔하게 다림질했어요.", exVi: "Ủi áo sơ mi gọn gàng trước khi đi làm." },
+    { kr: "석식", rom: "seok-sik", vi: "Bữa tối", exKr: "야근하는 직원들에게 석식이 제공돼요.", exVi: "Nhân viên tăng ca được cung cấp bữa tối." },
+    { kr: "다수", rom: "da-su", vi: "Đa số", exKr: "다수의 의견에 따라 결정을 내렸어요.", exVi: "Đưa ra quyết định theo ý kiến đa số." },
+    { kr: "닫다", rom: "dat-da", vi: "Đóng", exKr: "퇴근 전에 창문을 모두 닫아 주세요.", exVi: "Trước khi về nhớ đóng hết cửa sổ." },
+    { kr: "달하다", rom: "dal-ha-da", vi: "Đạt đến, lên tới", exKr: "학습한 단어가 천 개에 달했어요.", exVi: "Số từ đã học đã lên tới 1.000 từ." },
+    { kr: "당당하다", rom: "dang-dang-ha-da", vi: "Tự tin, đàng hoàng", exKr: "면접에서 당당하게 답변했어요.", exVi: "Trả lời tự tin đàng hoàng khi phỏng vấn." },
+    { kr: "당분간", rom: "dang-bun-gan", vi: "Trong một thời gian", exKr: "당분간은 복습에 집중할 계획이에요.", exVi: "Thời gian tới dự định tập trung ôn tập." },
+    { kr: "당하다", rom: "dang-ha-da", vi: "Bị, chịu", exKr: "갑작스러운 정전으로 불편을 당했어요.", exVi: "Gặp bất tiện do mất điện đột ngột." },
+    { kr: "당황스럽다", rom: "dang-hwang-seu-reop-da", vi: "Bối rối, lúng túng", exKr: "예상 못 한 질문에 잠시 당황스러웠어요.", exVi: "Hơi bối rối một chút trước câu hỏi bất ngờ." },
+    { kr: "대우", rom: "dae-u", vi: "Sự đãi ngộ", exKr: "성과에 걸맞은 대우가 중요해요.", exVi: "Chế độ đãi ngộ tương xứng thành quả rất quan trọng." },
+    { kr: "더구나", rom: "deo-gu-na", vi: "Hơn nữa, thêm vào đó", exKr: "가격도 저렴한데 더구나 품질도 좋아요.", exVi: "Giá đã rẻ, hơn nữa chất lượng cũng tốt." },
+    { kr: "어버이날", rom: "eo-beo-i-nal", vi: "Ngày của Cha Mẹ", exKr: "어버이날에 부모님께 감사를 전했어요.", exVi: "Gửi lời cảm ơn bố mẹ nhân Ngày của Cha Mẹ." },
+    { kr: "데려다 주다", rom: "de-ryeo-da ju-da", vi: "Đưa ai đó về", exKr: "늦어서 친구를 역까지 데려다 줬어요.", exVi: "Muộn rồi nên đưa bạn ra tận ga." },
+    { kr: "도입하다", rom: "do-ip-ha-da", vi: "Đưa vào, áp dụng", exKr: "새로운 자동화 시스템을 도입했어요.", exVi: "Đã đưa hệ thống tự động hóa mới vào dùng." },
+    { kr: "도저히", rom: "do-jeo-hi", vi: "Thật sự không thể", exKr: "시간이 부족해서 도저히 못 가겠어요.", exVi: "Thiếu thời gian nên thật sự không đi được." },
+    { kr: "동참하다", rom: "dong-cham-ha-da", vi: "Cùng tham gia", exKr: "많은 직원이 캠페인에 동참했어요.", exVi: "Nhiều nhân viên đã cùng tham gia chiến dịch." }
+  ],
+  30: [
+    { kr: "동호회", rom: "dong-ho-hoe", vi: "Câu lạc bộ", exKr: "인터넷 연극 동호회에 가입해서 활동하고 있어요.", exVi: "Đang tham gia CLB kịch trên mạng." },
+    { kr: "뒤집다", rom: "dwi-jip-da", vi: "Lộn ngược, lật", exKr: "셔츠를 뒤집어 입고 있었어요.", exVi: "Nhận ra mình đã mặc áo sơ mi trái." },
+    { kr: "따지다", rom: "tta-ji-da", vi: "Xem xét, tính toán", exKr: "물건을 살 때 가격을 잘 따져 봐요.", exVi: "Khi mua đồ thường cân nhắc giá kỹ." },
+    { kr: "딱딱하다", rom: "ttak-ttak-ha-da", vi: "Cứng", exKr: "이가 아파서 딱딱한 음식이 힘들어요.", exVi: "Đau răng nên khó ăn đồ cứng." },
+    { kr: "뜻밖에", rom: "tteut-ba-kke", vi: "Bất ngờ, không ngờ", exKr: "걱정했는데 뜻밖에 성적이 좋았어요.", exVi: "Lo lắng mà không ngờ điểm lại cao." },
+    { kr: "마치다", rom: "ma-chi-da", vi: "Kết thúc, hoàn thành", exKr: "드디어 30일 학습을 모두 마쳤어요!", exVi: "Cuối cùng đã hoàn thành cả 30 ngày học!" },
+    { kr: "입금", rom: "ip-geum", vi: "Gửi tiền, nộp tiền", exKr: "오늘 오후 4시까지 입금해 주세요.", exVi: "Vui lòng chuyển khoản trước 4h chiều nay." },
+    { kr: "막상", rom: "mak-sang", vi: "Khi thực sự bắt đầu, thực tế", exKr: "막상 해 보니까 생각보다 쉬웠어요.", exVi: "Thực tế bắt tay vào làm thấy dễ hơn nghĩ." },
+    { kr: "망설이다", rom: "mang-seo-ri-da", vi: "Do dự", exKr: "고민하느라 신청을 망설이고 있어요.", exVi: "Cân nhắc nên vẫn đang do dự đăng ký." },
+    { kr: "맞벌이", rom: "mat-beo-ri", vi: "Cả hai vợ chồng đều đi làm", exKr: "요즘은 맞벌이 부부가 많아졌어요.", exVi: "Dạo này vợ chồng cùng đi làm ngày càng nhiều." },
+    { kr: "매력", rom: "mae-ryeok", vi: "Sự hấp dẫn, sức hút", exKr: "한국어는 배울수록 매력이 있어요.", exVi: "Tiếng Hàn càng học càng thấy cuốn hút." },
+    { kr: "매출", rom: "mae-chul", vi: "Doanh số", exKr: "신상품 매출이 지난달보다 증가했어요.", exVi: "Doanh số hàng mới tăng so với tháng trước." },
+    { kr: "먼지", rom: "meon-ji", vi: "Bụi", exKr: "방에 먼지가 많아서 청소를 했어요.", exVi: "Phòng nhiều bụi nên mình đã dọn dẹp." },
+    { kr: "멋지다", rom: "meot-ji-da", vi: "Tuyệt vời, đẹp", exKr: "끝까지 완주한 여러분이 정말 멋져요.", exVi: "Bạn đi tới đích thật sự rất tuyệt vời." },
+    { kr: "발전소", rom: "bal-jeon-so", vi: "Nhà máy điện", exKr: "풍력 발전소에서 전기를 생산해요.", exVi: "Nhà máy điện gió tạo ra điện." },
+    { kr: "몇몇", rom: "myeot-myeot", vi: "Một vài", exKr: "몇몇 항목만 수정하면 완료됩니다.", exVi: "Chỉ sửa một vài mục nữa là xong." },
+    { kr: "무려", rom: "mu-ryeo", vi: "Lên đến", exKr: "무려 천 개의 단어를 다 정리했어요.", exVi: "Đã tổng hợp đủ tận 1.000 từ vựng." },
+    { kr: "무리", rom: "mu-ri", vi: "Quá sức", exKr: "밤을 새워 공부하는 건 무리예요.", exVi: "Thức trắng đêm để học là quá sức." },
+    { kr: "물다", rom: "mul-da", vi: "Cắn", exKr: "강아지가 장난감을 꽉 물었어요.", exVi: "Cún cưng cắn chặt món đồ chơi." },
+    { kr: "문학", rom: "mun-hak", vi: "Văn học", exKr: "가끔 문학 작품을 읽으며 쉬어요.", exVi: "Thỉnh thoảng đọc tác phẩm văn học để thư giãn." },
+    { kr: "물품", rom: "mul-pum", vi: "Vật phẩm, đồ dùng", exKr: "필요한 물품 목록을 확인했어요.", exVi: "Đã kiểm tra danh sách đồ dùng cần thiết." },
+    { kr: "밑", rom: "mit", vi: "Phía dưới", exKr: "가방을 의자 밑에 두세요.", exVi: "Đặt túi ở phía dưới ghế nhé." },
+    { kr: "바탕", rom: "ba-tang", vi: "Nền tảng, dựa trên", exKr: "꾸준한 연습을 바탕으로 합격하세요.", exVi: "Đỗ kỳ thi trên nền tảng luyện tập đều đặn." },
+    { kr: "범위", rom: "beom-wi", vi: "Phạm vi", exKr: "이번 시험 범위를 다시 확인했어요.", exVi: "Đã kiểm tra lại phạm vi thi lần này." },
+    { kr: "변환시키다", rom: "byeon-hwan-si-ki-da", vi: "Biến đổi, chuyển đổi", exKr: "자료를 JSON 형식으로 변환시켰어요.", exVi: "Đã chuyển đổi dữ liệu sang định dạng JSON." },
+    { kr: "부르다", rom: "bu-reu-da", vi: "Gọi", exKr: "친구를 불렀는데 듣지 못했어요.", exVi: "Gọi bạn mà bạn không nghe thấy." },
+    { kr: "분실하다", rom: "bun-sil-ha-da", vi: "Làm mất, thất lạc", exKr: "지하철에서 카드를 분실했어요.", exVi: "Làm mất thẻ trên tàu điện ngầm." },
+    { kr: "불리다", rom: "bul-li-da", vi: "Được gọi", exKr: "그는 천재라고 불려 왔어요.", exVi: "Anh ấy vốn được gọi là thiên tài." },
+    { kr: "불만", rom: "bul-man", vi: "Sự bất mãn", exKr: "불만 사항을 바로 개선했어요.", exVi: "Đã cải thiện ngay các điểm chưa hài lòng." },
+    { kr: "비결", rom: "bi-gyeol", vi: "Bí quyết", exKr: "합격 비결은 매일 꾸준한 복습이에요.", exVi: "Bí quyết đỗ là ôn tập đều đặn mỗi ngày." },
+    { kr: "비다", rom: "bi-da", vi: "Trống, rỗng", exKr: "점심시간이라 사무실이 텅 비었어요.", exVi: "Giờ trưa nên văn phòng trống trơn." },
+    { kr: "기후", rom: "gi-hu", vi: "Khí hậu", exKr: "최근 기후 변화에 관심이 높아요.", exVi: "Gần đây mọi người rất quan tâm biến đổi khí hậu." },
+    { kr: "비평문", rom: "bi-pyeong-mun", vi: "Bài phê bình", exKr: "영화 비평문을 재미있게 읽었어요.", exVi: "Đọc bài phê bình phim rất thú vị." },
+    { kr: "빼앗다", rom: "ppae-at-da", vi: "Giật lấy, tước đoạt", exKr: "동생 장난감을 빼앗으면 안 돼요.", exVi: "Không được giật đồ chơi của em." }
+  ]
+};
+
+
+
+
+  const STORAGE_KEY = 'topik3_progress_v2';
+  const LEGACY_DONE_KEY = 'topik3_done';
+
+  function loadProgress() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        return {
+          completedDays: parsed.completedDays || [],
+          words: parsed.words || {},
+          quizHistory: parsed.quizHistory || {},
+          session: parsed.session || { day: 1, tab: 'flashcard', filter: 'all', index: 0 }
+        };
+      } catch (_) {}
+    }
+    const legacyDone = JSON.parse(localStorage.getItem(LEGACY_DONE_KEY) || '[]');
+    return {
+      completedDays: Array.isArray(legacyDone) ? legacyDone : [],
+      words: {},
+      quizHistory: {},
+      session: { day: 1, tab: 'flashcard', filter: 'all', index: 0 }
+    };
+  }
+
+  let progress = loadProgress();
+  let isFlipped = false;
+  let quizWords = [];
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizAnswered = false;
+
+  const daySelect = document.getElementById('daySelect');
+  const btnToggleDone = document.getElementById('btnToggleDone');
+  const progressBadge = document.getElementById('progressBadge');
+  const reviewBadge = document.getElementById('reviewBadge');
+  const emptyState = document.getElementById('emptyState');
+  const tabFlashcard = document.getElementById('tab-flashcard');
+  const tabQuiz = document.getElementById('tab-quiz');
+  const tabList = document.getElementById('tab-list');
+
+  function saveProgress() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  }
+
+  function wordKey(day, word) {
+    return `${day}:${word.kr}`;
+  }
+
+  function getWordState(day, word) {
+    return progress.words[wordKey(day, word)] || { status: 'new', wrong: 0, right: 0 };
+  }
+
+  function setWordStatus(day, word, status) {
+    const key = wordKey(day, word);
+    const prev = progress.words[key] || { status: 'new', wrong: 0, right: 0 };
+    progress.words[key] = { ...prev, status, updatedAt: Date.now() };
+    saveProgress();
+    updateBadges();
+    renderFlashcard();
+    renderList();
+  }
+
+  function getFilteredWords() {
+    const day = progress.session.day;
+    const filter = progress.session.filter;
+    const list = (vocabData[day] || []).map((w, origIdx) => ({ ...w, origIdx }));
+    if (filter === 'review') return list.filter(w => getWordState(day, w).status === 'review');
+    if (filter === 'known') return list.filter(w => getWordState(day, w).status === 'known');
+    return list;
+  }
+
+  function countReviewWords() {
+    return Object.values(progress.words).filter(s => s.status === 'review').length;
+  }
+
+  function updateBadges() {
+    const day = progress.session.day;
+    progressBadge.textContent = `${progress.completedDays.length}/30 ngày`;
+    reviewBadge.textContent = `${countReviewWords()} cần ôn`;
+
+    const isDone = progress.completedDays.includes(day);
+    btnToggleDone.classList.toggle('completed', isDone);
+    btnToggleDone.textContent = isDone ? '✓ Đã xong' : 'Đánh dấu xong';
+  }
+
+  function initDaySelect() {
+    daySelect.innerHTML = '';
+    for (let d = 1; d <= 30; d++) {
+      const count = (vocabData[d] || []).length;
+      const doneMark = progress.completedDays.includes(d) ? '✅ ' : '';
+      const opt = document.createElement('option');
+      opt.value = d;
+      opt.textContent = `${doneMark}Ngày ${d} (${count} từ)`;
+      daySelect.appendChild(opt);
+    }
+    daySelect.value = progress.session.day;
+  }
+
+  function syncTabsAndFilters() {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === progress.session.tab);
+    });
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.filter === progress.session.filter);
+    });
+  }
+
+  function speakKorean(text, e) {
+    if (e) e.stopPropagation();
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'ko-KR';
+    utter.rate = 0.9;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function renderFlashcard() {
+    const words = getFilteredWords();
+    if (words.length === 0) return;
+
+    if (progress.session.index >= words.length) progress.session.index = 0;
+    const w = words[progress.session.index];
+    const st = getWordState(progress.session.day, w);
+
+    document.getElementById('cardCounter').textContent = `${progress.session.index + 1} / ${words.length}`;
+    const pill = document.getElementById('fcStatus');
+    pill.className = 'status-pill';
+    if (st.status === 'known') { pill.classList.add('known'); pill.textContent = 'Đã thuộc'; }
+    else if (st.status === 'review') { pill.classList.add('review'); pill.textContent = 'Cần ôn lại'; }
+    else { pill.textContent = 'Mới'; }
+
+    document.getElementById('fcKr').textContent = w.kr;
+    document.getElementById('fcRom').textContent = `[${w.rom}]`;
+    document.getElementById('fcVi').textContent = w.vi;
+    document.getElementById('fcExKr').textContent = w.exKr;
+    document.getElementById('fcExVi').textContent = w.exVi;
+
+    document.getElementById('fcBack').classList.toggle('hidden', !isFlipped);
+    document.getElementById('tapHint').classList.toggle('hidden', isFlipped);
+  }
+
+  function prepareQuiz() {
+    quizWords = getFilteredWords();
+    quizIndex = 0;
+    quizScore = 0;
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    if (quizWords.length === 0) return;
+    const w = quizWords[quizIndex];
+    quizAnswered = false;
+
+    document.getElementById('quizCounter').textContent = `Câu ${quizIndex + 1} / ${quizWords.length}`;
+    document.getElementById('quizScore').textContent = `Điểm: ${quizScore}`;
+    document.getElementById('quizKr').textContent = w.kr;
+    document.getElementById('quizRom').textContent = `[${w.rom}]`;
+    document.getElementById('btnQuizNext').classList.add('hidden');
+
+    let pool = [...new Set(Object.values(vocabData).flat().map(x => x.vi).filter(m => m !== w.vi))];
+    pool.sort(() => Math.random() - 0.5);
+    const options = [w.vi, ...pool.slice(0, 3)].sort(() => Math.random() - 0.5);
+
+    const container = document.getElementById('quizOptions');
+    container.innerHTML = '';
+
+    options.forEach(optText => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = optText;
+      btn.onclick = () => {
+        if (quizAnswered) return;
+        quizAnswered = true;
+
+        const key = wordKey(progress.session.day, w);
+        const prev = progress.words[key] || { status: 'new', wrong: 0, right: 0 };
+
+        if (optText === w.vi) {
+          btn.classList.add('correct');
+          quizScore++;
+          progress.words[key] = { ...prev, right: (prev.right || 0) + 1 };
+        } else {
+          btn.classList.add('wrong');
+          progress.words[key] = { ...prev, status: 'review', wrong: (prev.wrong || 0) + 1 };
+          Array.from(container.children).forEach(b => {
+            if (b.textContent === w.vi) b.classList.add('correct');
+          });
+        }
+        saveProgress();
+        updateBadges();
+        document.getElementById('quizScore').textContent = `Điểm: ${quizScore}`;
+        document.getElementById('btnQuizNext').classList.remove('hidden');
+      };
+      container.appendChild(btn);
+    });
+  }
+
+  function renderList() {
+    const words = getFilteredWords();
+    const listEl = document.getElementById('vocabList');
+    listEl.innerHTML = '';
+
+    words.forEach((w, idx) => {
+      const st = getWordState(progress.session.day, w);
+      const tag = st.status === 'known' ? '✓ Đã thuộc' : st.status === 'review' ? '★ Cần ôn lại' : 'Mới';
+      const div = document.createElement('div');
+      div.className = 'list-item';
+      div.innerHTML = `
+        <div class="list-top">
+          <div>
+            <span class="list-kr">${idx + 1}. ${w.kr}</span>
+            <span class="list-rom">[${w.rom}]</span>
+          </div>
+          <button class="btn-speak" style="position:static; width:32px; height:32px; font-size:14px;" onclick="speakKorean('${w.kr.replace(/'/g, "\\'")}', event)">🔊</button>
+        </div>
+        <div class="list-vi">${w.vi}</div>
+        <div class="list-meta">
+          <span>${tag}</span>
+          <span>• Đúng: ${st.right || 0} / Sai: ${st.wrong || 0}</span>
+        </div>
+        <div class="list-ex">
+          <div><strong>${w.exKr}</strong></div>
+          <div>${w.exVi}</div>
+        </div>
+      `;
+      listEl.appendChild(div);
+    });
+  }
+
+  function updateView() {
+    const words = getFilteredWords();
+    const tab = progress.session.tab;
+
+    if (words.length === 0) {
+      emptyState.classList.remove('hidden');
+      tabFlashcard.classList.add('hidden');
+      tabQuiz.classList.add('hidden');
+      tabList.classList.add('hidden');
+      return;
+    }
+
+    emptyState.classList.add('hidden');
+    tabFlashcard.classList.toggle('hidden', tab !== 'flashcard');
+    tabQuiz.classList.toggle('hidden', tab !== 'quiz');
+    tabList.classList.toggle('hidden', tab !== 'list');
+
+    if (tab === 'flashcard') renderFlashcard();
+    if (tab === 'quiz') prepareQuiz();
+    if (tab === 'list') renderList();
+  }
+
+  daySelect.addEventListener('change', (e) => {
+    progress.session.day = Number(e.target.value);
+    progress.session.index = 0;
+    isFlipped = false;
+    saveProgress();
+    initDaySelect();
+    updateBadges();
+    updateView();
+  });
+
+  btnToggleDone.addEventListener('click', () => {
+    const day = progress.session.day;
+    if (progress.completedDays.includes(day)) {
+      progress.completedDays = progress.completedDays.filter(d => d !== day);
+    } else {
+      progress.completedDays.push(day);
+    }
+    saveProgress();
+    initDaySelect();
+    updateBadges();
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      progress.session.tab = btn.dataset.tab;
+      saveProgress();
+      syncTabsAndFilters();
+      updateView();
+    });
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      progress.session.filter = btn.dataset.filter;
+      progress.session.index = 0;
+      isFlipped = false;
+      saveProgress();
+      syncTabsAndFilters();
+      updateView();
+    });
+  });
+
+  document.getElementById('flashcard').addEventListener('click', () => {
+    isFlipped = !isFlipped;
+    renderFlashcard();
+  });
+
+  document.getElementById('btnMarkReview').addEventListener('click', () => {
+    const words = getFilteredWords();
+    if (!words[progress.session.index]) return;
+    setWordStatus(progress.session.day, words[progress.session.index], 'review');
+  });
+
+  document.getElementById('btnMarkKnown').addEventListener('click', () => {
+    const words = getFilteredWords();
+    if (!words[progress.session.index]) return;
+    setWordStatus(progress.session.day, words[progress.session.index], 'known');
+  });
+
+  document.getElementById('btnSpeakWord').addEventListener('click', (e) => {
+    const words = getFilteredWords();
+    if (words[progress.session.index]) speakKorean(words[progress.session.index].kr, e);
+  });
+
+  document.getElementById('btnSpeakEx').addEventListener('click', (e) => {
+    const words = getFilteredWords();
+    if (words[progress.session.index]) speakKorean(words[progress.session.index].exKr, e);
+  });
+
+  document.getElementById('btnSpeakQuiz').addEventListener('click', (e) => {
+    if (quizWords[quizIndex]) speakKorean(quizWords[quizIndex].kr, e);
+  });
+
+  document.getElementById('btnPrev').addEventListener('click', () => {
+    const words = getFilteredWords();
+    if (!words.length) return;
+    progress.session.index = (progress.session.index - 1 + words.length) % words.length;
+    isFlipped = false;
+    saveProgress();
+    renderFlashcard();
+  });
+
+  document.getElementById('btnNext').addEventListener('click', () => {
+    const words = getFilteredWords();
+    if (!words.length) return;
+    progress.session.index = (progress.session.index + 1) % words.length;
+    isFlipped = false;
+    saveProgress();
+    renderFlashcard();
+  });
+
+  document.getElementById('btnQuizNext').addEventListener('click', () => {
+    if (quizIndex < quizWords.length - 1) {
+      quizIndex++;
+      renderQuiz();
+    } else {
+      const key = `${progress.session.day}:${progress.session.filter}`;
+      progress.quizHistory[key] = { score: quizScore, total: quizWords.length, at: Date.now() };
+      saveProgress();
+      alert(`Hoàn thành Quiz Ngày ${progress.session.day}: ${quizScore}/${quizWords.length} điểm!`);
+      prepareQuiz();
+    }
+  });
+
+  document.getElementById('btnExport').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `topik3-progress-day${progress.session.day}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  const importFile = document.getElementById('importFile');
+  document.getElementById('btnImport').addEventListener('click', () => importFile.click());
+  importFile.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = JSON.parse(reader.result);
+        progress = {
+          completedDays: imported.completedDays || [],
+          words: imported.words || {},
+          quizHistory: imported.quizHistory || {},
+          session: imported.session || { day: 1, tab: 'flashcard', filter: 'all', index: 0 }
+        };
+        saveProgress();
+        initDaySelect();
+        syncTabsAndFilters();
+        updateBadges();
+        updateView();
+        alert('Đã khôi phục tiến độ thành công!');
+      } catch (_) {
+        alert('File JSON không hợp lệ.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  initDaySelect();
+  syncTabsAndFilters();
+  updateBadges();
+  updateView();
+</script>
+</body>
+</html>
